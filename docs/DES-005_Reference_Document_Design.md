@@ -9,11 +9,11 @@ Partially implemented:
 | Design Portion | Implementing Files or Status |
 | --- | --- |
 | Reference document skeleton | [TMP-REF](templates/TMP-REF.md) provides summary, information, companion documents, and sources sections. |
-| Reference content and use | Unimplemented: no project REF documents are present yet, so the content guidance has not been implemented in a REF document. |
+| Reference content and use | [REF-001](REF-001_Language_Standards_Research.md) and [REF-002](REF-002_Procedure_Language_Standards_Research.md) document external language guidance. |
 
 ### Design Analysis
 
-The appropriate level of detail and the boundary between related reference topics require judgment. External facts can change, so the accuracy and applicability of a reference depend on its sources and the versions or conditions they describe. The layout and guidance have not yet been evaluated through use in a project REF document.
+The appropriate level of detail and the boundary between related reference topics require judgment. External facts can change, so the accuracy and applicability of a reference depend on its sources and the versions or conditions they describe. The layout and guidance need further evaluation across reference topics.
 
 ## Purpose
 

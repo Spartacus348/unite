@@ -16,11 +16,14 @@ This document provides a table of contents for the navigation documentation. Ret
 | [DES-007 Developer Instructions Document Design](DES-007_Developer_Instructions_Document_Design.md) | Design for the OPS document type |
 | [DES-008 User Instructions Document Design](DES-008_User_Instructions_Document_Design.md) | Design for the USR document type |
 | [DES-009 NAV Package Script Interface](DES-009_NAV_Package_Script_Interface.md) | Design for the NAV package search script interface |
+| [DES-010 Procedure Language Standards](DES-010_Procedure_Language_Standards.md) | Language standards for developer procedures |
 
 ## Reference Documents
 
 | Section | Description |
 | --- | --- |
+| [REF-001 Language Standards Research](REF-001_Language_Standards_Research.md) | External research for general language standards |
+| [REF-002 Procedure Language Standards Research](REF-002_Procedure_Language_Standards_Research.md) | External research for procedure language standards |
 
 ## Developer Instructions Documents
 

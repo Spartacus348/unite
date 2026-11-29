@@ -122,7 +122,7 @@ Use double quotation marks for ordinary quotations and single quotation marks fo
 
 ## Design
 
-The requirements above are a project standard informed by the references in their footnotes. The comparative review and its source coverage, agreements, and differences are maintained in [Working Language Standards Review](../ref/language-standards.md). That review is research context; it does not override the requirements in this document.
+The requirements above are a project standard informed by the references in their footnotes. [REF-001](REF-001_Language_Standards_Research.md) records the comparative research, including source coverage, agreements, and differences. It is research context; it does not override the requirements in this document.
 
 ## Companion Documents
 
@@ -130,7 +130,7 @@ The requirements above are a project standard informed by the references in thei
 | --- | --- |
 | [NAV-002 Glossary](NAV-002_Glossary.md) | Definitions for technical terms used in project documentation. |
 | [NAV-003 Acronyms](NAV-003_Acronyms.md) | Expansions and meanings of acronyms used in project documentation. |
-| [Working Language Standards Review](../ref/language-standards.md) | Comparative research and source coverage for this standard. |
+| [REF-001 Language Standards Research](REF-001_Language_Standards_Research.md) | Comparative research and source coverage for this standard. |
 
 ## Sources
 
