@@ -9,7 +9,7 @@ Partially implemented:
 | Design Portion | Implementing Files or Status |
 | --- | --- |
 | Document types | [TMP-DES](templates/TMP-DES.md), [TMP-REF](templates/TMP-REF.md), [TMP-NAV](templates/TMP-NAV-1.md), [TMP-OPS](templates/TMP-OPS.md), and [TMP-USR](templates/TMP-USR.md) provide document skeletons. |
-| Dedicated document-type designs | [DES-002](DES-002_Design_Document_Design.md), [DES-005](DES-005_Reference_Document_Design.md), [DES-006](DES-006_Navigation_Document_Design.md), and [DES-007](DES-007_Developer_Instructions_Document_Design.md) cover DES, REF, NAV, and OPS. [DES-008](DES-008_User_Instructions_Document_Design.md) is a skeleton for USR. |
+| Dedicated document-type designs | [DES-002](DES-002_Design_Document_Design.md), [DES-005](DES-005_Reference_Document_Design.md), [DES-006](DES-006_Navigation_Document_Design.md), [DES-007](DES-007_Developer_Instructions_Document_Design.md), and [DES-008](DES-008_User_Instructions_Document_Design.md) cover DES, REF, NAV, OPS, and USR. |
 | Navigation | [NAV-001](NAV-001_Table_Of_Contents.md) indexes documents by type. |
 | Common elements and file names | Present in documents such as [DES-002](DES-002_Design_Document_Design.md); consistency across the repository has not been fully assessed. |
 | Retiring documents | [NAV-001](NAV-001_Table_Of_Contents.md) lists no retired documents; compliance with the process has not been assessed. |
