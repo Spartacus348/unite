@@ -1,0 +1,108 @@
+# DES-001 Documentation Design
+
+This document describes how documentation is to be organized.
+
+## Design Status
+
+Partially implemented:
+
+| Design Portion | Implementing Files or Status |
+| --- | --- |
+| Document types | [TMP-DES](templates/TMP-DES.md), [TMP-REF](templates/TMP-REF.md), [TMP-NAV](templates/TMP-NAV-1.md), [TMP-OPS](templates/TMP-OPS.md), and [TMP-USR](templates/TMP-USR.md) provide document skeletons. |
+| Dedicated document-type designs | [DES-002](DES-002_Design_Document_Design.md), [DES-005](DES-005_Reference_Document_Design.md), and [DES-006](DES-006_Navigation_Document_Design.md) cover DES, REF, and NAV. [DES-007](DES-007_Developer_Instructions_Document_Design.md) and [DES-008](DES-008_User_Instructions_Document_Design.md) are skeletons for OPS and USR. |
+| Navigation | [NAV-001](NAV-001_Table_Of_Contents.md) indexes documents by type. |
+| Common elements and file names | Present in documents such as [DES-002](DES-002_Design_Document_Design.md); consistency across the repository has not been fully assessed. |
+| Retiring documents | [NAV-001](NAV-001_Table_Of_Contents.md) lists no retired documents; compliance with the process has not been assessed. |
+
+Existing documents have not been comprehensively assessed for compliance, and documentation-first practice has not been assessed across the codebase.
+
+### Design Analysis
+
+The boundary between a focused document and too many short documents depends on judgment. Navigation and search depend on useful titles, terminology, and maintained links; this design does not establish a measurable threshold for ease of discovery. The expertise assumed by developer instructions may deter unqualified action, but it is not an access control or a guarantee against harm. The retirement process has not been exercised on an identified retired document, so its practical effects on existing links are uncertain.
+
+## Purpose
+
+Users and developers need information relevant to this software to be easy to find. If code becomes the definition of the software's behavior, the distinction between design and implementation becomes blurred. In addition, users new to the software need to be able to use the software well and have access to its features without being an expert in the code.
+
+## Requirements
+
+This design covers the organization and common elements of project-authored documentation, including documents in formats other than Markdown. It does not govern the content of third-party material or specify the detailed layout of each document type. Its readers include users looking for guidance and developers recording or reviewing the software's design.
+
+1. Readers must be able to identify a document's subject and purpose and distinguish its kind of information from other kinds.
+2. Readers must be able to find relevant documents and navigate to related information and specific sections.
+3. Readers must be able to search for information using terms that describe its subject.
+4. Documents of the same kind must have a recognizable, consistent layout.
+5. Software design decisions must be documented before their implementation so that the implementation can be checked against the design.
+6. Documents should remain focused on their subjects without fragmenting related information into unnecessary stubs.
+7. External reference information must be distinguishable from developer-generated design and be available for reference.
+8. Instructions must identify their intended starting point and goal and provide detail appropriate to their intended audience.
+
+## Design
+
+### Document Types
+
+Documents will be organized into six types: one template type, and then five informative types:
+1. Design (DES)
+2. Reference (REF)
+3. Navigation (NAV)
+4. Developer instructions (OPS)
+5. User instructions (USR)
+
+Template documents will hold the skeleton layout of each other doc type. The function of each of the informative types will be described in dedicated design documents.
+
+Design documents store the requirements and design of a specific aspect of the software. They should be focused. When a document begins covering multiple design aspects or grows too detailed, splitting it into separate documents is a matter of judgment. Each document stands on its own within its topic and level of detail, referring to related documents when it reaches outside that scope.
+
+Reference documents hold information that is not developer-generated, but is still important for users to know. They should be easy to refer to and kept separate from developer-generated facts. Like design documents, reference documents should be focused and not grow too large.
+
+Navigation documents aid in navigation for a specific topic. They primarily consist of lookups and links to other documents. [DES-006](DES-006_Navigation_Document_Design.md) defines table and package formats for collections of different sizes.
+
+Developer instructions are step-by-step guides for developers and code-involved parties to achieve a specific goal from a specific starting point. They assume enough expertise to discourage a non-expert from carrying out actions whose consequences they do not understand, while giving qualified operators enough detail that they do not need to know the precise procedure by heart.
+
+User instructions, like developer instructions, guide a user from a specific starting point to a specific goal. Their assumed expertise and level of detail are appropriate to the intended user and task.
+
+### Finding Information
+
+Navigation documents provide subject-based lookups and links, including a table of contents organized by document type. Descriptive titles, file names, headings, and subject terminology help readers find information by browsing or text search. For a format whose contents cannot be searched as text, a searchable navigation document can describe and link to it. Links between documents and sections lead readers to related detail without requiring it to be repeated.
+
+### Design and Implementation
+
+Design decisions are recorded in design documents before the corresponding code is written or changed. When implementation reveals that a design needs to change, the design is revised before the corresponding implementation change. A design document's status identifies its implementation and known gaps, allowing readers to see where the documented design is not yet fully reflected in the code.
+
+### Document Headers
+
+Document headings should support links to specific sections. Linking between sections and documents is encouraged to allow for the discoverability of information, and to minimize the amount of repeated information.
+
+### Common Documentation Elements
+
+This subsection describes common elements of project documents.
+
+#### Title
+
+Each document should have a title that matches the file name. Under each title should be a brief, one-sentence description of the document to provide a quick relevance check.
+
+#### Companion Documents Table
+
+This table lists documents with a specific relationship to the document's subject. For example, a design may rely on an outside tool, or an instruction set might rely on a design. A language standard or template that applies generally to every document of a type does not need to be listed as a companion. The table has two columns: a link to the companion, and a brief description of how it is relevant.
+
+#### Sources Table
+
+A document may include a Sources table listing its sources and their relevance. When present, it is placed in a Sources section at the bottom of the document, after Companion Documents. The Sources section may also contain citation definitions, including footnotes, without a table.
+
+### File Names
+
+File names should be short but descriptive. Informative Markdown documents use `ABC-###_Descriptive_Name.md`, where `ABC` is the document type and `###` is a sequential number. Documents should be numbered sequentially within their type, with no gaps except for retired documents. Templates use `TMP-ABC.md`, where `ABC` identifies the document type.
+
+### Retiring Documents
+
+If a document is no longer relevant, it should be retired. Retired documents should be moved to a separate directory and should be clearly marked as retired. Retired documents should not be deleted, as they may still be referenced by other documents. Obsolete documents gain a header under the title explaining when and why the document was marked as obsolete.
+
+## Companion Documents
+
+| Document | Description |
+| --- | --- |
+| [TMP-DES](templates/TMP-DES.md) | Template for Design Documents |
+| [TMP-REF](templates/TMP-REF.md) | Template for Reference Documents |
+| [TMP-NAV](templates/TMP-NAV-1.md) | Template for Navigation Documents |
+| [TMP-OPS](templates/TMP-OPS.md) | Template for Operations Documents |
+| [TMP-USR](templates/TMP-USR.md) | Template for User Documentation |
+

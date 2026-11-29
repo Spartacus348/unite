@@ -1,0 +1,53 @@
+# DES-005 Reference Document Design
+
+This document defines the reference document type for contributors who write or review project documentation.
+
+## Design Status
+
+Partially implemented:
+
+| Design Portion | Implementing Files or Status |
+| --- | --- |
+| Reference document skeleton | [TMP-REF](templates/TMP-REF.md) provides summary, information, companion documents, and sources sections. |
+| Reference content and use | Unimplemented: no project REF documents are present yet, so the content guidance has not been implemented in a REF document. |
+
+### Design Analysis
+
+The appropriate level of detail and the boundary between related reference topics require judgment. External facts can change, so the accuracy and applicability of a reference depend on its sources and the versions or conditions they describe. The layout and guidance have not yet been evaluated through use in a project REF document.
+
+## Purpose
+
+Developers and readers need accessible information about external facts that the software interacts with, such as third-party library behavior or external standards. These facts are not designed by the project developers, and embedding their details in design documents would obscure the distinction between external knowledge and project decisions.
+
+## Requirements
+
+This design applies to project-authored REF documents describing external subjects relevant to the software. It does not govern the external sources themselves or prescribe the software's response to those subjects.
+
+1. Readers must be able to identify the external subject and find relevant facts about it.
+2. Reference information must be distinguishable from project design decisions.
+3. Readers must be able to identify the provenance and applicable context of documented facts where known.
+4. Reference information should be organized for lookup and remain focused enough to navigate without unnecessary duplication.
+
+## Design
+
+### Content and Scope
+
+Reference documents describe facts about subjects outside the project's design, such as an external protocol, standard, service, or library. They contain relevant findings, not just links to sources. Project-specific choices about how the software uses those facts belong in design documents; a REF can link to those documents without restating their decisions.
+
+Each REF focuses on a subject and stands on its own within its topic and level of detail. Related subjects can be linked rather than repeated, and splitting a growing reference is a matter of judgment.
+
+### Layout
+
+Reference documents read like wiki pages rather than formal designs or procedural guides. An opening description identifies the subject, and a summary gives readers a quick overview. The information is organized under descriptive headings suited to the subject; the template's Information section is a starting point, not a fixed outline for the facts. Tables, examples, and links may be used where they help readers find or understand information.
+
+The Companion Documents table records specifically related project documents as described in [DES-001](DES-001_Documentation_Design.md); it may be empty. An optional Sources section follows it at the bottom of the document.
+
+### Sources and Context
+
+Relevant sources are identified so readers can trace facts back to their origin. Citations may appear alongside the facts they support or in the optional Sources section. Where known and relevant, the reference identifies versions, dates, conditions, or limitations that affect whether a fact applies, and distinguishes uncertainty from established information. A source link supplements the documented findings rather than replacing them.
+
+## Companion Documents
+
+| Document | Description |
+| --- | --- |
+| [DES-001](DES-001_Documentation_Design.md) | Defines document types and common documentation elements. |
