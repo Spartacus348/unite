@@ -1,0 +1,82 @@
+# DES-006 Navigation Document Design
+
+This document defines navigation documents for contributors who write or review project documentation.
+
+## Design Status
+
+Partially implemented:
+
+| Design Portion | Implementing Files or Status |
+| --- | --- |
+| Table format | [TMP-NAV](templates/TMP-NAV-1.md) provides a table skeleton, and [NAV-001](NAV-001_Table_Of_Contents.md) uses tables for navigation. Existing NAV documents have not been comprehensively assessed against this design. |
+| Package format | [TMP-NAV-2](templates/TMP-NAV-2/doc.md) provides a package skeleton; no NAV package has yet implemented the format. |
+| Package entry point | The template links to the package files and includes Purpose, Search Usage, Key, and Companion Documents sections; the topic and search usage remain to be supplied. |
+| Package data and schema | The template's `entries.jsonl` is empty, and its `schema.json` defines the common entry identifier; topic-specific fields remain to be supplied. |
+| Search and extraction | Unimplemented: the template's `search.sh` is empty. |
+
+### Design Analysis
+
+The point at which tables become too long for human navigation depends on judgment and has no fixed row limit. The package layout, search interface, and key have not yet been evaluated through use. Maintaining the key and data together requires review to prevent missing or stale routes.
+
+## Purpose
+
+Readers need to find information within a specific topic without knowing its exact location. Short collections need a readily browsable format, while large collections need both searchable data and a human-readable way to narrow down the choices.
+
+## Requirements
+
+This design applies to project-authored navigation (NAV) documents. It covers lookup information and links, not the detailed content of the documents being indexed.
+
+1. Readers must be able to identify the topic and purpose of a NAV document and find relevant entries and their destinations or definitions.
+2. Navigation collections must be navigable by both people and computers across a wide range of collection sizes.
+3. Navigation information must be maintainable as entries and destinations change.
+
+## Design
+
+### Scope and Format Selection
+
+A NAV document provides lookups for a focused topic, such as a table of contents, glossary, or acronym list. Entries provide the information needed to identify the subject and either its definition or a link to its destination. Links can point to specific sections when that helps readers find the information.
+
+The author selects the format according to whether readers can reasonably scan and navigate the collection. Relevant factors include the number and length of entries, the number of tables, and how easily readers can distinguish choices. There is no fixed size threshold. A growing collection changes to the package format when tables no longer support human navigation; a smaller collection can return to tables if they again provide practical navigation.
+
+### Table Format
+
+The table format is a Markdown document with a title, an opening description, and a Purpose section. Its main body consists of one or more Markdown tables under descriptive headings. Columns suit the topic and identify each entry and its destination or definition. Tables may group entries by category or order them alphabetically when this improves lookup.
+
+The document ends with the Companion Documents table described in [DES-001](DES-001_Documentation_Design.md), followed by an optional Sources section. [TMP-NAV](templates/TMP-NAV-1.md) provides a starting skeleton.
+
+### Package Format
+
+A package groups the following files in a directory named `NAV-###_Descriptive_Name`, using the document's NAV identifier and descriptive name:
+
+| File | Role |
+| --- | --- |
+| `doc.md` | Entry point describing the topic, purpose, package contents, search usage, and human navigation key. |
+| `entries.jsonl` | Newline-delimited JavaScript Object Notation (JSON) data, with one complete entry object per line. |
+| `schema.json` | JSON Schema defining one entry object and its fields. |
+| `search.sh` | Bash script for searching entries and extracting an entry by identifier. |
+
+The [TMP-NAV-2](templates/TMP-NAV-2/doc.md) package is a starting skeleton for this format; its schema can be extended for a topic, and its search script remains to be developed.
+
+The Markdown entry point uses the common title, opening description, Purpose, and Companion Documents elements. It links to the other package files and any applicable Sources section follows Companion Documents. Indexes and companion links point to this entry point rather than only to the package directory.
+
+Each entry has a nonempty string `id` that is unique within the package. An identifier remains stable when an entry's other fields change, and is not reused for a different entry. The schema requires `id` and defines the remaining fields, their types, and which are required. The data supplies the topic-specific identification, destination, or definition needed for lookup. Links stored in entries identify their destination clearly, including the base used to resolve relative paths.
+
+### Search and Extraction
+
+The package entry point documents the script's prerequisites, invocation, search behavior, output, and exit statuses. The script accepts a search term to find relevant entries and an exact `id` to extract a single entry. It emits matching complete JSON objects as newline-delimited JSON, including their identifiers, so output can be used by people or other tools. A missing identifier or search with no matches is distinguishable from a successful match, and malformed input or other errors are reported rather than silently treated as no matches.
+
+The package defines which fields are searched and how terms are matched. The script resolves its data file relative to the package, so it works regardless of the caller's current directory. Any required external tools are identified in the entry point.
+
+### Human Navigation Key
+
+The Markdown entry point contains a dichotomous key that guides readers from broad distinctions to individual entries. A stage may offer two or more clearly labeled choices. Each choice describes an observable distinction and leads to another labeled stage or to one or more entry identifiers; a reader can follow the stages without executing the script. A terminal choice with multiple identifiers provides enough distinguishing information to select the intended entry.
+
+Every entry is reachable through at least one route, and every terminal identifier resolves to an entry in `entries.jsonl`. The key explains how to retrieve the full entry by identifier using `search.sh`. Choices and routes are updated when entries change so that neither missing entries nor stale identifiers remain.
+
+## Companion Documents
+
+| Document | Description |
+| --- | --- |
+| [DES-001 Documentation Design](DES-001_Documentation_Design.md) | Defines document types, common elements, and file naming. |
+| [DES-009 NAV Package Script Interface](DES-009_NAV_Package_Script_Interface.md) | Will design the package search script interface. |
+| [NAV-001 Table of Contents](NAV-001_Table_Of_Contents.md) | Indexes project documents by type. |
