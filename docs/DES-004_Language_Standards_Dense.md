@@ -27,7 +27,7 @@ Apply the following rules unless an exact code, identifier, command, literal val
 
 ### Audience and Prose
 
-- Identify the reader and purpose. Assume basic Rust knowledge, but explain library-specific concepts and necessary context.
+- Identify the reader and purpose. Assume developers are experts in the language the tool is written in, but explain library-specific concepts and necessary context.
 - Be concise, direct, and precise. Lead with the needed action, result, or decision; use familiar words, concrete verbs, and accurate technical terms. Remove filler, repetition, vague modifiers, and unclear noun strings without losing necessary detail.
 - Prefer active voice when it clarifies the actor. Use passive voice when the actor is unknown, unimportant, or less useful than the result. State whether behavior is required, recommended, or optional, and do not imply unsupported guarantees.
 - Use neutral, inclusive wording and address the reader as “you” when useful. Prefer positive, unambiguous conditions; avoid double negatives, nested exceptions, and slashes when spelling out the meaning is clearer. Preserve negative wording when it states a restriction, failure, or safety condition more accurately. Write “and” instead of `&` except in official names and exact identifiers.

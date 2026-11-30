@@ -33,9 +33,9 @@ Scope: This design covers instructions for end users performing specific tasks w
 
 ## Design
 
-USR documents guide end users through a focused task, from a specified starting situation to an observable result. They identify their intended users and any task-specific knowledge they need. Unlike OPS documents, they do not assume development experience, Rust knowledge, or familiarity with the project's internals. They explain unfamiliar terms and provide or link to beginner-appropriate guidance for prerequisites, controls, inputs, and actions. Links needed to complete the task lead to information suitable for the same audience.
+USR documents guide end users through a focused task, from a specified starting situation to an observable result. They identify their intended users and any task-specific knowledge they need. Unlike OPS documents, they do not assume development experience, knowledge of the tool's implementation language, or familiarity with the project's internals. They explain unfamiliar terms and provide or link to beginner-appropriate guidance for prerequisites, controls, inputs, and actions. Links needed to complete the task lead to information suitable for the same audience.
 
-The general standards in [DES-003](DES-003_Language_Standards.md) apply, except that USR documents do not assume the basic Rust knowledge described in L1. The procedure and notice standards in [DES-010](DES-010_Procedure_Language_Standards.md) also apply to USR documents, with references to operators read as users. The instructions provide sufficient detail for users to apply those standards without developer expertise.
+The general standards in [DES-003](DES-003_Language_Standards.md) apply, except that USR documents do not assume the developer language expertise described in L1. The procedure and notice standards in [DES-010](DES-010_Procedure_Language_Standards.md) also apply to USR documents, with references to operators read as users. The instructions provide sufficient detail for users to apply those standards without developer expertise.
 
 USR documents have the sections from Purpose through Procedure below, in order before the common Companion Documents section. A section remains present when it has no applicable entries and states that none apply.
 

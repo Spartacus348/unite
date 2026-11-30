@@ -13,7 +13,7 @@ Partially implemented:
 
 ### Design Analysis
 
-The assumed Rust knowledge may be inappropriate for some audiences; DES-008 explicitly overrides it for user instructions, but other audiences may also need different assumptions. A review of representative documentation and comments could evaluate whether readers receive enough context.
+The assumed language expertise may be inappropriate for some audiences; DES-008 explicitly overrides it for user instructions, but other audiences may also need different assumptions. A review of representative documentation and comments could evaluate whether readers receive enough context.
 
 Many rules require editorial judgment, and automated markup checks cannot establish clarity or accessibility. The practical review burden and consistency of applying the standards across different kinds of content need evaluation.
 
@@ -27,7 +27,7 @@ The following requirements are standards for this repository. Sentence-length an
 
 ### L1. Establish the Reader and Purpose
 
-Make the title and opening identify the intended reader and explain what the page covers or helps them do. Assume basic Rust knowledge, but explain library-specific concepts and context a new reader needs. [^1]
+Make the title and opening identify the intended reader and explain what the page covers or helps them do. Assume developers are experts in the language the tool is written in, but explain library-specific concepts and context a new reader needs. [^1]
 
 ### L2. Prefer Direct, Simple, Precise Language
 
@@ -149,7 +149,7 @@ The requirements above are a project standard informed by the references in thei
 
 ## Sources
 
-[^1]: Audience and purpose: [Google, “Layout”](https://github.com/google/styleguide/blob/8bdadbb0732b387aaa26f553dd9033484d1a2071/docguide/style.md#layout); [Red Hat, concept-module guidance](https://github.com/redhat-documentation/modular-docs/blob/8c77a75295affc4748f1f6701c070c662fab57a2/modular-docs-manual/content/topics/module_guidelines-concept.adoc); [GOV.UK, “Understand content design”](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/plan-manage-content/understand-content-design.md); [arc42, requirements overview](https://docs.arc42.org/section-1/). Assuming basic Rust knowledge is a project choice.
+[^1]: Audience and purpose: [Google, “Layout”](https://github.com/google/styleguide/blob/8bdadbb0732b387aaa26f553dd9033484d1a2071/docguide/style.md#layout); [Red Hat, concept-module guidance](https://github.com/redhat-documentation/modular-docs/blob/8c77a75295affc4748f1f6701c070c662fab57a2/modular-docs-manual/content/topics/module_guidelines-concept.adoc); [GOV.UK, “Understand content design”](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/plan-manage-content/understand-content-design.md); [arc42, requirements overview](https://docs.arc42.org/section-1/). Assuming developer expertise in the tool's implementation language is a project choice.
 [^2]: Concise and precise wording: [Google, “Minimum viable documentation”](https://github.com/google/styleguide/blob/8bdadbb0732b387aaa26f553dd9033484d1a2071/docguide/best_practices.md#minimum-viable-documentation); [Microsoft, “Use simple words”](https://github.com/MicrosoftDocs/microsoft-style-guide/blob/c6945c32294e845a84b192a094fb1b7c2c452a6a/styleguide/word-choice/use-simple-words-concise-sentences.md); [GOV.UK, “Clear language”](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/writing-guidelines/clear-language.md); [Digital.gov, “Writing for understanding”](https://digital.gov/guides/plain-language/writing/style).
 [^3]: These are project choices selected by the user, not a uniform rule in the references: avoid word-shortening contractions; use American spelling and the serial comma; use numerals in ordinary prose; format dates as `YYYY-MM-DD`. Relevant comparisons include [GOV.UK, contractions](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/writing-guidelines/clear-language.md#be-careful-with-contractions) and [Digital.gov, numbers](https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/about/style-guide.md#numbers).
 [^4]: [Merriam-Webster Dictionary](https://www.merriam-webster.com/). Using it as the default for established American English forms and compound hyphenation is the project’s selected reference.
