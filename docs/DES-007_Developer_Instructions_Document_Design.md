@@ -15,7 +15,7 @@ Partially implemented:
 | Design Portion | Implementing Files or Status |
 | --- | --- |
 | OPS section layout | [TMP-OPS](templates/TMP-OPS.md) provides the section skeleton and resource and notice index tables. |
-| Complete procedures and hazard handling | [OPS-001](OPS-001_Creating_a_Document.md), [OPS-002](OPS-002_Editing_a_Document.md), and [OPS-003](OPS-003_Retiring_a_Document.md) are incomplete skeletons; their procedures and hazards remain to be defined. |
+| Complete procedures and hazard handling | [OPS-001](OPS-001_Creating_a_Document.md), [OPS-002](OPS-002_Editing_a_Document.md), and [OPS-003](OPS-003_Retiring_a_Document.md) are incomplete skeletons; OPS-001 contains draft steps, but complete procedures and assessed hazards remain to be defined. |
 
 <a id="section-purpose">
 </a>
@@ -87,18 +87,18 @@ This section lists resources collected during the procedure and retained for lat
 
 The Procedure takes the operator from the [entry conditions](#section-entry-conditions) to the [exit conditions](#section-exit-conditions), with the information or links needed for each action and applicable verification. It identifies consequential, credible failure modes and their responses. Full warnings and cautions appear before the affected actions, including at the start of the Procedure for task-wide hazards. Each notice has a unique, stable link target immediately before its text, so an index link does not skip past the notice. A descriptive heading can serve as the target.
 
-Each notice states when to stop or escalate and whether recovery is possible, and provides or links to applicable remediation. Procedural recovery steps remain outside the notice, even when there are two or fewer; the notice links directly to those steps. A remediation procedure of two steps or fewer may be in the same document; one requiring more than two steps must be in its own OPS document.
+Each notice states when to stop or escalate and whether recovery is possible, and provides or links to applicable remediation. Procedural recovery steps remain outside the notice, even when there are 2 or fewer; the notice links directly to those steps. A remediation procedure of 2 steps or fewer may be in the same document; one requiring more than 2 steps must be in its own OPS document.
 
 When recovery is possible, remediation identifies the state it restores, checks needed before continuing, and the exact disposition: where to resume or retry, whether to restart, or whether to stop or escalate. If recovery is not possible, the response states this and identifies when and how to stop or escalate. A failed check directs the operator to its response rather than allowing an assumed continuation.
 
 <a id="section-design-analysis">
 </a>
 
-### Design Analysis
+## Design Analysis
 
 The adequacy of the layout and the threshold for documenting a risk require review through actual procedures. The template alone cannot establish that a procedure is accurate, usable, or safe. The expected knowledge of a qualified operator is not defined, so authors may leave out information operators need.
 
-The two-step boundary for placing remediation in a separate document may fragment recovery and make it harder to find where to resume. Representative recovery tasks with intended operators could evaluate the boundary and the clarity of cross-document navigation.
+The 2-step boundary for placing remediation in a separate document may fragment recovery and make it harder to find where to resume. Representative recovery tasks with intended operators could evaluate the boundary and the clarity of cross-document navigation.
 
 <a id="section-companion-documents">
 </a>

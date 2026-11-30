@@ -25,6 +25,11 @@ Unimplemented.
 
 ## Design
 
+<a id="section-design-analysis">
+</a>
+
+## Design Analysis
+
 <a id="section-companion-documents">
 </a>
 

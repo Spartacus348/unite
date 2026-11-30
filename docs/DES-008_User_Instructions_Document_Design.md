@@ -99,7 +99,7 @@ The Procedure takes the user from the [entry conditions](#section-entry-conditio
 
 Full warnings and cautions appear before affected actions, including at the start of the Procedure for task-wide hazards. Each notice has a unique, stable link target immediately before its text, so an index link does not skip past the notice. A descriptive heading can serve as the target.
 
-Each notice states when to stop or seek help and whether recovery is possible, and provides or links to applicable remediation. Procedural recovery steps remain outside the notice, even when there are two or fewer; the notice links directly to those steps. A remediation procedure of two steps or fewer may be in the same document; one requiring more than two steps must be in its own USR document.
+Each notice states when to stop or seek help and whether recovery is possible, and provides or links to applicable remediation. Procedural recovery steps remain outside the notice, even when there are 2 or fewer; the notice links directly to those steps. A remediation procedure of 2 steps or fewer may be in the same document; one requiring more than 2 steps must be in its own USR document.
 
 When recovery is possible, remediation identifies the state it restores, checks needed before continuing, and the exact disposition: where to resume or retry, whether to restart, or whether to stop or seek help. If recovery is not possible, the response states this and identifies when and how to stop or seek help. A failed check directs the user to its response rather than allowing an assumed continuation.
 
@@ -108,16 +108,16 @@ When recovery is possible, remediation identifies the state it restores, checks 
 
 ### Illustrations
 
-Illustrations are encouraged when they help users locate controls, understand a sequence, or recognize an expected result. Place them near the relevant instructions, keep them accurate as the software changes, and avoid exposing private information in screenshots. Illustrations supplement rather than replace the instructions: provide useful alt text and essential information in text, and do not rely on color or visual position alone.
+Illustrations are encouraged when they help users locate controls, understand a sequence, or recognize an expected result. They appear near the relevant instructions, remain accurate as the software changes, and do not expose private information in screenshots. Illustrations supplement rather than replace the instructions: they have useful alt text, essential information is also provided in text, and the instructions do not rely on color or visual position alone.
 
 <a id="section-design-analysis">
 </a>
 
-### Design Analysis
+## Design Analysis
 
 The layout and level of detail need review with intended users performing real tasks. The need for illustrations and the threshold for documenting a risk require judgment; a template alone cannot establish that instructions are usable, accurate, or safe. Review should include tasks without illustrations and failed checks requiring recovery.
 
-The two-step boundary for separate remediation may fragment recovery and make it harder for users to find where to resume. DES-010 was written for developer procedures and is explicitly applied here to user instructions; whether its language and notice rules need further adaptation for users requires evaluation.
+The 2-step boundary for separate remediation may fragment recovery and make it harder for users to find where to resume. DES-010 was written for developer procedures and is explicitly applied here to user instructions; whether its language and notice rules need further adaptation for users requires evaluation.
 
 <a id="section-companion-documents">
 </a>

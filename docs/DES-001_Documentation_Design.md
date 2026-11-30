@@ -3,7 +3,7 @@
 
 # DES-001 Documentation Design
 
-This document describes how documentation is to be organized.
+This document describes how project documentation is organized for contributors and readers.
 
 <a id="section-design-status">
 </a>
@@ -18,7 +18,7 @@ Partially implemented:
 | Dedicated document-type designs | [DES-002](DES-002_Design_Document_Design.md), [DES-005](DES-005_Reference_Document_Design.md), [DES-006](DES-006_Navigation_Document_Design.md), [DES-007](DES-007_Developer_Instructions_Document_Design.md), and [DES-008](DES-008_User_Instructions_Document_Design.md) cover DES, REF, NAV, OPS, and USR. |
 | Navigation | [NAV-001](NAV-001_Table_Of_Contents.md) indexes documents by type. |
 | Common elements and file names | Present in documents such as [DES-002](DES-002_Design_Document_Design.md); consistency across the repository has not been fully assessed. |
-| Heading link targets | The Markdown documentation library and its templates use explicit targets, except for DES-004. |
+| Heading link targets | Markdown documents and templates use explicit targets where implemented; consistency across the library has not been fully assessed. DES-004 is exempt. |
 | Retiring documents | [NAV-001](NAV-001_Table_Of_Contents.md#section-retired-documents) lists no retired documents; compliance with the process has not been assessed. |
 
 Existing documents have not been comprehensively assessed for compliance, and documentation-first practice has not been assessed across the codebase.
@@ -56,7 +56,7 @@ This design covers the organization and common elements of project-authored docu
 
 ### Document Types
 
-Documents will be organized into six types: one template type, and then five informative types:
+Documents are organized into 6 types: a template type and 5 informative types:
 1. Design (DES)
 2. Reference (REF)
 3. Navigation (NAV)
@@ -112,14 +112,14 @@ This subsection describes common elements of project documents.
 
 #### Title
 
-Each document should have a title that matches the file name. Under each title should be a brief, one-sentence description of the document to provide a quick relevance check.
+Each document should have a title that matches the file name. Under each title should be a brief, single-sentence description of the document to provide a quick relevance check.
 
 <a id="section-companion-documents-table">
 </a>
 
 #### Companion Documents Table
 
-This table lists documents with a specific relationship to the document's subject. For example, a design may rely on an outside tool, or an instruction set might rely on a design. A language standard or template that applies generally to every document of a type does not need to be listed as a companion. The table has two columns: a link to the companion, and a brief description of how it is relevant.
+This table lists documents with a specific relationship to the document's subject. For example, a design may rely on an outside tool, or an instruction set might rely on a design. A language standard or template that applies generally to every document of a type does not need to be listed as a companion. The table has 2 columns: a link to the companion, and a brief description of how it is relevant.
 
 <a id="section-sources-table">
 </a>

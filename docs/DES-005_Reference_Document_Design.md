@@ -15,7 +15,7 @@ Partially implemented:
 | Design Portion | Implementing Files or Status |
 | --- | --- |
 | Reference document skeleton | [TMP-REF](templates/TMP-REF.md) provides summary, information, companion documents, and sources sections. |
-| Reference content and use | [REF-001](REF-001_Language_Standards_Research.md) and [REF-002](REF-002_Procedure_Language_Standards_Research.md) document external language guidance. |
+| Reference content and use | [REF-001](REF-001_Language_Standards_Research.md) and [REF-002](REF-002_Procedure_Language_Standards_Research.md) document external language guidance and cite sources. Their full compliance with this design, including scope and source context, has not been assessed. |
 
 <a id="section-purpose">
 </a>
@@ -69,7 +69,7 @@ Relevant sources are identified so readers can trace facts back to their origin.
 <a id="section-design-analysis">
 </a>
 
-### Design Analysis
+## Design Analysis
 
 The appropriate level of detail and the boundary between related reference topics require judgment. Too little detail or excessive splitting can make facts difficult to find and interpret. The layout needs evaluation across reference topics, including whether readers can find facts and trace them to their sources.
 

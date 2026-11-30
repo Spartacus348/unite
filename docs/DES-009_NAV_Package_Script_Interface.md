@@ -48,7 +48,7 @@ The package script helps people and other programs find and retrieve complete en
 
 ### Data and Result Formats
 
-Package data remains in `entries.jsonl`, with one complete entry object per line. Entry results are returned as a top-level JSON array rather than JSON Lines; tools that require JSON Lines can convert the array with `jq -c '.[]'`. Schema retrieval returns the schema itself.
+Package data remains in `entries.jsonl`, with a single complete entry object per line. Entry results are returned as a top-level JSON array rather than JSON Lines; tools that require JSON Lines can convert the array with `jq -c '.[]'`. Schema retrieval returns the schema itself.
 
 Searchable fields must be declared directly under `properties` with a scalar `type`, or `type: array` and a scalar `items.type`. Schema compositions and references can be used for validation but not to determine searchable field types. Nested objects and nested arrays are not searchable or sortable. Field names `and` and `or` are reserved for filter groups.
 
@@ -79,7 +79,7 @@ Repeated filters within each source group are combined with AND. The term, ident
 
 ### Filter Format
 
-Filters supplied as arguments and in saved files use the same JSON structure. Each filter is a nonempty JSON object. Its field conditions are combined with AND. A field condition is either a scalar equality value or an object containing exactly one operator: `eq`, `contains`, `lt`, `lte`, `gt`, `gte`, `empty`, or `nonempty`. The last two require the literal value `true`. A group is `{"and": [FILTER, ...]}` or `{"or": [FILTER, ...]}` with a nonempty array; groups and field conditions may be mixed in one object and nested. Saved JSON filters cannot contain comments.
+Filters supplied as arguments and in saved files use the same JSON structure. Each filter is a nonempty JSON object. Its field conditions are combined with AND. A field condition is either a scalar equality value or an object containing exactly 1 operator: `eq`, `contains`, `lt`, `lte`, `gt`, `gte`, `empty`, or `nonempty`. The last 2 require the literal value `true`. A group is `{"and": [FILTER, ...]}` or `{"or": [FILTER, ...]}` with a nonempty array; groups and field conditions may be mixed in a single object and nested. Saved JSON filters cannot contain comments.
 
 Equality supports both a scalar shorthand such as `{"category": "security"}` and an explicit form such as `{"category": {"eq": "security"}}`. Text equality and containment are case-insensitive by default; lookup by exact `id` remains exact. On a string field, containment tests for a substring. On an array, equality and text containment match a whole element, not a substring: `security` matches `Security` but not `cybersecurity`. A numeric comparison on an array matches if any element satisfies it. Comparisons involving nested arrays and objects remain unspecified.
 
@@ -111,7 +111,7 @@ Searches validate entries against the schema by default; an explicit argument di
 
 By default, matching entries without errors are returned even when other entries have errors, and the script exits nonzero. A no-results-on-error option suppresses all entry results if any such errors occur. Short-circuiting may leave results incomplete. Without errors, no matches return `[]` and exit successfully; a single match is returned as a one-element array. Schema retrieval returns the schema itself, not an array.
 
-Exit status `0` means success, `1` means one or more entry errors, and `2` means an invocation, schema, dependency, or file error. Diagnostics go to standard error. Check the script's status before consuming results when partial results are unacceptable; a pipeline alone may not expose that status.
+Exit status `0` means success, `1` means at least 1 entry error, and `2` means an invocation, schema, dependency, or file error. Diagnostics go to standard error. Check the script's status before consuming results when partial results are unacceptable; a pipeline alone may not expose that status.
 
 <a id="section-usage-examples">
 </a>
@@ -126,7 +126,7 @@ The following examples assume the current directory is a package containing `sea
 {"id":"NAV-3","title":"Security Checklist","category":"security","score":3,"tags":[]}
 ```
 
-Retrieve the schema, all entries, or one exact identifier:
+Retrieve the schema, all entries, or a single exact identifier:
 
 ```bash
 bash search.sh --schema
@@ -134,7 +134,7 @@ bash search.sh
 bash search.sh --id NAV-1
 ```
 
-The last command returns a JSON array containing the complete `NAV-1` entry; `--id nav-1` returns `[]`. For a case-insensitive substring search across text fields and text-array elements, `bash search.sh --term security` matches all three entries.
+The last command returns a JSON array containing the complete `NAV-1` entry; `--id nav-1` returns `[]`. For a case-insensitive substring search across text fields and text-array elements, `bash search.sh --term security` matches all 3 entries.
 
 Combine a field condition with a nested group:
 
@@ -143,7 +143,7 @@ bash search.sh \
   --filter '{"category":"security","or":[{"score":{"gte":5}},{"tags":{"contains":"urgent"}}]}'
 ```
 
-This returns only `NAV-1`: its category is `security` and at least one condition in the `or` group matches. `--filter '{"tags":{"empty":true}}'` instead matches `NAV-3`. For array fields, `contains` matches a whole element: `"security"` matches `NAV-2`'s tags, but `"secur"` does not.
+This returns only `NAV-1`: its category is `security` and at least 1 condition in the `or` group matches. `--filter '{"tags":{"empty":true}}'` instead matches `NAV-3`. For array fields, `contains` matches a whole element: `"security"` matches `NAV-2`'s tags, but `"secur"` does not.
 
 Sort the security entries by descending score, using ascending ID to break score ties:
 
@@ -163,7 +163,7 @@ To reuse a filter, save the following as `security.json` in the caller's working
 bash search.sh --filter-file security.json --filter '{"score":{"gte":5}}' --combine or
 ```
 
-This returns `NAV-1`, `NAV-2`, and `NAV-3`: either the saved category filter or the argument's score filter matches. Use `--combine and` to require both, which returns only `NAV-1`. Repeated filters from the same source are ANDed before the two source groups are combined.
+This returns `NAV-1`, `NAV-2`, and `NAV-3`: either the saved category filter or the argument's score filter matches. Use `--combine and` to require both, which returns only `NAV-1`. Repeated filters from the same source are ANDed before the 2 source groups are combined.
 
 For downstream processing, suppress partial results and check the status before using the output. For example, with `jq` installed:
 
@@ -195,7 +195,7 @@ Alternatives considered:
 <a id="section-design-analysis">
 </a>
 
-### Design Analysis
+## Design Analysis
 
 Search is restricted to [directly declared scalar fields and scalar arrays](#section-data-and-result-formats), even when validation accepts more expressive schemas. This limits packages that use schema references, composition, or nested data; a future revision may need a way to resolve and query those structures.
 

@@ -3,7 +3,7 @@
 
 # DES-003 Language Standards
 
-This document defines language and comment-writing standards for the project. Apply these requirements to documentation and source comments. Preserve the exact spelling and behavior of code, application programming interface (API) identifiers, commands, literal input, and direct quotations where stated. Each requirement has source footnotes that identify its references and distinguish source guidance from project choices.
+This document defines language and comment-writing standards for the project. It is for contributors who write or review documentation and source comments. Source footnotes distinguish external guidance from project choices.
 
 <a id="section-design-status">
 </a>
@@ -22,14 +22,28 @@ Partially implemented:
 
 ## Purpose
 
-These standards make project documentation clear, concise, precise, and consistent for its intended readers. They apply to Markdown, generated API documentation, examples, and comments that ship with the software.
+These standards make project documentation clear, concise, precise, and consistent for its intended readers.
 
 <a id="section-requirements">
 </a>
 
 ## Requirements
 
-The following requirements are standards for this repository. Sentence-length and paragraph-length thresholds are review prompts, not automatic limits.
+This design applies to project documentation, including Markdown, generated application programming interface (API) documentation, and examples, as well as comments that ship with the software. It also covers editorial review comments. External research and its context are recorded in [REF-001 Language Standards Research](REF-001_Language_Standards_Research.md).
+
+1. Readers must be able to identify a document's audience and purpose and understand the information they need for its subject or task.
+2. Language must be clear, concise, precise, consistent, inclusive, and accessible to its intended readers.
+3. Documentation and comments must accurately describe relevant behavior, constraints, and safe use, and remain current as the software changes.
+4. Examples and navigation must support readers in finding and understanding relevant information.
+5. Writing standards must not alter exact code, API identifiers, commands, literal input, official names, or direct quotations.
+6. Contributors must be able to distinguish external source guidance from project choices.
+
+<a id="section-design">
+</a>
+
+## Design
+
+The following rules are the project language standard. Their footnotes identify supporting sources and project choices. Sentence-length and paragraph-length thresholds are review prompts, not automatic limits. REF-001 provides research context; it does not override these rules.
 
 <a id="section-l1-establish-the-reader-and-purpose">
 </a>
@@ -45,7 +59,7 @@ Make the title and opening identify the intended reader and explain what the pag
 
 Use the shortest familiar wording that preserves technical meaning. Prefer concrete verbs, name actors when useful, and remove vague modifiers, filler, and needless noun clusters. Do not replace precise technical terms with less accurate everyday words. [^2]
 
-Avoid word-shortening contractions. Use American English spellings except in official names and direct quotations. Use a serial comma in lists of three or more items. Use numerals in ordinary prose unless grammar requires otherwise. Format dates as `YYYY-MM-DD`. [^3]
+Avoid word-shortening contractions. Use American English spellings except in official names and direct quotations. Use a serial comma in lists of 3 or more items. Use numerals in ordinary prose unless grammar requires otherwise. Format dates as `YYYY-MM-DD`. [^3]
 
 Use Merriam-Webster as the default reference for established American English word forms and compound hyphenation. Use semicolons sparingly, only when they make a relationship or complex list clearer. [^4] [^5]
 
@@ -54,14 +68,14 @@ Use Merriam-Webster as the default reference for established American English wo
 
 ### L3. Keep Prose Concise Without Removing Needed Detail
 
-Lead with the result, decision, or action readers need. Remove repetition and stale or irrelevant material, and split dense passages when that improves understanding. Keep information needed to use an API, understand a constraint, or safely complete a task. Review sentences over 25 words and paragraphs over five sentences for clarity, but do not reject them solely for their length. [^6]
+Lead with the result, decision, or action readers need. Remove repetition and stale or irrelevant material, and split dense passages when that improves understanding. Keep information needed to use an API, understand a constraint, or safely complete a task. Review sentences over 25 words and paragraphs over 5 sentences for clarity, but do not reject them solely for their length. [^6]
 
 <a id="section-l4-use-terminology-consistently">
 </a>
 
 ### L4. Use Terminology Consistently
 
-Use one term for one concept. Prefer established software terminology when it is precise and likely to be understood. [^7]
+Use a single term for each concept. Prefer established software terminology when it is precise and likely to be understood. [^7]
 
 Expand an acronym unfamiliar to the intended reader at its first useful mention on each page. Record common special terms in [NAV-002 Glossary](NAV-002_Glossary.md) and acronyms in [NAV-003 Acronyms](NAV-003_Acronyms.md). Link to a definition when helpful, not at every occurrence. Latin abbreviations such as `e.g.` and `i.e.` are acceptable when readers are likely to understand them. [^8]
 
@@ -74,7 +88,7 @@ Prefer clear, neutral wording such as “allow list” and “block list” in p
 
 Prefer active voice when it clarifies the actor and action. Use passive voice when the actor is unknown, unimportant, or less useful than the result. [^10]
 
-Use gerund phrases for procedure titles and imperative sentences for steps. Separate prerequisites, steps, and verification where relevant, and keep each step focused on one action where practical. [^11]
+Use gerund phrases for procedure titles and imperative sentences for steps. Separate prerequisites, steps, and verification where relevant, and keep each step focused on a single action where practical. [^11]
 
 State whether behavior is required, recommended, or optional without implying a guarantee that the software does not provide. [^12]
 
@@ -98,7 +112,7 @@ Provide concise, useful alt text for informative images, and make essential imag
 
 Spell out prose words rather than using symbols when a screen reader may misread them. [^18]
 
-Use code spans for API identifiers and literal input. Format replaceable values as uppercase code spans, such as `API_TOKEN`, and identify them as placeholders to replace. Make clear that placeholders are not literal values to copy unchanged. [^19]
+Use code spans for API identifiers and literal input. Format replaceable values as uppercase code spans, such as `API_TOKEN` for a token the reader must supply, and identify them as placeholders to replace. Make clear that placeholders are not literal values to copy unchanged. [^19]
 
 <a id="section-l8-make-examples-useful-and-accurate">
 </a>
@@ -151,7 +165,7 @@ Review relevant documentation when software changes. Update inaccurate guidance,
 
 ### L14. Use a Consistent Title-Case Reference
 
-For non-Rustdoc headings and titles, use American Psychological Association (APA) Style, 7th edition, title case. Capitalize the first word and the first word of a subtitle. Capitalize the first word after a colon, em dash, or end punctuation. Capitalize major words and words of four or more letters. Capitalize both parts of a hyphenated major word, such as “Self-Report.” Lowercase articles, short conjunctions, and prepositions of three letters or fewer unless APA's positional and compound-word rules require capitals. Preserve proper names and exact API spelling. Consult APA guidance for edge cases rather than improvising exceptions. [^28]
+For non-Rustdoc headings and titles, use American Psychological Association (APA) Style, 7th edition, title case. Capitalize the first word and the first word of a subtitle. Capitalize the first word after a colon, em dash, or end punctuation. Capitalize major words and words of 4 or more letters. Capitalize both parts of a hyphenated major word, such as “Self-Report.” Lowercase articles, short conjunctions, and prepositions of 3 letters or fewer unless APA's positional and compound-word rules require capitals. Preserve proper names and exact API spelling. Consult APA guidance for edge cases rather than improvising exceptions. [^28]
 
 Rustdoc headings follow the external Rust documentation conventions, not this local title-case rule. Use the prescribed section names and capitalization exactly, such as `# Errors`, `# Panics`, `# Safety`, and `# Examples`. In headings, spelling out numbers below 10 is acceptable but not required. [^29]
 
@@ -204,18 +218,10 @@ Use relevant examples to clarify complex or unfamiliar behavior. Connect paragra
 
 Use double quotation marks for ordinary quotations and single quotation marks for quotations nested within them. Avoid italics for emphasis; use wording and structure instead. Use bold sparingly, and do not rely on bold alone to convey essential meaning. These conventions do not alter exact code, literal input, or source quotations. [^36]
 
-<a id="section-design">
-</a>
-
-## Design
-
-The requirements above are a project standard informed by the references in their footnotes. [REF-001](REF-001_Language_Standards_Research.md) records the comparative research, including source coverage, agreements, and differences. It is research context; it does not override the requirements in this document.
-
-
 <a id="section-design-analysis">
 </a>
 
-### Design Analysis
+## Design Analysis
 
 The assumed language expertise may be inappropriate for some audiences; [DES-008](DES-008_User_Instructions_Document_Design.md#section-design) explicitly overrides it for user instructions, but other audiences may also need different assumptions. A review of representative documentation and comments could evaluate whether readers receive enough context.
 
@@ -242,7 +248,7 @@ Many rules require editorial judgment, and automated markup checks cannot establ
 [^3]: These are project choices selected by the user, not a uniform rule in the references: avoid word-shortening contractions; use American spelling and the serial comma; use numerals in ordinary prose; format dates as `YYYY-MM-DD`. Relevant comparisons include [GOV.UK, contractions](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/writing-guidelines/clear-language.md#be-careful-with-contractions) and [Digital.gov, numbers](https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/about/style-guide.md#numbers).
 [^4]: [Merriam-Webster Dictionary](https://www.merriam-webster.com/). Using it as the default for established American English forms and compound hyphenation is the project’s selected reference.
 [^5]: [GOV.UK, “Semicolons”](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide#semicolons) advises against semicolons. Using them sparingly when they improve clarity is the user’s project choice, not GOV.UK’s rule.
-[^6]: Concision: [Google, “Minimum viable documentation”](https://github.com/google/styleguide/blob/8bdadbb0732b387aaa26f553dd9033484d1a2071/docguide/philosophy.md#minimum-viable-documentation); [Microsoft, “Be brief, be bold, be clear”](https://github.com/MicrosoftDocs/microsoft-style-guide/blob/c6945c32294e845a84b192a094fb1b7c2c452a6a/styleguide/scannable-content/index.md#be-brief-be-bold-be-clear); [GOV.UK, sentence and paragraph lengths](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/writing-guidelines/clear-language.md#keep-paragraphs-and-sentences-short); [Red Hat, concept-module guidance](https://github.com/redhat-documentation/modular-docs/blob/8c77a75295affc4748f1f6701c070c662fab57a2/modular-docs-manual/content/topics/module_guidelines-concept.adoc). The 25-word and five-sentence review prompts adapt GOV.UK's suggestions; they are not hard limits.
+[^6]: Concision: [Google, “Minimum viable documentation”](https://github.com/google/styleguide/blob/8bdadbb0732b387aaa26f553dd9033484d1a2071/docguide/philosophy.md#minimum-viable-documentation); [Microsoft, “Be brief, be bold, be clear”](https://github.com/MicrosoftDocs/microsoft-style-guide/blob/c6945c32294e845a84b192a094fb1b7c2c452a6a/styleguide/scannable-content/index.md#be-brief-be-bold-be-clear); [GOV.UK, sentence and paragraph lengths](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/writing-guidelines/clear-language.md#keep-paragraphs-and-sentences-short); [Red Hat, concept-module guidance](https://github.com/redhat-documentation/modular-docs/blob/8c77a75295affc4748f1f6701c070c662fab57a2/modular-docs-manual/content/topics/module_guidelines-concept.adoc). The 25-word and 5-sentence review prompts adapt GOV.UK's suggestions; they are not hard limits.
 [^7]: Consistent, precise terminology: [Microsoft, “Use technical terms carefully”](https://github.com/MicrosoftDocs/microsoft-style-guide/blob/c6945c32294e845a84b192a094fb1b7c2c452a6a/styleguide/word-choice/use-technical-terms-carefully.md); [arc42 glossary guidance](https://docs.arc42.org/section-12/).
 [^8]: Acronyms and terms: [GOV.UK, “Abbreviations, acronyms and initialisms”](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide#abbreviations-acronyms-and-initialisms); [Microsoft, technical terms](https://github.com/MicrosoftDocs/microsoft-style-guide/blob/c6945c32294e845a84b192a094fb1b7c2c452a6a/styleguide/word-choice/use-technical-terms-carefully.md); [Digital.gov, “Decrease abbreviations”](https://digital.gov/guides/plain-language/writing/style#decrease-abbreviations). The NAV document assignments, first-use approach, glossary-linking threshold, and Latin-abbreviation exception are project choices.
 [^9]: [GOV.UK, “Allow list”](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide#allow-list); [Google, capitalization](https://github.com/google/styleguide/blob/8bdadbb0732b387aaa26f553dd9033484d1a2071/docguide/style.md#capitalization). The exact-name exception preserves literal identifiers rather than changing them to fit prose terminology.

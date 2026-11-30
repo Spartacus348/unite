@@ -57,7 +57,7 @@ The author selects the format according to whether readers can reasonably scan a
 
 ### Table Format
 
-The table format is a Markdown document with a title, an opening description, and a Purpose section. Its main body consists of one or more Markdown tables under descriptive headings. Columns suit the topic and identify each entry and its destination or definition. Tables may group entries by category or order them alphabetically when this improves lookup.
+The table format is a Markdown document with a title, an opening description, and a Purpose section. Its main body consists of 1 or more Markdown tables under descriptive headings. Columns suit the topic and identify each entry and its destination or definition. Tables may group entries by category or order them alphabetically when this improves lookup.
 
 The document ends with the Companion Documents table described in [DES-001](DES-001_Documentation_Design.md#section-companion-documents-table), followed by an optional Sources section. [TMP-NAV](templates/TMP-NAV-1.md) provides a starting skeleton.
 
@@ -71,8 +71,8 @@ A package groups the following files in a directory named `NAV-###_Descriptive_N
 | File | Role |
 | --- | --- |
 | `doc.md` | Entry point describing the topic, purpose, package contents, search usage, and human navigation key. |
-| `entries.jsonl` | Newline-delimited JavaScript Object Notation (JSON) data, with one complete entry object per line. |
-| `schema.json` | JSON Schema defining one entry object and its fields. |
+| `entries.jsonl` | Newline-delimited JavaScript Object Notation (JSON) data, with 1 complete entry object per line. |
+| `schema.json` | JSON Schema defining 1 entry object and its fields. |
 | `search.sh` | Bash script for searching entries and extracting an entry by identifier. |
 
 The [TMP-NAV-2](templates/TMP-NAV-2/doc.md) package is a starting template for this format; its schema can be extended for a topic.
@@ -95,18 +95,18 @@ The package defines which fields are searched and how terms are matched. The scr
 
 ### Human Navigation Key
 
-The Markdown entry point contains a dichotomous key that guides readers from broad distinctions to individual entries. A stage may offer two or more clearly labeled choices. Each choice describes an observable distinction and leads to another labeled stage or to one or more entry identifiers; a reader can follow the stages without executing the script. A terminal choice with multiple identifiers provides enough distinguishing information to select the intended entry.
+The Markdown entry point contains a dichotomous key that guides readers from broad distinctions to individual entries. A stage may offer 2 or more clearly labeled choices. Each choice describes an observable distinction and leads to another labeled stage or to 1 or more entry identifiers; a reader can follow the stages without executing the script. A terminal choice with multiple identifiers provides enough distinguishing information to select the intended entry.
 
-Every entry is reachable through at least one route, and every terminal identifier resolves to an entry in `entries.jsonl`. The key explains how to retrieve the full entry by identifier using `search.sh`. Choices and routes are updated when entries change so that neither missing entries nor stale identifiers remain.
+Every entry is reachable through at least 1 route, and every terminal identifier resolves to an entry in `entries.jsonl`. The key explains how to retrieve the full entry by identifier using `search.sh`. Choices and routes are updated when entries change so that neither missing entries nor stale identifiers remain.
 
 <a id="section-design-analysis">
 </a>
 
-### Design Analysis
+## Design Analysis
 
 The point at which tables become too long for human navigation depends on judgment and has no fixed row limit. Authors may make inconsistent format choices, leaving readers with unwieldy tables or unnecessary package complexity. The package layout, search interface, and key have not yet been evaluated through use with collections of different sizes.
 
-Maintaining the key and data together requires review: missing or stale routes can make entries inaccessible or point to invalid identifiers. The key is called dichotomous but permits more than two choices at a stage; this terminology may lead authors to assume different structures and needs clarification.
+Maintaining the key and data together requires review: missing or stale routes can make entries inaccessible or point to invalid identifiers. The key is called dichotomous but permits more than 2 choices at a stage; this terminology may lead authors to assume different structures and needs clarification.
 
 <a id="section-companion-documents">
 </a>
