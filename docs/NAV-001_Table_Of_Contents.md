@@ -36,6 +36,8 @@ A table with no entries keeps its heading and header row. Templates are not list
 | [DES-008 User Instructions Document Design](DES-008_User_Instructions_Document_Design.md) | Design for the USR document type |
 | [DES-009 NAV Package Script Interface](DES-009_NAV_Package_Script_Interface.md) | Design for the NAV package search script interface |
 | [DES-010 Procedure Language Standards](DES-010_Procedure_Language_Standards.md) | Language standards for developer procedures |
+| [DES-011 Documentation Starter Design](DES-011_Documentation_Starter_Design.md) | Design for using the documentation system as a starter |
+| [DES-012 Contribution and Maintenance Design](DES-012_Contribution_and_Maintenance_Design.md) | Design for the contribution and maintenance workflow |
 
 <a id="section-reference-documents">
 </a>
@@ -46,6 +48,7 @@ A table with no entries keeps its heading and header row. Templates are not list
 | --- | --- |
 | [REF-001 Language Standards Research](REF-001_Language_Standards_Research.md) | External research for general language standards |
 | [REF-002 Procedure Language Standards Research](REF-002_Procedure_Language_Standards_Research.md) | External research for procedure language standards |
+| [REF-003 Style Source Reuse Research](REF-003_Style_Source_Reuse_Research.md) | Preliminary review of style source reuse terms |
 
 <a id="section-developer-instructions-documents">
 </a>
@@ -57,6 +60,7 @@ A table with no entries keeps its heading and header row. Templates are not list
 | [OPS-001 Creating a Document](OPS-001_Creating_a_Document.md) | Procedure for creating a document of any type |
 | [OPS-002 Editing a Document](OPS-002_Editing_a_Document.md) | Procedure for editing an existing document |
 | [OPS-003 Retiring a Document](OPS-003_Retiring_a_Document.md) | Procedure for retiring a document |
+| [OPS-004 Contributing and Maintaining](OPS-004_Contributing_and_Maintaining.md) | Procedure for preparing and reviewing a change |
 
 <a id="section-user-documentation">
 </a>
