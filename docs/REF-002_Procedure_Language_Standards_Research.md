@@ -3,14 +3,14 @@
 
 # REF-002 Procedure Language Standards Research
 
-This document summarizes FAA and NASA research relevant to language in developer procedures and notices.
+This document summarizes Federal Aviation Administration (FAA) and National Aeronautics and Space Administration (NASA) research relevant to language in developer procedures and notices.
 
 <a id="section-summary">
 </a>
 
 ## Summary
 
-The reviewed sources favor complete, consistent steps, explicit sequencing and conditions, observable results, and clear hazard notices. FAA and NASA KSC disagree about where notices belong: FAA places warnings and cautions before affected information, while KSC places notices after their subject paragraph. These sources address different contexts and do not themselves establish project requirements; [DES-010](DES-010_Procedure_Language_Standards.md) records the project's choices.
+The reviewed sources favor complete, consistent steps, explicit sequencing and conditions, observable results, and clear hazard notices. FAA and the NASA Kennedy Space Center (KSC) disagree about where notices belong: FAA places warnings and cautions before affected information, while KSC places notices after their subject paragraph. These sources address different contexts and do not themselves establish project requirements; [DES-010](DES-010_Procedure_Language_Standards.md) records the project's choices.
 
 <a id="section-sources-and-applicability">
 </a>

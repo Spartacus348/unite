@@ -42,7 +42,7 @@ Scope: This design covers instructions for end users performing specific tasks w
 
 ## Design
 
-USR documents guide end users through a focused task, from a specified starting situation to an observable result. They identify their intended users and any task-specific knowledge they need. Unlike OPS documents, they do not assume development experience, knowledge of the tool's implementation language, or familiarity with the project's internals. They explain unfamiliar terms and provide or link to beginner-appropriate guidance for prerequisites, controls, inputs, and actions. Links needed to complete the task lead to information suitable for the same audience.
+User instruction (USR) documents guide end users through a focused task, from a specified starting situation to an observable result. They identify their intended users and any task-specific knowledge they need. Unlike developer instruction (OPS) documents, they do not assume development experience, knowledge of the tool's implementation language, or familiarity with the project's internals. They explain unfamiliar terms and provide or link to beginner-appropriate guidance for prerequisites, controls, inputs, and actions. Links needed to complete the task lead to information suitable for the same audience.
 
 The general standards in [DES-003](DES-003_Language_Standards.md) apply, except that USR documents do not assume developer expertise. The procedure and notice standards in [DES-010](DES-010_Procedure_Language_Standards.md) also apply to USR documents, with references to operators read as users. The instructions provide sufficient detail for users to apply those standards without developer expertise.
 
@@ -74,7 +74,7 @@ Exit Conditions describes the observable user and software state after successfu
 
 ### Warnings and Cautions
 
-This section indexes warnings and cautions near the beginning of the document; it does not replace notices in the Procedure. Each entry identifies the notice type, briefly describes the hazard, identifies the affected step or task-wide scope, and links directly to the notice. All applicable warnings and cautions appear in the index, including task-wide notices. If none apply, the section says so.
+This section indexes warnings and cautions near the beginning of the document; it does not replace notices in the Procedure. Each entry identifies the notice type, briefly describes the hazard, identifies the affected step or procedure-wide scope, and links directly to the notice. All applicable warnings and cautions appear in the index, including procedure-wide notices. If none apply, the section says so.
 
 <a id="section-entry-resources">
 </a>
@@ -97,7 +97,7 @@ This section lists resources collected during the procedure and retained for lat
 
 The Procedure takes the user from the [entry conditions](#section-entry-conditions) to the [exit conditions](#section-exit-conditions), with numbered actions, necessary information or links, and checks for success. It identifies consequential, credible failure modes and responses. Instructions identify controls and inputs by their actual labels, explain what the user should see where needed, and avoid requiring the user to infer missing steps.
 
-Full warnings and cautions appear before affected actions, including at the start of the Procedure for task-wide hazards. Each notice has a unique, stable link target immediately before its text, so an index link does not skip past the notice. A descriptive heading can serve as the target.
+Full warnings and cautions appear before affected actions, including at the start of the Procedure for procedure-wide hazards. Each notice has a unique, stable link target immediately before its text, so an index link does not skip past the notice. A descriptive heading can serve as the target.
 
 Each notice states when to stop or seek help and whether recovery is possible, and provides or links to applicable remediation. Procedural recovery steps remain outside the notice, even when there are 2 or fewer; the notice links directly to those steps. A remediation procedure of 2 steps or fewer may be in the same document; one requiring more than 2 steps must be in its own USR document.
 

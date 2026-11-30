@@ -21,7 +21,7 @@
 
 | Type | Brief Description | Affected Step |
 | --- | --- | --- |
-| Warning | [TASK-WIDE HAZARD](#section-task-wide-warning) | Entire procedure |
+| Warning | [PROCEDURE-WIDE HAZARD](#section-procedure-wide-warning) | Entire procedure |
 | Caution | [STEP HAZARD](#section-step-caution) | Step 1 |
 
 Replace the example entries and notices below with applicable content. If no warnings or cautions apply, state that none apply instead.
@@ -47,10 +47,10 @@ Replace the example entries and notices below with applicable content. If no war
 
 ## Procedure
 
-<a id="section-task-wide-warning">
+<a id="section-procedure-wide-warning">
 </a>
 
-### Task-Wide Warning
+### Procedure-Wide Warning
 
 **Warning:** Describe the hazard, consequence, and avoidance. State when to stop or escalate and whether recovery is possible. Link directly to the applicable recovery steps when recovery is possible, as in the caution below.
 

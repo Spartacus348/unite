@@ -41,7 +41,7 @@ Scope: This design covers instructions for developers and other code-involved op
 
 ## Design
 
-OPS documents provide instructions for developers and other code-involved operators. Each document addresses a focused task, starting from a specified situation and describing the resulting state. Procedure language follows [DES-010 Procedure Language Standards](DES-010_Procedure_Language_Standards.md) and the general standards in [DES-003](DES-003_Language_Standards.md).
+Developer instruction (OPS) documents provide instructions for developers and other code-involved operators. Each document addresses a focused task, starting from a specified situation and describing the resulting state. Procedure language follows [DES-010 Procedure Language Standards](DES-010_Procedure_Language_Standards.md) and the general standards in [DES-003](DES-003_Language_Standards.md).
 
 OPS documents have the following sections in order before the common Companion Documents section. A section remains present when it has no applicable entries and states that none apply.
 
@@ -64,7 +64,7 @@ Exit Conditions describes the observable operator and system state after success
 
 ### Warnings and Cautions
 
-This section is an index near the beginning of the document, not a substitute for notices in the Procedure. Each entry identifies the notice type, briefly describes the hazard, identifies the affected step or task-wide scope, and links directly to the notice. Each applicable warning and caution appears in the index, including notices for risks that apply throughout the task. If there are none, the section explicitly says so.
+This section is an index near the beginning of the document, not a substitute for notices in the Procedure. Each entry identifies the notice type, briefly describes the hazard, identifies the affected step or procedure-wide scope, and links directly to the notice. Each applicable warning and caution appears in the index, including procedure-wide notices. If there are none, the section explicitly says so.
 
 <a id="section-entry-resources">
 </a>
@@ -85,9 +85,9 @@ This section lists resources collected during the procedure and retained for lat
 
 ### Procedure
 
-The Procedure takes the operator from the [entry conditions](#section-entry-conditions) to the [exit conditions](#section-exit-conditions), with the information or links needed for each action and applicable verification. It identifies consequential, credible failure modes and their responses. Full warnings and cautions appear before the affected actions, including at the start of the Procedure for task-wide hazards. Each notice has a unique, stable link target immediately before its text, so an index link does not skip past the notice. A descriptive heading can serve as the target.
+The Procedure takes the operator from the [entry conditions](#section-entry-conditions) to the [exit conditions](#section-exit-conditions), with the information or links needed for each action and applicable verification. It identifies consequential, credible failure modes and their responses. Full warnings and cautions appear before the affected actions, including at the start of the Procedure for procedure-wide hazards. Each notice has a unique, stable link target immediately before its text, so an index link does not skip past the notice. A descriptive heading can serve as the target.
 
-Each notice states when to stop or escalate and whether recovery is possible, and provides or links to applicable remediation. A notice at the start of the Procedure applies to every step; a step repeats its stop or escalation guidance only when the step's response differs. Procedural recovery steps remain outside the notice, even when there are 2 or fewer; the notice links directly to those steps. A remediation procedure of 2 steps or fewer may be in the same document; one requiring more than 2 steps must be in its own OPS document. When recovery follows the normal steps in the same document, the normal path explicitly ends or skips recovery, and a failure directs the operator to it.
+Each notice states when to stop or escalate and whether recovery is possible, and provides or links to applicable remediation. A procedure-wide notice, placed at the start of the Procedure, applies to every step; a step repeats its stop or escalation guidance only when the step's response differs. Procedural recovery steps remain outside the notice, even when there are 2 or fewer; the notice links directly to those steps. A remediation procedure of 2 steps or fewer may be in the same document; one requiring more than 2 steps must be in its own OPS document. When recovery follows the normal steps in the same document, the normal path explicitly ends or skips recovery, and a failure directs the operator to it.
 
 When recovery is possible, remediation identifies the state it restores, checks needed before continuing, and the exact disposition: where to resume or retry, whether to restart, or whether to stop or escalate. If recovery is not possible, the response states this and identifies when and how to stop or escalate. A failed check directs the operator to its response rather than allowing an assumed continuation. When a step states no response, the default response in [DES-010 P3](DES-010_Procedure_Language_Standards.md#section-p3-make-results-and-checks-observable) applies.
 

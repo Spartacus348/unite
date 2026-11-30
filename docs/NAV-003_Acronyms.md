@@ -17,6 +17,11 @@ This document serves as the glossary for acronyms common to this documentation. 
 
 | Acronym | Meaning |
 | --- | --- |
+| APA | American Psychological Association, whose style guide supplies the project's title-case rule |
+| FAA | Federal Aviation Administration |
+| HFDS | Human Factors Design Standard, an FAA standard |
+| KSC | Kennedy Space Center, a NASA center |
+| NASA | National Aeronautics and Space Administration |
 
 <a id="section-companion-documents">
 </a>

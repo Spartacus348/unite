@@ -56,7 +56,7 @@ This design covers the organization and common elements of project-authored docu
 
 ### Document Types
 
-Documents are organized into 6 types: a template type and 5 informative types:
+Documents are organized into 6 types: a template (TMP) type and 5 informative types:
 1. Design (DES)
 2. Reference (REF)
 3. Navigation (NAV)

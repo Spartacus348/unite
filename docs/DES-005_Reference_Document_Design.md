@@ -3,7 +3,7 @@
 
 # DES-005 Reference Document Design
 
-This document defines the reference document type for contributors who write or review project documentation.
+This document defines the reference (REF) document type for contributors who write or review project documentation.
 
 <a id="section-design-status">
 </a>
