@@ -1,28 +1,33 @@
+<a id="section-des-009-nav-package-script-interface">
+</a>
+
 # DES-009 NAV Package Script Interface
 
 This document defines the interface for searching and extracting entries from navigation packages.
+
+<a id="section-design-status">
+</a>
 
 ## Design Status
 
 The interface is implemented in the TMP-NAV-2 template; no NAV packages have yet adopted it.
 
+<a id="section-nav-package-script-inventory">
+</a>
+
 ### NAV Package Script Inventory
 
 No NAV packages currently have a search script. The [TMP-NAV-2 template](templates/TMP-NAV-2/doc.md) implements this interface as a starting point for packages. As packages gain scripts, list them here and record their implementation status so changes to this design can be tracked across packages. How script updates are propagated remains to be determined.
 
-### Design Analysis
-
-Search is restricted to directly declared scalar fields and scalar arrays, even when validation accepts more expressive schemas. This limits packages that use schema references, composition, or nested data; a future revision may need a way to resolve and query those structures.
-
-When validation is disabled, treating `null` as absent prevents searches from distinguishing an explicitly null value from a missing field. This limits existence and data-quality checks on unvalidated entries.
-
-Partial results can be consumed before a caller notices the nonzero exit status, particularly in a pipeline. The opt-in suppression of results mitigates this risk but does not protect callers that omit it; the default error policy may need reconsideration.
-
-No NAV packages have adopted the interface, so its usability and performance on real package data remain untested. How changes to the interface and template scripts propagate to existing packages is also unresolved.
+<a id="section-purpose">
+</a>
 
 ## Purpose
 
 The package script helps people and other programs find and retrieve complete entries without reading an entire large navigation file. It provides an alternative to manually scanning the data, not necessarily a general-purpose database.
+
+<a id="section-requirements">
+</a>
 
 ## Requirements
 
@@ -33,13 +38,22 @@ The package script helps people and other programs find and retrieve complete en
 5. Users must be able to order matching entries.
 6. Entry results must be pipeable to other tools as a top-level JSON array of complete entries, including their identifiers.
 
+<a id="section-design">
+</a>
+
 ## Design
+
+<a id="section-data-and-result-formats">
+</a>
 
 ### Data and Result Formats
 
 Package data remains in `entries.jsonl`, with one complete entry object per line. Entry results are returned as a top-level JSON array rather than JSON Lines; tools that require JSON Lines can convert the array with `jq -c '.[]'`. Schema retrieval returns the schema itself.
 
 Searchable fields must be declared directly under `properties` with a scalar `type`, or `type: array` and a scalar `items.type`. Schema compositions and references can be used for validation but not to determine searchable field types. Nested objects and nested arrays are not searchable or sortable. Field names `and` and `or` are reserved for filter groups.
+
+<a id="section-command-interface">
+</a>
 
 ### Command Interface
 
@@ -60,6 +74,9 @@ Invoke `bash /path/to/package/search.sh [options]` from any working directory. W
 
 Repeated filters within each source group are combined with AND. The term, identifier, and combined filter result are combined with AND. All conditions are evaluated even if another condition has already failed, so encountered type errors are reported.
 
+<a id="section-filter-format">
+</a>
+
 ### Filter Format
 
 Filters supplied as arguments and in saved files use the same JSON structure. Each filter is a nonempty JSON object. Its field conditions are combined with AND. A field condition is either a scalar equality value or an object containing exactly one operator: `eq`, `contains`, `lt`, `lte`, `gt`, `gte`, `empty`, or `nonempty`. The last two require the literal value `true`. A group is `{"and": [FILTER, ...]}` or `{"or": [FILTER, ...]}` with a nonempty array; groups and field conditions may be mixed in one object and nested. Saved JSON filters cannot contain comments.
@@ -72,11 +89,17 @@ An absent optional field does not match ordinary conditions. Empty and non-empty
 
 Numbers written with a fraction or exponent that overflow Python's floating-point range are rejected.
 
+<a id="section-ordering">
+</a>
+
 ### Ordering
 
 Users can order results by multiple fields, with each successive field breaking ties and its direction chosen independently. Text ordering is case-insensitive, with uppercase before lowercase when values differ only by case in ascending order; descending order reverses that tie-breaker. Missing values sort last in either direction, as do `null` values encountered with validation disabled. Sorting by an array-valued field is an error. When all specified sort fields tie, entries retain their original file order.
 
 Text matching and ordering use Unicode case folding. When folded strings tie in ordering, case is compared character by character (uppercase, lowercase, then uncased); original text breaks any remaining tie.
+
+<a id="section-entry-validation-and-errors">
+</a>
 
 ### Entry Validation and Errors
 
@@ -89,6 +112,9 @@ Searches validate entries against the schema by default; an explicit argument di
 By default, matching entries without errors are returned even when other entries have errors, and the script exits nonzero. A no-results-on-error option suppresses all entry results if any such errors occur. Short-circuiting may leave results incomplete. Without errors, no matches return `[]` and exit successfully; a single match is returned as a one-element array. Schema retrieval returns the schema itself, not an array.
 
 Exit status `0` means success, `1` means one or more entry errors, and `2` means an invocation, schema, dependency, or file error. Diagnostics go to standard error. Check the script's status before consuming results when partial results are unacceptable; a pipeline alone may not expose that status.
+
+<a id="section-usage-examples">
+</a>
 
 ### Usage Examples
 
@@ -149,6 +175,9 @@ else
 fi
 ```
 
+<a id="section-saved-filter-format-rationale">
+</a>
+
 ### Saved Filter Format Rationale
 
 Saved filters use JSON, which naturally represents nested AND and OR groups and is widely supported. JSON does not support comments.
@@ -161,6 +190,24 @@ Alternatives considered:
 | TOML | Supports comments and structured data, but deeply nested groups can be awkward. |
 | JSON5 | Allows comments and less punctuation than JSON, but requires a nonstandard JSON parser. |
 | Query language | Expressions such as `(A OR B) AND C` can be compact and familiar, but require a parser and defined matching rules; full SQL would be considerably more ambitious. |
+
+
+<a id="section-design-analysis">
+</a>
+
+### Design Analysis
+
+Search is restricted to [directly declared scalar fields and scalar arrays](#section-data-and-result-formats), even when validation accepts more expressive schemas. This limits packages that use schema references, composition, or nested data; a future revision may need a way to resolve and query those structures.
+
+When validation is disabled, [treating `null` as absent](#section-filter-format) prevents searches from distinguishing an explicitly null value from a missing field. This limits existence and data-quality checks on unvalidated entries.
+
+[Partial results](#section-entry-validation-and-errors) can be consumed before a caller notices the nonzero exit status, particularly in a pipeline. The opt-in suppression of results mitigates this risk but does not protect callers that omit it; the default error policy may need reconsideration.
+
+No NAV packages have adopted the interface, so its usability and performance on real package data remain untested. How changes to the interface and template scripts propagate to existing packages is also unresolved.
+
+
+<a id="section-companion-documents">
+</a>
 
 ## Companion Documents
 

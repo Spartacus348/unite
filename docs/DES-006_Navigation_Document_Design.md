@@ -1,6 +1,12 @@
+<a id="section-des-006-navigation-document-design">
+</a>
+
 # DES-006 Navigation Document Design
 
 This document defines navigation documents for contributors who write or review project documentation.
+
+<a id="section-design-status">
+</a>
 
 ## Design Status
 
@@ -14,15 +20,15 @@ Partially implemented:
 | Package data and schema | The template's `entries.jsonl` is empty, and its `schema.json` defines the common entry identifier; topic-specific fields remain to be supplied. |
 | Search and extraction | The template's `search.sh` implements the interface in DES-009; no NAV package has yet adopted it. |
 
-### Design Analysis
-
-The point at which tables become too long for human navigation depends on judgment and has no fixed row limit. Authors may make inconsistent format choices, leaving readers with unwieldy tables or unnecessary package complexity. The package layout, search interface, and key have not yet been evaluated through use with collections of different sizes.
-
-Maintaining the key and data together requires review: missing or stale routes can make entries inaccessible or point to invalid identifiers. The key is called dichotomous but permits more than two choices at a stage; this terminology may lead authors to assume different structures and needs clarification.
+<a id="section-purpose">
+</a>
 
 ## Purpose
 
 Readers need to find information within a specific topic without knowing its exact location. Short collections need a readily browsable format, while large collections need both searchable data and a human-readable way to narrow down the choices.
+
+<a id="section-requirements">
+</a>
 
 ## Requirements
 
@@ -32,7 +38,13 @@ This design applies to project-authored navigation (NAV) documents. It covers lo
 2. Navigation collections must be navigable by both people and computers across a wide range of collection sizes.
 3. Navigation information must be maintainable as entries and destinations change.
 
+<a id="section-design">
+</a>
+
 ## Design
+
+<a id="section-scope-and-format-selection">
+</a>
 
 ### Scope and Format Selection
 
@@ -40,11 +52,17 @@ A NAV document provides lookups for a focused topic, such as a table of contents
 
 The author selects the format according to whether readers can reasonably scan and navigate the collection. Relevant factors include the number and length of entries, the number of tables, and how easily readers can distinguish choices. There is no fixed size threshold. A growing collection changes to the package format when tables no longer support human navigation; a smaller collection can return to tables if they again provide practical navigation.
 
+<a id="section-table-format">
+</a>
+
 ### Table Format
 
 The table format is a Markdown document with a title, an opening description, and a Purpose section. Its main body consists of one or more Markdown tables under descriptive headings. Columns suit the topic and identify each entry and its destination or definition. Tables may group entries by category or order them alphabetically when this improves lookup.
 
-The document ends with the Companion Documents table described in [DES-001](DES-001_Documentation_Design.md), followed by an optional Sources section. [TMP-NAV](templates/TMP-NAV-1.md) provides a starting skeleton.
+The document ends with the Companion Documents table described in [DES-001](DES-001_Documentation_Design.md#section-companion-documents-table), followed by an optional Sources section. [TMP-NAV](templates/TMP-NAV-1.md) provides a starting skeleton.
+
+<a id="section-package-format">
+</a>
 
 ### Package Format
 
@@ -63,17 +81,35 @@ The Markdown entry point uses the common title, opening description, Purpose, an
 
 Each entry has a nonempty string `id` that is unique within the package. An identifier remains stable when an entry's other fields change, and is not reused for a different entry. The schema requires `id` and defines the remaining fields, their types, and which are required. Entry values must not be `null`; an optional field can instead be absent. By default, entry strings, including string elements in arrays, have no leading or trailing whitespace. A package may relax this rule in its schema where whitespace is meaningful and documents any exceptions in `doc.md`. Validation rejects untrimmed values rather than changing them; empty strings remain allowed. The data supplies the topic-specific identification, destination, or definition needed for lookup. Links stored in entries identify their destination clearly, including the base used to resolve relative paths.
 
+<a id="section-search-and-extraction">
+</a>
+
 ### Search and Extraction
 
 The package entry point documents the script's prerequisites, invocation, search behavior, output, and exit statuses. The script accepts a search term to find relevant entries and an exact `id` to extract a single entry. Entry results are a top-level JSON array of complete objects, including their identifiers, so output can be used by people or other tools. A successful search or identifier lookup with no matches returns `[]` and exits successfully; a single match is still returned in an array. Errors are reported rather than silently treated as no matches and produce a nonzero exit status, even when partial results are returned. The input data remains newline-delimited JSON. [DES-009](DES-009_NAV_Package_Script_Interface.md) defines the package script interface and its validation and error-handling decisions.
 
 The package defines which fields are searched and how terms are matched. The script resolves its data file relative to the package, so it works regardless of the caller's current directory. Any required external tools are identified in the entry point.
 
+<a id="section-human-navigation-key">
+</a>
+
 ### Human Navigation Key
 
 The Markdown entry point contains a dichotomous key that guides readers from broad distinctions to individual entries. A stage may offer two or more clearly labeled choices. Each choice describes an observable distinction and leads to another labeled stage or to one or more entry identifiers; a reader can follow the stages without executing the script. A terminal choice with multiple identifiers provides enough distinguishing information to select the intended entry.
 
 Every entry is reachable through at least one route, and every terminal identifier resolves to an entry in `entries.jsonl`. The key explains how to retrieve the full entry by identifier using `search.sh`. Choices and routes are updated when entries change so that neither missing entries nor stale identifiers remain.
+
+<a id="section-design-analysis">
+</a>
+
+### Design Analysis
+
+The point at which tables become too long for human navigation depends on judgment and has no fixed row limit. Authors may make inconsistent format choices, leaving readers with unwieldy tables or unnecessary package complexity. The package layout, search interface, and key have not yet been evaluated through use with collections of different sizes.
+
+Maintaining the key and data together requires review: missing or stale routes can make entries inaccessible or point to invalid identifiers. The key is called dichotomous but permits more than two choices at a stage; this terminology may lead authors to assume different structures and needs clarification.
+
+<a id="section-companion-documents">
+</a>
 
 ## Companion Documents
 

@@ -1,6 +1,12 @@
+<a id="section-des-001-documentation-design">
+</a>
+
 # DES-001 Documentation Design
 
 This document describes how documentation is to be organized.
+
+<a id="section-design-status">
+</a>
 
 ## Design Status
 
@@ -12,19 +18,20 @@ Partially implemented:
 | Dedicated document-type designs | [DES-002](DES-002_Design_Document_Design.md), [DES-005](DES-005_Reference_Document_Design.md), [DES-006](DES-006_Navigation_Document_Design.md), [DES-007](DES-007_Developer_Instructions_Document_Design.md), and [DES-008](DES-008_User_Instructions_Document_Design.md) cover DES, REF, NAV, OPS, and USR. |
 | Navigation | [NAV-001](NAV-001_Table_Of_Contents.md) indexes documents by type. |
 | Common elements and file names | Present in documents such as [DES-002](DES-002_Design_Document_Design.md); consistency across the repository has not been fully assessed. |
-| Retiring documents | [NAV-001](NAV-001_Table_Of_Contents.md) lists no retired documents; compliance with the process has not been assessed. |
+| Heading link targets | The Markdown documentation library and its templates use explicit targets, except for DES-004. |
+| Retiring documents | [NAV-001](NAV-001_Table_Of_Contents.md#section-retired-documents) lists no retired documents; compliance with the process has not been assessed. |
 
 Existing documents have not been comprehensively assessed for compliance, and documentation-first practice has not been assessed across the codebase.
 
-### Design Analysis
-
-The boundary between a focused document and too many short documents depends on judgment. Excessive splitting can force readers through many links, while insufficient splitting can make information hard to find. Navigation and search depend on useful titles, terminology, and maintained links; this design does not establish a measurable threshold for ease of discovery. Representative lookup tasks could help evaluate that balance.
-
-The expertise assumed by developer instructions may deter unqualified action, but it is not an access control or a guarantee against harm. The retirement process has not been exercised on an identified retired document, so its practical effects on existing links are uncertain. The design-first process also provides no explicit path for urgent fixes, which may delay a correction or leave the design temporarily out of sync if bypassed.
+<a id="section-purpose">
+</a>
 
 ## Purpose
 
 Users and developers need information relevant to this software to be easy to find. If code becomes the definition of the software's behavior, the distinction between design and implementation becomes blurred. In addition, users new to the software need to be able to use the software well and have access to its features without being an expert in the code.
+
+<a id="section-requirements">
+</a>
 
 ## Requirements
 
@@ -39,7 +46,13 @@ This design covers the organization and common elements of project-authored docu
 7. External reference information must be distinguishable from developer-generated design and be available for reference.
 8. Instructions must identify their intended starting point and goal and provide detail appropriate to their intended audience.
 
+<a id="section-design">
+</a>
+
 ## Design
+
+<a id="section-document-types">
+</a>
 
 ### Document Types
 
@@ -56,47 +69,90 @@ Design documents store the requirements and design of a specific aspect of the s
 
 Reference documents hold information that is not developer-generated, but is still important for users to know. They should be easy to refer to and kept separate from developer-generated facts. Like design documents, reference documents should be focused and not grow too large.
 
-Navigation documents aid in navigation for a specific topic. They primarily consist of lookups and links to other documents. [DES-006](DES-006_Navigation_Document_Design.md) defines table and package formats for collections of different sizes.
+Navigation documents aid in navigation for a specific topic. They primarily consist of lookups and links to other documents. [DES-006](DES-006_Navigation_Document_Design.md#section-scope-and-format-selection) defines table and package formats for collections of different sizes.
 
 Developer instructions are step-by-step guides for developers and code-involved parties to achieve a specific goal from a specific starting point. They assume enough expertise to discourage a non-expert from carrying out actions whose consequences they do not understand, while giving qualified operators enough detail that they do not need to know the precise procedure by heart.
 
 User instructions, like developer instructions, guide a user from a specific starting point to a specific goal. Their assumed expertise and level of detail are appropriate to the intended user and task.
 
+<a id="section-finding-information">
+</a>
+
 ### Finding Information
 
 Navigation documents provide subject-based lookups and links, including a table of contents organized by document type. Descriptive titles, file names, headings, and subject terminology help readers find information by browsing or text search. For a format whose contents cannot be searched as text, a searchable navigation document can describe and link to it. Links between documents and sections lead readers to related detail without requiring it to be repeated.
+
+<a id="section-design-and-implementation">
+</a>
 
 ### Design and Implementation
 
 Design decisions are recorded in design documents before the corresponding code is written or changed. When implementation reveals that a design needs to change, the design is revised before the corresponding implementation change. A design document's status identifies its implementation and known gaps, allowing readers to see where the documented design is not yet fully reflected in the code.
 
+<a id="section-document-headers">
+</a>
+
 ### Document Headers
 
 Document headings should support links to specific sections. Linking between sections and documents is encouraged to allow for the discoverability of information, and to minimize the amount of repeated information.
+
+Each Markdown heading has an explicit HTML anchor immediately before it, separated from the heading by a blank line. The opening and closing anchor tags occupy separate lines so Markdown renders them as an HTML block rather than an empty paragraph. The anchor uses an `id` beginning with `section-`, followed by a lowercase, hyphen-separated description of the heading. IDs are unique within each document; a numeric suffix distinguishes repeated headings. Once published, an ID is retained when its heading is renamed so existing links continue to work. Renderer-generated heading fragments remain available separately.
+
+DES-004 is an exception: it is a dense guide for language-model ingestion, not human-oriented navigation. It contains no explicit heading anchors or links to other documents or sections, and other documents should link to it as a whole rather than to its headings. Its compact format may omit the standard design-document sections and companion table. DES-003 remains the authoritative language standard when the guide omits detail or differs from it.
+
+<a id="section-common-documentation-elements">
+</a>
 
 ### Common Documentation Elements
 
 This subsection describes common elements of project documents.
 
+<a id="section-title">
+</a>
+
 #### Title
 
 Each document should have a title that matches the file name. Under each title should be a brief, one-sentence description of the document to provide a quick relevance check.
+
+<a id="section-companion-documents-table">
+</a>
 
 #### Companion Documents Table
 
 This table lists documents with a specific relationship to the document's subject. For example, a design may rely on an outside tool, or an instruction set might rely on a design. A language standard or template that applies generally to every document of a type does not need to be listed as a companion. The table has two columns: a link to the companion, and a brief description of how it is relevant.
 
+<a id="section-sources-table">
+</a>
+
 #### Sources Table
 
 A document may include a Sources table listing its sources and their relevance. When present, it is placed in a Sources section at the bottom of the document, after Companion Documents. The Sources section may also contain citation definitions, including footnotes, without a table.
+
+<a id="section-file-names">
+</a>
 
 ### File Names
 
 File names should be short but descriptive. Informative Markdown documents use `ABC-###_Descriptive_Name.md`, where `ABC` is the document type and `###` is a sequential number. Documents should be numbered sequentially within their type, with no gaps except for retired documents. Templates use `TMP-ABC.md`, where `ABC` identifies the document type.
 
+<a id="section-retiring-documents">
+</a>
+
 ### Retiring Documents
 
 If a document is no longer relevant, it should be retired. Retired documents should be moved to a separate directory and should be clearly marked as retired. Retired documents should not be deleted, as they may still be referenced by other documents. Obsolete documents gain a header under the title explaining when and why the document was marked as obsolete.
+
+<a id="section-design-analysis">
+</a>
+
+## Design Analysis
+
+The boundary between a focused document and too many short documents depends on judgment. Excessive splitting can force readers through many links, while insufficient splitting can make information hard to find. Navigation and search depend on useful titles, terminology, and maintained links; this design does not establish a measurable threshold for ease of discovery. Representative lookup tasks could help evaluate that balance.
+
+The expertise assumed by developer instructions may deter unqualified action, but it is not an access control or a guarantee against harm. The retirement process has not been exercised on an identified retired document, so its practical effects on existing links are uncertain. The design-first process also provides no explicit path for urgent fixes, which may delay a correction or leave the design temporarily out of sync if bypassed.
+
+<a id="section-companion-documents">
+</a>
 
 ## Companion Documents
 

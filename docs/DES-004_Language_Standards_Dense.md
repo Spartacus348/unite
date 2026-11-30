@@ -1,64 +1,25 @@
 # DES-004 Language Standards Dense
 
-A compact language and comment-writing guide for AI-assisted drafting and review.
+Apply to project documentation, examples, generated API documentation, and source comments. This is a compact guide for language-model ingestion; DES-003 is authoritative and supplies omitted details. Preserve exact code, API identifiers, commands, literal values, official names, and direct quotations.
 
-## Design Status
-
-Partially implemented:
-
-| Design Portion | Implementing Files or Status |
-| --- | --- |
-| Selected markup checks | [check_docs.py](../scripts/check_docs.py) checks local links, heading fragments, footnotes, and trailing whitespace in Markdown. |
-| AI-assisted drafting and review | Use of the guide and application of its remaining rules have not been comprehensively assessed. |
-
-### Design Analysis
-
-The condensed guide omits details from DES-003, so using it alone can miss qualifications needed for a particular case. It also duplicates rules that can become stale when DES-003 changes; no synchronization process is specified. Comparing representative drafting and review tasks against the full standard could reveal consequential omissions and inform a maintenance approach.
-
-## Purpose
-
-Use this guide when writing or reviewing project documentation, examples, generated API documentation, and source comments. It condenses [DES-003 Language Standards](DES-003_Language_Standards.md), which remains authoritative and provides the full explanations and source citations. Follow DES-003 when this summary omits a detail.
-
-## Requirements
-
-Apply the following rules unless an exact code, identifier, command, literal value, official name, or direct quotation must be preserved.
-
-## Design
-
-### Audience and Prose
-
-- Identify the reader and purpose. Assume developers are experts in the language the tool is written in, but explain library-specific concepts and necessary context.
-- Be concise, direct, and precise. Lead with the needed action, result, or decision; use familiar words, concrete verbs, and accurate technical terms. Remove filler, repetition, vague modifiers, and unclear noun strings without losing necessary detail.
-- Prefer active voice when it clarifies the actor. Use passive voice when the actor is unknown, unimportant, or less useful than the result. State whether behavior is required, recommended, or optional, and do not imply unsupported guarantees.
-- Use neutral, inclusive wording and address the reader as “you” when useful. Prefer positive, unambiguous conditions; avoid double negatives, nested exceptions, and slashes when spelling out the meaning is clearer. Preserve negative wording when it states a restriction, failure, or safety condition more accurately. Write “and” instead of `&` except in official names and exact identifiers.
-- Use American English, avoid word-shortening contractions, and use the serial comma. Use numerals in prose unless grammar requires otherwise; format dates as `YYYY-MM-DD`. Use Merriam-Webster for established American English word forms and compound hyphenation. Use semicolons sparingly, only when they improve clarity.
-- Use terminology consistently and prefer clear, neutral prose terms such as “allow list” and “block list.” Expand unfamiliar acronyms at first useful mention on each page. Record common terms in [NAV-002 Glossary](NAV-002_Glossary.md) and acronyms in [NAV-003 Acronyms](NAV-003_Acronyms.md); link definitions when helpful. Use Latin abbreviations such as `e.g.` only when readers are likely to understand them.
-- Review sentences over 25 words and paragraphs over five sentences for clarity; these are prompts, not limits.
-
-### Headings, Lists, and Links
-
-- Use descriptive, front-loaded topic or action headings, not questions, and maintain a logical hierarchy. Use APA 7 title case for ordinary headings: capitalize the first word, major words, words of four or more letters, both parts of hyphenated major words, and the first word after a colon, em dash, or sentence-ending punctuation. Lowercase articles, short conjunctions, and prepositions of three letters or fewer unless APA rules require capitals. Preserve proper names and exact API spelling. Spelling out numbers below 10 in headings is acceptable.
-- Follow Rustdoc heading conventions instead of local title case. Preserve required names exactly, including `# Errors`, `# Panics`, `# Safety`, and `# Examples`.
-- Use gerund phrases for procedure titles and imperative sentences for steps. Separate prerequisites, steps, and verification when relevant, and keep each step focused on one action where practical.
-- Keep list items parallel. Capitalize complete-sentence items and end each with a period; start fragments and single-word items in lowercase and omit terminal punctuation, except where a proper name or exact identifier requires otherwise. Number ordered-list items consecutively. Use tables only for comparable information.
-- Use descriptive link text and place links near the information they support. Keep any “See also” section short and curated.
-
-### Accessibility, Formatting, and Examples
-
-- Keep Markdown simple and consistent, and readable in source and rendered form. Use semantic heading levels and make link purposes clear. Do not rely on visual styling or direction alone; choose interaction verbs that work across input methods, and review rendered output for accessibility.
-- Provide concise alt text for informative images, make essential image information available as text, and avoid putting text in images. Spell out words instead of symbols when a screen reader may misread them.
-- Format API identifiers and literal input as code spans. Format replaceable values as uppercase code spans, such as `API_TOKEN`, and identify them as placeholders; do not imply that readers should copy them unchanged.
-- Use relevant, accurate examples to clarify tasks, edge cases, and unfamiliar behavior. Begin complex topics with a useful overview or example before deeper detail. State non-obvious requirements, show expected results, and test code examples against the documented API. Use transitions when they clarify how ideas connect.
-- Use double quotation marks for ordinary quotations and single marks for quotations nested within them. Avoid italics for emphasis; use bold sparingly and never rely on bold alone to convey essential meaning.
-
-### Comments and Maintenance
-
-- Write source comments for intent, rationale, invariants, constraints, or non-obvious consequences that code does not express. Prefer clearer code or names over comments that narrate obvious operations.
-- Public API documentation should explain the observable contract, use, relevant arguments and return values, restrictions, and gotchas. Review generated documentation for accuracy. Keep comments current when behavior changes.
-- For public Rust APIs, document errors, panics, and safety requirements when applicable. Use the exact Rustdoc headings `# Errors`, `# Panics`, and `# Safety` as appropriate; explain caller invariants for unsafe functions. Do not catalog every conceivable panic from caller-supplied logic.
-- In review comments, identify the wording or reader problem and suggest a concrete alternative when possible. Distinguish feedback on proposed text from source comments shipped with the software. Review and update relevant documentation when software changes; remove stale material or mark retained historical context clearly.
-
-## Companion Documents
-
-| Document | Description |
-| --- | --- |
+- L1 Audience: Identify the reader, purpose, and scope. Assume developers know the implementation language; explain library-specific concepts and necessary context.
+- L2 Prose: Use concise, familiar, precise wording and concrete verbs; retain technical accuracy. Use American English, the serial comma, numerals in prose unless grammar requires otherwise, and `YYYY-MM-DD` dates. Avoid word-shortening contractions. Use Merriam-Webster for established American forms and compound hyphenation. Use semicolons sparingly when they clarify relationships or complex lists.
+- L3 Concision: Lead with the needed result, decision, or action. Remove repetition, filler, and stale or irrelevant material; retain details needed for correct, safe use. Review sentences over 25 words and paragraphs over 5 sentences for clarity; these are prompts, not limits.
+- L4 Terminology: Use one precise term per concept. Expand unfamiliar acronyms at first useful mention on each page. Record common terms in NAV-002 and acronyms in NAV-003; link definitions when helpful. Use Latin abbreviations only when readers likely understand them. Prefer neutral terms such as “allow list” and “block list” in prose; preserve exact identifiers.
+- L5 Actions: Prefer active voice when it clarifies the actor; use passive voice when the actor is unknown, unimportant, or less useful than the result. Use gerund procedure titles and imperative steps. Separate prerequisites, steps, and verification where relevant; focus each step on one action where practical. Distinguish requirements, recommendations, and options without implying unsupported guarantees.
+- L6 Structure: Use descriptive, front-loaded topic or action headings, not questions; maintain logical hierarchy. Use lists for parallel items or steps, tables for comparable data, descriptive link text near supporting information, and short, curated “See also” sections.
+- L7 Accessibility: Use semantic headings and clear link purposes. Do not rely on visual direction or formatting alone; use interaction verbs suited to different input methods. Provide concise alt text for informative images, make essential image information available as text, and avoid text in images. Spell out words when screen readers may misread symbols. Format API identifiers and literal input as code spans; use uppercase code spans for replaceable placeholders, and identify them as values to replace.
+- L8 Examples: Clarify real tasks, edge cases, and unfamiliar behavior. Start with a simple useful case, state non-obvious requirements, show expected results, and test code examples against the documented API.
+- L9 Source comments: Explain intent, rationale, invariants, constraints, or non-obvious consequences not clear from code; prefer better names or simpler code over obvious narration. Public API comments describe the observable contract, use, relevant arguments and return values, restrictions, and gotchas. Review generated documentation for accuracy and usefulness; keep comments current.
+- L10 Review comments: Identify the wording or reader problem and suggest a concrete alternative when possible. Distinguish editorial feedback from comments shipped in source code.
+- L11 Markdown: Keep source simple, consistent, readable, and maintainable; number ordered-list items explicitly and consecutively. Review rendered structure, links, and accessibility.
+- L12 Overview: Begin complex or unfamiliar topics with a concise, accurate, usable overview or example before deeper detail; retain information needed for correct use.
+- L13 Maintenance: Review documentation when software changes; update inaccuracies, remove stale or redundant material, and clearly identify retained historical context.
+- L14 Headings: Use APA 7 title case for non-Rustdoc headings and titles: capitalize the first word, first subtitle word, first word after a colon, em dash, or end punctuation, major words, words of 4 or more letters, and both parts of a hyphenated major word. Lowercase articles, short conjunctions, and prepositions of 3 or fewer letters unless APA positional or compound-word rules require capitals. Preserve proper names and exact API spelling; consult APA for edge cases. Rustdoc conventions take precedence; preserve `# Errors`, `# Panics`, `# Safety`, and `# Examples` exactly. Spelling out heading numbers below 10 is permitted, not required.
+- L15 Lists: Keep items grammatically parallel. Capitalize complete-sentence items and end each with a period; start fragments and single-word items lowercase and omit terminal punctuation, except where proper names or exact identifiers require capitalization.
+- L16 Rust APIs: Document applicable errors, panics, and safety requirements using `# Errors`, `# Panics`, and `# Safety`. For unsafe functions, explain caller invariants in `# Safety`. Document relevant panic conditions without cataloging every conceivable panic from caller-supplied logic.
+- L17 Clarity: Break up noun strings when relationships are unclear; replace padded phrases with direct verbs or shorter familiar wording only when meaning stays clear.
+- L18 Conditions: Prefer positive wording when clearer. Avoid double negatives, nested exceptions, and ambiguous slashes; spell out alternatives when clearer. Write “and” instead of `&` in prose except in official names or exact identifiers. Retain negative wording when it better states a restriction, failure, or safety condition.
+- L19 Inclusion: Address readers as “you” when useful; do not assume gender. Use concise, neutral terms for people and groups; preserve official names and exact identifiers.
+- L20 Connections: Use relevant examples for complex or unfamiliar behavior. Use transitions only when they clarify relationships between ideas.
+- L21 Quotation and emphasis: Use double quotation marks for ordinary quotations and single marks for nested quotations. Avoid italics for emphasis; use wording and structure instead. Use bold sparingly and never as the only way to convey essential meaning. Preserve exact code, literal input, and source quotations.

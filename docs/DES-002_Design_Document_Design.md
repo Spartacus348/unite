@@ -1,6 +1,12 @@
+<a id="section-des-002-design-document-design">
+</a>
+
 # DES-002 Design Document Design
 
 This document defines how contributors should structure project design (DES) documents. It is for contributors who write or review these documents.
+
+<a id="section-design-status">
+</a>
 
 ## Design Status
 
@@ -12,17 +18,22 @@ Partially implemented:
 
 DES documents implement this standard to varying degrees and are not listed individually. Their overall compliance has not been assessed.
 
-### Design Analysis:
-
-The optional Alternatives Considered section has loose, unevaluated guidance, so authors may omit trade-offs that readers need to assess a decision. The boundary between grouping and splitting concepts also relies on judgment; inconsistent choices can make designs harder to find or understand. Reviewing representative designs could reveal where more specific guidance is needed.
+<a id="section-purpose">
+</a>
 
 ## Purpose
 
 Developers need to be able to review design decisions and ensure that the project is following the intended design.
 
+<a id="section-requirements">
+</a>
+
 ## Requirements
 
 Design documents must be laid out in such a way that the proper design process naturally flows with it. They should also be easy to read and verify. In addition, design documents should be both focused and leave no gaps for assumptions.
+
+<a id="section-design">
+</a>
 
 ## Design
 
@@ -30,19 +41,30 @@ When this document says a DES "should" have some feature, it means that the abse
 
 Each design document should focus on one design aspect and stand on its own within its scope of topic and detail. When it begins covering multiple aspects or becomes too detailed, splitting it is a matter of judgment. For example, each document type has a separate design standard instead of a subsection in DES-001. A document refers to related documents when it reaches outside its scope, rather than duplicating their detail or establishing a required hierarchy.
 
+<a id="section-tone">
+</a>
+
 ### Tone
 
 Except for language standards, design documents use descriptive rather than imperative prose. They explain how a design works instead of directing an author or developer to perform actions.
 
+<a id="section-layout">
+</a>
+
 ### Layout
 
-Each design document must have Design Status, Purpose, Requirements, Design, and Companion Documents sections. Design Status must be the first section, following the opening description, so that implementation status is easy to find. Purpose describes the problem the design addresses. Requirements lists the design's concrete requirements. Design explains the design in detail. Design Status records implementation and the design's known uncertainties and gaps. Companion Documents contains the table described in DES-001; the table may be empty.
+Each design document must have Design Status, Purpose, Requirements, Design, and Companion Documents sections. Design Status must be the first section, following the opening description, so that implementation status is easy to find. Purpose describes the problem the design addresses. Requirements lists the design's concrete requirements. Design explains the design in detail. Design Status records implementation and the design's known uncertainties and gaps. Companion Documents contains the table described in [DES-001](DES-001_Documentation_Design.md#section-companion-documents-table); the table may be empty.
+
+DES-004 is the exception to this layout, as described in [DES-001](DES-001_Documentation_Design.md#section-document-headers).
 
 An Alternatives Considered section is optional. When included, it describes the alternatives considered and why they were rejected. It can explain consequential trade-offs without recording every option explored.
 
 Research about external factors used in the design is documented separately in a companion Reference (REF) document, keeping that information separate from design decisions. If no research is needed, no REF document is required. Source links alone do not replace relevant research findings.
 
-Companion Documents is the final section unless the optional Sources section described in DES-001 is present, in which case Sources comes last.
+Companion Documents is the final section unless the optional Sources section described in [DES-001](DES-001_Documentation_Design.md#section-sources-table) is present, in which case Sources comes last.
+
+<a id="section-design-status-section">
+</a>
 
 #### Design Status Section
 
@@ -52,11 +74,15 @@ The Design Status section must identify the implementation status as one of the 
 - Implemented: the design is implemented, and the implementing files are listed or linked.
 - Partially implemented: only part of the design is implemented, and a table identifies the relevant design sections or portions and their implementing files, with unimplemented portions marked.
 
-The section must also analyze the design's known problems, uncertainties, and gaps, or state that none are known. This analysis records limitations, unresolved decisions, and areas needing evaluation so a future revision can address them. It explains their consequences and may suggest future directions where useful; it does not merely summarize the design or its implementation. Implementation status is distinct from this analysis: an unimplemented design is not necessarily incomplete, and an implemented design can still have uncertainties. Document edit history can help readers assess possible staleness against repository changes, but does not by itself establish that the design is current.
+<a id="section-purpose-section">
+</a>
 
 #### Purpose Section
 
 The purpose section describes the problem the design addresses. It's intended to be the first section written as a part of the design process.
+
+<a id="section-requirements-section">
+</a>
 
 #### Requirements Section
 
@@ -70,15 +96,35 @@ One possible subsection is a list of required interfaces, such as inputs, output
 
 Requirements are linked to an external source when possible.
 
+<a id="section-design-section">
+</a>
+
 #### Design Section
 
 The design section explains the design in enough detail to check that it meets the purpose and requirements. It should describe the architecture, components, and their interactions where relevant. It should include implementation details, such as algorithms, data structures, or programming languages, when those details matter to the design. Its structure is free-form to suit the subject.
+
+#### Design Analysis
+
+The section must also analyze the design's known problems, uncertainties, and gaps, or state that none are known. This analysis records limitations, unresolved decisions, and areas needing evaluation so a future revision can address them. It explains their consequences and may suggest future directions where useful; it does not merely summarize the design or its implementation. Document edit history can help readers assess possible staleness against repository changes, but does not by itself establish that the design is current.
+
+<a id="section-use">
+</a>
 
 ### Use
 
 Ideally, every design decision should be documented in a design document. The motivation for this is to ensure that all design factors are documented and reviewable. Undocumented design decisions become assumptions and the cost and risk of changing them later will be higher.
 
 The design described by a document does not need to be immediately implemented.
+
+<a id="section-design-analysis">
+</a>
+
+### Design Analysis:
+
+The optional Alternatives Considered section has loose, unevaluated guidance, so authors may omit trade-offs that readers need to assess a decision. The boundary between grouping and splitting concepts also relies on judgment; inconsistent choices can make designs harder to find or understand. Reviewing representative designs could reveal where more specific guidance is needed.
+
+<a id="section-companion-documents">
+</a>
 
 ## Companion Documents
 

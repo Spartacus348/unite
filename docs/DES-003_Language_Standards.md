@@ -1,6 +1,12 @@
+<a id="section-des-003-language-standards">
+</a>
+
 # DES-003 Language Standards
 
 This document defines language and comment-writing standards for the project. Apply these requirements to documentation and source comments. Preserve the exact spelling and behavior of code, application programming interface (API) identifiers, commands, literal input, and direct quotations where stated. Each requirement has source footnotes that identify its references and distinguish source guidance from project choices.
+
+<a id="section-design-status">
+</a>
 
 ## Design Status
 
@@ -11,23 +17,29 @@ Partially implemented:
 | Selected markup checks | [check_docs.py](../scripts/check_docs.py) checks local links, heading fragments, footnotes, and trailing whitespace in Markdown. |
 | Remaining language standards | Application across project documentation and source comments has not been comprehensively assessed. |
 
-### Design Analysis
-
-The assumed language expertise may be inappropriate for some audiences; DES-008 explicitly overrides it for user instructions, but other audiences may also need different assumptions. A review of representative documentation and comments could evaluate whether readers receive enough context.
-
-Many rules require editorial judgment, and automated markup checks cannot establish clarity or accessibility. The practical review burden and consistency of applying the standards across different kinds of content need evaluation.
+<a id="section-purpose">
+</a>
 
 ## Purpose
 
 These standards make project documentation clear, concise, precise, and consistent for its intended readers. They apply to Markdown, generated API documentation, examples, and comments that ship with the software.
 
+<a id="section-requirements">
+</a>
+
 ## Requirements
 
 The following requirements are standards for this repository. Sentence-length and paragraph-length thresholds are review prompts, not automatic limits.
 
+<a id="section-l1-establish-the-reader-and-purpose">
+</a>
+
 ### L1. Establish the Reader and Purpose
 
 Make the title and opening identify the intended reader and explain what the page covers or helps them do. Assume developers are experts in the language the tool is written in, but explain library-specific concepts and context a new reader needs. [^1]
+
+<a id="section-l2-prefer-direct-simple-precise-language">
+</a>
 
 ### L2. Prefer Direct, Simple, Precise Language
 
@@ -37,9 +49,15 @@ Avoid word-shortening contractions. Use American English spellings except in off
 
 Use Merriam-Webster as the default reference for established American English word forms and compound hyphenation. Use semicolons sparingly, only when they make a relationship or complex list clearer. [^4] [^5]
 
+<a id="section-l3-keep-prose-concise-without-removing-needed-detail">
+</a>
+
 ### L3. Keep Prose Concise Without Removing Needed Detail
 
 Lead with the result, decision, or action readers need. Remove repetition and stale or irrelevant material, and split dense passages when that improves understanding. Keep information needed to use an API, understand a constraint, or safely complete a task. Review sentences over 25 words and paragraphs over five sentences for clarity, but do not reject them solely for their length. [^6]
+
+<a id="section-l4-use-terminology-consistently">
+</a>
 
 ### L4. Use Terminology Consistently
 
@@ -49,6 +67,9 @@ Expand an acronym unfamiliar to the intended reader at its first useful mention 
 
 Prefer clear, neutral wording such as “allow list” and “block list” in prose, but preserve exact API names, commands, filenames, and values. [^9]
 
+<a id="section-l5-make-actions-and-requirements-unambiguous">
+</a>
+
 ### L5. Make Actions and Requirements Unambiguous
 
 Prefer active voice when it clarifies the actor and action. Use passive voice when the actor is unknown, unimportant, or less useful than the result. [^10]
@@ -57,11 +78,17 @@ Use gerund phrases for procedure titles and imperative sentences for steps. Sepa
 
 State whether behavior is required, recommended, or optional without implying a guarantee that the software does not provide. [^12]
 
+<a id="section-l6-structure-text-for-scanning-and-navigation">
+</a>
+
 ### L6. Structure Text for Scanning and Navigation
 
-Use descriptive, front-loaded headings that state a topic or action, not questions. Use title case for headings except Rustdoc headings, which follow the external Rust documentation convention in `L14`. Maintain a logical heading hierarchy. [^13] [^14]
+Use descriptive, front-loaded headings that state a topic or action, not questions. Use title case for headings except Rustdoc headings, which follow the external Rust documentation convention in [L14](#section-l14-use-a-consistent-title-case-reference). Maintain a logical heading hierarchy. [^13] [^14]
 
 Use lists for parallel items or steps and tables for genuinely comparable data. Use descriptive link text, place links near the information they support, and keep any “See also” section short and curated. [^15]
+
+<a id="section-l7-make-prose-and-markup-accessible">
+</a>
 
 ### L7. Make Prose and Markup Accessible
 
@@ -73,9 +100,15 @@ Spell out prose words rather than using symbols when a screen reader may misread
 
 Use code spans for API identifiers and literal input. Format replaceable values as uppercase code spans, such as `API_TOKEN`, and identify them as placeholders to replace. Make clear that placeholders are not literal values to copy unchanged. [^19]
 
+<a id="section-l8-make-examples-useful-and-accurate">
+</a>
+
 ### L8. Make Examples Useful and Accurate
 
 Use examples to clarify a real task, edge case, or unfamiliar behavior. Start with a simple useful case, state non-obvious requirements, and make expected results visible. Test code examples and check them against the documented API. [^20]
+
+<a id="section-l9-write-source-comments-for-information-the-code-cannot-express">
+</a>
 
 ### L9. Write Source Comments for Information the Code Cannot Express
 
@@ -83,9 +116,15 @@ Use inline comments for intent, rationale, invariants, constraints, or non-obvio
 
 For public API documentation comments, describe the observable contract and how to use it, including relevant arguments, return values, restrictions, and gotchas. Review generated documentation for accuracy and usefulness. Keep comments accurate when behavior changes. [^22]
 
+<a id="section-l10-keep-editorial-review-comments-specific-and-actionable">
+</a>
+
 ### L10. Keep Editorial Review Comments Specific and Actionable
 
 When reviewing a change, identify the wording or reader problem and, when possible, suggest a concrete alternative. Keep review feedback about proposed text separate from rules for comments that ship in source code. [^23]
+
+<a id="section-l11-keep-markdown-readable-as-source-and-when-rendered">
+</a>
 
 ### L11. Keep Markdown Readable as Source and When Rendered
 
@@ -93,13 +132,22 @@ Use simple, consistent Markdown that remains easy to read and maintain in source
 
 Review rendered output for semantic structure, clear links, and accessibility; readable source alone does not guarantee accessible output. [^25]
 
+<a id="section-l12-give-an-overview-before-deeper-detail">
+</a>
+
 ### L12. Give an Overview Before Deeper Detail
 
 When a behavior or concept is complex or unfamiliar, begin with a concise, usable overview or example before deeper technical detail. Keep the overview accurate and retain the details readers need to use the library correctly. [^26]
 
+<a id="section-l13-maintain-documentation-with-the-software">
+</a>
+
 ### L13. Maintain Documentation with the Software
 
 Review relevant documentation when software changes. Update inaccurate guidance, remove stale or redundant material, and clearly identify content retained only as historical context. [^27]
+
+<a id="section-l14-use-a-consistent-title-case-reference">
+</a>
 
 ### L14. Use a Consistent Title-Case Reference
 
@@ -107,37 +155,74 @@ For non-Rustdoc headings and titles, use American Psychological Association (APA
 
 Rustdoc headings follow the external Rust documentation conventions, not this local title-case rule. Use the prescribed section names and capitalization exactly, such as `# Errors`, `# Panics`, `# Safety`, and `# Examples`. In headings, spelling out numbers below 10 is acceptable but not required. [^29]
 
+<a id="section-l15-capitalize-and-punctuate-list-items-by-their-form">
+</a>
+
 ### L15. Capitalize and Punctuate List Items by Their Form
 
 Begin complete-sentence list items with a capital letter and end each with a period. Begin single-word items and sentence fragments with a lowercase letter unless a proper name or exact identifier requires different capitalization. Do not add terminal punctuation to fragments or single-word items. Keep items parallel in grammatical form. [^30]
+
+<a id="section-l16-document-rust-api-failure-and-safety-behavior">
+</a>
 
 ### L16. Document Rust API Failure and Safety Behavior
 
 For public Rust APIs, document errors, panics, and safety requirements when applicable. Use rustdoc headings `# Errors`, `# Panics`, and `# Safety` as applicable. A `# Safety` section for an unsafe function explains the invariants its caller must uphold. Document relevant panic conditions without cataloging every conceivable panic from caller-supplied logic. [^31]
 
+<a id="section-l17-avoid-dense-noun-strings-and-unnecessary-padding">
+</a>
+
 ### L17. Avoid Dense Noun Strings and Unnecessary Padding
 
 Break up dense strings of nouns when their relationships are unclear. Replace padded phrases with direct verbs or shorter familiar wording when meaning remains clear. Do not shorten phrases if that would obscure technical relationships. [^32]
+
+<a id="section-l18-state-conditions-positively-and-unambiguously">
+</a>
 
 ### L18. State Conditions Positively and Unambiguously
 
 Prefer positive constructions when they make a condition easier to follow. Avoid double negatives, nested exceptions, and slashes such as “and/or” when spelling out the alternatives is clearer. In prose, write words such as “and” rather than using `&` as a shortcut, except in an official name or exact identifier. Preserve negative wording when it states a real restriction, failure, or safety condition more accurately. [^33]
 
+<a id="section-l19-address-readers-directly-and-inclusively">
+</a>
+
 ### L19. Address Readers Directly and Inclusively
 
 Use “you” when it makes an instruction or explanation direct, and do not assume a reader's gender. Use concise, neutral terms for people and groups. Preserve official names and exact identifiers. [^34]
+
+<a id="section-l20-use-examples-and-transitions-to-support-understanding">
+</a>
 
 ### L20. Use Examples and Transitions to Support Understanding
 
 Use relevant examples to clarify complex or unfamiliar behavior. Connect paragraphs when readers could otherwise miss how the next idea relates; use transitions only when they help make that relationship clear. [^35]
 
+<a id="section-l21-use-consistent-quotation-and-emphasis-conventions">
+</a>
+
 ### L21. Use Consistent Quotation and Emphasis Conventions
 
 Use double quotation marks for ordinary quotations and single quotation marks for quotations nested within them. Avoid italics for emphasis; use wording and structure instead. Use bold sparingly, and do not rely on bold alone to convey essential meaning. These conventions do not alter exact code, literal input, or source quotations. [^36]
 
+<a id="section-design">
+</a>
+
 ## Design
 
 The requirements above are a project standard informed by the references in their footnotes. [REF-001](REF-001_Language_Standards_Research.md) records the comparative research, including source coverage, agreements, and differences. It is research context; it does not override the requirements in this document.
+
+
+<a id="section-design-analysis">
+</a>
+
+### Design Analysis
+
+The assumed language expertise may be inappropriate for some audiences; [DES-008](DES-008_User_Instructions_Document_Design.md#section-design) explicitly overrides it for user instructions, but other audiences may also need different assumptions. A review of representative documentation and comments could evaluate whether readers receive enough context.
+
+Many rules require editorial judgment, and automated markup checks cannot establish clarity or accessibility. The practical review burden and consistency of applying the standards across different kinds of content need evaluation.
+
+<a id="section-companion-documents">
+</a>
 
 ## Companion Documents
 
@@ -146,6 +231,9 @@ The requirements above are a project standard informed by the references in thei
 | [NAV-002 Glossary](NAV-002_Glossary.md) | Definitions for technical terms used in project documentation. |
 | [NAV-003 Acronyms](NAV-003_Acronyms.md) | Expansions and meanings of acronyms used in project documentation. |
 | [REF-001 Language Standards Research](REF-001_Language_Standards_Research.md) | Comparative research and source coverage for this standard. |
+
+<a id="section-sources">
+</a>
 
 ## Sources
 
