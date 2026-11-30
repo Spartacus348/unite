@@ -59,11 +59,11 @@ The [TMP-NAV-2](templates/TMP-NAV-2/doc.md) package is a starting skeleton for t
 
 The Markdown entry point uses the common title, opening description, Purpose, and Companion Documents elements. It links to the other package files and any applicable Sources section follows Companion Documents. Indexes and companion links point to this entry point rather than only to the package directory.
 
-Each entry has a nonempty string `id` that is unique within the package. An identifier remains stable when an entry's other fields change, and is not reused for a different entry. The schema requires `id` and defines the remaining fields, their types, and which are required. The data supplies the topic-specific identification, destination, or definition needed for lookup. Links stored in entries identify their destination clearly, including the base used to resolve relative paths.
+Each entry has a nonempty string `id` that is unique within the package. An identifier remains stable when an entry's other fields change, and is not reused for a different entry. The schema requires `id` and defines the remaining fields, their types, and which are required. Entry values must not be `null`; an optional field can instead be absent. By default, entry strings, including string elements in arrays, have no leading or trailing whitespace. A package may relax this rule in its schema where whitespace is meaningful and documents any exceptions in `doc.md`. Validation rejects untrimmed values rather than changing them; empty strings remain allowed. The data supplies the topic-specific identification, destination, or definition needed for lookup. Links stored in entries identify their destination clearly, including the base used to resolve relative paths.
 
 ### Search and Extraction
 
-The package entry point documents the script's prerequisites, invocation, search behavior, output, and exit statuses. The script accepts a search term to find relevant entries and an exact `id` to extract a single entry. It emits matching complete JSON objects as newline-delimited JSON, including their identifiers, so output can be used by people or other tools. A missing identifier or search with no matches is distinguishable from a successful match, and malformed input or other errors are reported rather than silently treated as no matches.
+The package entry point documents the script's prerequisites, invocation, search behavior, output, and exit statuses. The script accepts a search term to find relevant entries and an exact `id` to extract a single entry. Entry results are a top-level JSON array of complete objects, including their identifiers, so output can be used by people or other tools. A successful search or identifier lookup with no matches returns `[]` and exits successfully; a single match is still returned in an array. Errors are reported rather than silently treated as no matches and produce a nonzero exit status, even when partial results are returned. The input data remains newline-delimited JSON. [DES-009](DES-009_NAV_Package_Script_Interface.md) defines the package script interface and its validation and error-handling decisions.
 
 The package defines which fields are searched and how terms are matched. The script resolves its data file relative to the package, so it works regardless of the caller's current directory. Any required external tools are identified in the entry point.
 
@@ -78,5 +78,5 @@ Every entry is reachable through at least one route, and every terminal identifi
 | Document | Description |
 | --- | --- |
 | [DES-001 Documentation Design](DES-001_Documentation_Design.md) | Defines document types, common elements, and file naming. |
-| [DES-009 NAV Package Script Interface](DES-009_NAV_Package_Script_Interface.md) | Will design the package search script interface. |
+| [DES-009 NAV Package Script Interface](DES-009_NAV_Package_Script_Interface.md) | Designs the package search script interface. |
 | [NAV-001 Table of Contents](NAV-001_Table_Of_Contents.md) | Indexes project documents by type. |
