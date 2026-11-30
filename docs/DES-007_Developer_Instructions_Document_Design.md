@@ -15,7 +15,7 @@ Partially implemented:
 | Design Portion | Implementing Files or Status |
 | --- | --- |
 | OPS section layout | [TMP-OPS](templates/TMP-OPS.md) provides the section skeleton and resource and notice index tables. |
-| Complete procedures and hazard handling | [OPS-001](OPS-001_Creating_a_Document.md) is a complete procedure with assessed hazards. [OPS-002](OPS-002_Editing_a_Document.md) and [OPS-003](OPS-003_Retiring_a_Document.md) are incomplete skeletons. |
+| Complete procedures and hazard handling | [OPS-001](OPS-001_Creating_a_Document.md) and [OPS-002](OPS-002_Editing_a_Document.md) are complete procedures with assessed hazards; [OPS-003](OPS-003_Retiring_a_Document.md) is an incomplete skeleton. The explicit normal path before recovery is present in OPS-001 and TMP-OPS. |
 
 <a id="section-purpose">
 </a>
@@ -87,18 +87,27 @@ This section lists resources collected during the procedure and retained for lat
 
 The Procedure takes the operator from the [entry conditions](#section-entry-conditions) to the [exit conditions](#section-exit-conditions), with the information or links needed for each action and applicable verification. It identifies consequential, credible failure modes and their responses. Full warnings and cautions appear before the affected actions, including at the start of the Procedure for task-wide hazards. Each notice has a unique, stable link target immediately before its text, so an index link does not skip past the notice. A descriptive heading can serve as the target.
 
-Each notice states when to stop or escalate and whether recovery is possible, and provides or links to applicable remediation. Procedural recovery steps remain outside the notice, even when there are 2 or fewer; the notice links directly to those steps. A remediation procedure of 2 steps or fewer may be in the same document; one requiring more than 2 steps must be in its own OPS document.
+Each notice states when to stop or escalate and whether recovery is possible, and provides or links to applicable remediation. A notice at the start of the Procedure applies to every step; a step repeats its stop or escalation guidance only when the step's response differs. Procedural recovery steps remain outside the notice, even when there are 2 or fewer; the notice links directly to those steps. A remediation procedure of 2 steps or fewer may be in the same document; one requiring more than 2 steps must be in its own OPS document. When recovery follows the normal steps in the same document, the normal path explicitly ends or skips recovery, and a failure directs the operator to it.
 
-When recovery is possible, remediation identifies the state it restores, checks needed before continuing, and the exact disposition: where to resume or retry, whether to restart, or whether to stop or escalate. If recovery is not possible, the response states this and identifies when and how to stop or escalate. A failed check directs the operator to its response rather than allowing an assumed continuation.
+When recovery is possible, remediation identifies the state it restores, checks needed before continuing, and the exact disposition: where to resume or retry, whether to restart, or whether to stop or escalate. If recovery is not possible, the response states this and identifies when and how to stop or escalate. A failed check directs the operator to its response rather than allowing an assumed continuation. When a step states no response, the default response in [DES-010 P3](DES-010_Procedure_Language_Standards.md#section-p3-make-results-and-checks-observable) applies.
+
+<a id="section-qualified-operator">
+</a>
+
+### Qualified Operator
+
+A qualified operator can use Git, Markdown, and a shell, and can edit repository documents. The operator knows that [NAV-001](NAV-001_Table_Of_Contents.md) indexes project documents and has read [DES-001](DES-001_Documentation_Design.md). Procedures do not explain this knowledge; they provide the project-specific information beyond it. Procedures may still link to NAV-001 or other documents for convenience.
 
 <a id="section-design-analysis">
 </a>
 
 ## Design Analysis
 
-The adequacy of the layout and the threshold for documenting a risk require review through actual procedures. The template alone cannot establish that a procedure is accurate, usable, or safe. The expected knowledge of a qualified operator is not defined, so authors may leave out information operators need.
+Drafting OPS-002 exposed a need to distinguish normal completion from a following recovery section; the design now requires an explicit normal path and failure destination. The adequacy of the layout and the threshold for documenting a risk still require review with operators.
 
-The 2-step boundary for placing remediation in a separate document may fragment recovery and make it harder to find where to resume. Representative recovery tasks with intended operators could evaluate the boundary and the clarity of cross-document navigation.
+A review of the OPS-002 draft found repeated escalation guidance and explanations of Git usage. Without a defined operator baseline, authors explained anything an operator might not know. Without notice carryover or a default failure response, they repeated the same guidance in each step. The [qualified operator](#section-qualified-operator) baseline, notice carryover, and default failure response address these causes. The baseline has been checked with operators, and OPS-001 and OPS-002 were trimmed to it.
+
+The 2-step boundary for placing remediation in a separate document may fragment recovery and make it harder to find where to resume. It does not specify how to count nested steps or how a separate procedure returns to its caller. Representative recovery tasks with intended operators could evaluate the boundary and the clarity of cross-document navigation.
 
 <a id="section-companion-documents">
 </a>

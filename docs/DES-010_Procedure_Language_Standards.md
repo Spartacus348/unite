@@ -14,8 +14,8 @@ Partially implemented:
 
 | Design Portion | Implementing Files or Status |
 | --- | --- |
-| Actions and sequencing | [OPS-001](OPS-001_Creating_a_Document.md) applies these rules in a complete procedure. |
-| Complete procedures, checks, and notices | [OPS-001](OPS-001_Creating_a_Document.md) contains checks, cautions, and recovery steps. [OPS-002](OPS-002_Editing_a_Document.md) and [OPS-003](OPS-003_Retiring_a_Document.md) are incomplete skeletons. |
+| Actions and sequencing | [OPS-001](OPS-001_Creating_a_Document.md) and [OPS-002](OPS-002_Editing_a_Document.md) apply these rules in complete procedures. OPS-001 and TMP-OPS explicitly end the normal path before recovery. |
+| Complete procedures, checks, and notices | OPS-001 and OPS-002 contain checks and cautions; OPS-001 also contains recovery steps. [OPS-003](OPS-003_Retiring_a_Document.md) is an incomplete skeleton. |
 
 <a id="section-purpose">
 </a>
@@ -59,14 +59,14 @@ Use imperative sentences and address the operator directly where useful. Focus e
 
 ### P2. Make Sequence and Conditions Explicit
 
-Number sequential actions in execution order. Put a condition before the action it controls, distinguish alternatives from sequential actions, and state when actions must be simultaneous, timed, or performed out of sequence. Minimize branching; when a branch or link is necessary, identify its destination and where to resume. Keep explanations separate from actions without separating information needed to perform them safely. [Source 2](#section-source-2)
+Number sequential actions in execution order. Put a condition before the action it controls, distinguish alternatives from sequential actions, and state when actions must be simultaneous, timed, or performed out of sequence. Minimize branching; when a branch or link is necessary, identify its destination and where to resume. Explicitly end the normal path or skip recovery when a recovery section follows it. Keep explanations separate from actions without separating information needed to perform them safely. [Source 2](#section-source-2)
 
 <a id="section-p3-make-results-and-checks-observable">
 </a>
 
 ### P3. Make Results and Checks Observable
 
-State the expected indication or result after an action when needed to continue or verify success. Specify observable values, ranges, or tolerances when applicable. Describe what to do when a check fails or an unexpected result occurs, including when to stop or escalate. Avoid requiring calculations when possible; provide a suitable calculation aid when needed. [Source 3](#section-source-3)
+State the expected indication or result after an action when needed to continue or verify success. Specify observable values, ranges, or tolerances when applicable. Describe what to do when a check fails or an unexpected result occurs, including when to stop or escalate. By default, if a check fails, the operator corrects the cause and repeats the check; state a response only when it differs from this default. Avoid requiring calculations when possible; provide a suitable calculation aid when needed. [Source 3](#section-source-3)
 
 <a id="section-p4-write-notices-for-the-hazard">
 </a>
@@ -91,7 +91,7 @@ Use clear, descriptive link text and headings. Link notice-index entries to uniq
 
 ## Design Analysis
 
-The OPS document skeletons contain no complete procedures to assess against these standards. Judgment about risk and appropriate detail can lead to inconsistent notices, actions, or checks. Review of representative procedures with qualified operators is needed to evaluate their usability and safety. [DES-008](DES-008_User_Instructions_Document_Design.md#section-design) explicitly applies these standards to user instructions, but their suitability for that audience also needs evaluation.
+OPS-001 and the OPS template exposed an ambiguous transition from normal completion to recovery; the sequencing rule now requires an explicit normal path. A review of OPS-002 found the obvious failure response repeated in each check; the default response in P3 removes that repetition. Judgment about risk and appropriate detail can still lead to inconsistent notices, actions, or checks. Review of representative procedures with qualified operators is needed to evaluate their usability and safety. [DES-008](DES-008_User_Instructions_Document_Design.md#section-design) explicitly applies these standards to user instructions, but their suitability for that audience also needs evaluation.
 
 
 <a id="section-companion-documents">

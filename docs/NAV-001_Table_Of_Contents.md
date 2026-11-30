@@ -55,7 +55,7 @@ A table with no entries keeps its heading and header row. Templates are not list
 | Document | Description |
 | --- | --- |
 | [OPS-001 Creating a Document](OPS-001_Creating_a_Document.md) | Procedure for creating a document of any type |
-| [OPS-002 Editing a Document](OPS-002_Editing_a_Document.md) | Incomplete procedure skeleton for editing a document |
+| [OPS-002 Editing a Document](OPS-002_Editing_a_Document.md) | Procedure for editing an existing document |
 | [OPS-003 Retiring a Document](OPS-003_Retiring_a_Document.md) | Incomplete procedure skeleton for retiring a document |
 
 <a id="section-user-documentation">

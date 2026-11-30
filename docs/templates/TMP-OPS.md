@@ -61,7 +61,8 @@ Replace the example entries and notices below with applicable content. If no war
 
 **Caution:** Describe the hazard, consequence, and avoidance for step 1. State when to stop or escalate and whether recovery is possible. If recovery is possible, follow [Step Recovery](#section-step-recovery).
 
-1. Replace this example with the affected action and any necessary verification and failure response.
+1. Replace this example with the affected action and verification. If the check fails, follow [Step Recovery](#section-step-recovery).
+2. Replace this example with the remaining normal steps and checks. On success, the procedure is complete; do not continue to Step Recovery.
 
 <a id="section-step-recovery">
 </a>
