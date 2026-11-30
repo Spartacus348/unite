@@ -14,8 +14,8 @@ Partially implemented:
 
 | Design Portion | Implementing Files or Status |
 | --- | --- |
-| Actions and sequencing | [OPS-001](OPS-001_Creating_a_Document.md) contains draft actions, but its procedure is incomplete and has not been assessed against every rule. |
-| Complete procedures, checks, and notices | Not yet implemented in a complete procedure; the OPS documents are incomplete. |
+| Actions and sequencing | [OPS-001](OPS-001_Creating_a_Document.md) applies these rules in a complete procedure. |
+| Complete procedures, checks, and notices | [OPS-001](OPS-001_Creating_a_Document.md) contains checks, cautions, and recovery steps. [OPS-002](OPS-002_Editing_a_Document.md) and [OPS-003](OPS-003_Retiring_a_Document.md) are incomplete skeletons. |
 
 <a id="section-purpose">
 </a>

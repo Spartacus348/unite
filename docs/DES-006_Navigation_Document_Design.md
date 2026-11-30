@@ -15,6 +15,7 @@ Partially implemented:
 | Design Portion | Implementing Files or Status |
 | --- | --- |
 | Table format | [TMP-NAV](templates/TMP-NAV-1.md) provides a table skeleton, and [NAV-001](NAV-001_Table_Of_Contents.md) uses tables for navigation. Existing NAV documents have not been comprehensively assessed against this design. |
+| Table of contents layout | [NAV-001](NAV-001_Table_Of_Contents.md) has a table for each informative document type followed by a Retired Documents table. |
 | Package format | [TMP-NAV-2](templates/TMP-NAV-2/doc.md) provides a package skeleton; no NAV package has yet implemented the format. |
 | Package entry point | The template links to the package files and includes Purpose, Search Usage, Key, and Companion Documents sections; the topic and search usage remain to be supplied. |
 | Package data and schema | The template's `entries.jsonl` is empty, and its `schema.json` defines the common entry identifier; topic-specific fields remain to be supplied. |
@@ -60,6 +61,15 @@ The author selects the format according to whether readers can reasonably scan a
 The table format is a Markdown document with a title, an opening description, and a Purpose section. Its main body consists of 1 or more Markdown tables under descriptive headings. Columns suit the topic and identify each entry and its destination or definition. Tables may group entries by category or order them alphabetically when this improves lookup.
 
 The document ends with the Companion Documents table described in [DES-001](DES-001_Documentation_Design.md#section-companion-documents-table), followed by an optional Sources section. [TMP-NAV](templates/TMP-NAV-1.md) provides a starting skeleton.
+
+<a id="section-table-of-contents-layout">
+</a>
+
+### Table of Contents Layout
+
+[NAV-001](NAV-001_Table_Of_Contents.md) is the project's table of contents and uses the table format. After its Purpose section, it has 1 table for each informative document type, each under a heading naming the type, in this order: Design, Reference, Developer Instructions, User Instructions, and Navigation. A Retired Documents table follows the type tables, and Companion Documents ends the document. A table with no entries keeps its heading and header row.
+
+Each table has Document and Description columns. The Document column links to the document with link text giving its identifier and title, such as `DES-001 Documentation Design`; a NAV package entry links to its `doc.md` entry point. The Description column briefly states what the document covers. Entries are ordered by identifier. A retired entry links to the document in `retired/`, and its description also states why the document was retired. Templates are not listed; [DES-001](DES-001_Documentation_Design.md#section-companion-documents) links to them.
 
 <a id="section-package-format">
 </a>

@@ -60,7 +60,7 @@ Purpose summarizes the task, when it is useful, and its intended users.
 
 ### Entry Conditions
 
-Entry Conditions identifies the starting situation and prerequisites that determine whether the instructions apply, including relevant software state, access, and environment. It explains how users can determine whether they are ready to begin.
+Entry Conditions identifies the situation that brings the user to the instructions, such as a goal or problem. It helps users confirm that they have selected the correct instructions. Prerequisites for beginning, including access, software state, and environment, belong in [Entry Resources](#section-entry-resources) rather than in Entry Conditions.
 
 <a id="section-exit-conditions">
 </a>
@@ -81,7 +81,7 @@ This section indexes warnings and cautions near the beginning of the document; i
 
 ### Entry Resources
 
-This section lists resources needed before starting, their descriptions and purposes, where to find them, and the steps that use them. Resources may include accounts, permissions, software versions, files, and other instructions.
+This section lists resources and prerequisites needed before starting, their descriptions and purposes, where to find them, and the steps that use them. Entries may include accounts, permissions, required software state, environment, software versions, files, and other instructions. It explains how users can determine whether they are ready to begin.
 
 <a id="section-collected-resources">
 </a>

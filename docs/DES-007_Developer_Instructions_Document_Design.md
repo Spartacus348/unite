@@ -15,7 +15,7 @@ Partially implemented:
 | Design Portion | Implementing Files or Status |
 | --- | --- |
 | OPS section layout | [TMP-OPS](templates/TMP-OPS.md) provides the section skeleton and resource and notice index tables. |
-| Complete procedures and hazard handling | [OPS-001](OPS-001_Creating_a_Document.md), [OPS-002](OPS-002_Editing_a_Document.md), and [OPS-003](OPS-003_Retiring_a_Document.md) are incomplete skeletons; OPS-001 contains draft steps, but complete procedures and assessed hazards remain to be defined. |
+| Complete procedures and hazard handling | [OPS-001](OPS-001_Creating_a_Document.md) is a complete procedure with assessed hazards. [OPS-002](OPS-002_Editing_a_Document.md) and [OPS-003](OPS-003_Retiring_a_Document.md) are incomplete skeletons. |
 
 <a id="section-purpose">
 </a>
@@ -50,7 +50,7 @@ OPS documents have the following sections in order before the common Companion D
 
 ### Entry Conditions
 
-Entry Conditions identifies the starting situation and prerequisites that determine whether the procedure applies, including relevant system state, access, and environment. These conditions help operators ensure they have selected the correct instructions and determine whether they can begin.
+Entry Conditions identifies the situation that brings the operator to the procedure, such as a need, event, or request. These conditions help operators confirm that they have selected the correct instructions. Prerequisites for beginning, including access, system state, and environment, belong in [Entry Resources](#section-entry-resources) rather than in Entry Conditions.
 
 <a id="section-exit-conditions">
 </a>
@@ -71,7 +71,7 @@ This section is an index near the beginning of the document, not a substitute fo
 
 ### Entry Resources
 
-This section lists resources needed before starting, with their descriptions and purposes, where to find them, and the steps that use them. Relevant resources can include tools, permissions, versions, and access to other documents.
+This section lists resources and prerequisites needed before starting, with their descriptions and purposes, where to find them, and the steps that use them. Relevant entries can include tools, permissions and access, required system state, environment, versions, and other documents. Operators use this section to determine whether they can begin.
 
 <a id="section-collected-resources">
 </a>

@@ -151,6 +151,8 @@ The boundary between a focused document and too many short documents depends on 
 
 The expertise assumed by developer instructions may deter unqualified action, but it is not an access control or a guarantee against harm. The retirement process has not been exercised on an identified retired document, so its practical effects on existing links are uncertain. The design-first process also provides no explicit path for urgent fixes, which may delay a correction or leave the design temporarily out of sync if bypassed.
 
+The documentation design and procedures were not written for parallel development. Sequential numbering and the single table of contents assume 1 change at a time, so contributors working on separate branches can reserve the same identifier or make conflicting index edits. These collisions appear only when the changes are combined, and no reservation or conflict-resolution process is defined.
+
 <a id="section-companion-documents">
 </a>
 

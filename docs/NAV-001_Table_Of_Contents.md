@@ -3,18 +3,28 @@
 
 # NAV-001_Table_Of_Contents
 
+This document indexes project documents by type for contributors and readers looking for project documentation.
+
 <a id="section-purpose">
 </a>
 
 ## Purpose
-This document provides a table of contents for the navigation documentation. Retired documents are stripped from the main table and placed in a separate section.
+
+This document provides a table of contents for the project documentation. It follows the [table of contents layout](DES-006_Navigation_Document_Design.md#section-table-of-contents-layout):
+
+- 1 table for each informative document type, in the order Design, Reference, Developer Instructions, User Instructions, and Navigation
+- a Retired Documents table after the type tables, listing documents moved to `retired/` and why they were retired
+- Document and Description columns in every table, with entries ordered by identifier
+- link text giving the identifier and title, such as `DES-001 Documentation Design`
+
+A table with no entries keeps its heading and header row. Templates are not listed.
 
 <a id="section-design-documents">
 </a>
 
 ## Design Documents
 
-| Section | Description |
+| Document | Description |
 | --- | --- |
 | [DES-001 Documentation Design](DES-001_Documentation_Design.md) | Documentation Design |
 | [DES-002 Design Document Design](DES-002_Design_Document_Design.md) | Design for the DES document type |
@@ -32,7 +42,7 @@ This document provides a table of contents for the navigation documentation. Ret
 
 ## Reference Documents
 
-| Section | Description |
+| Document | Description |
 | --- | --- |
 | [REF-001 Language Standards Research](REF-001_Language_Standards_Research.md) | External research for general language standards |
 | [REF-002 Procedure Language Standards Research](REF-002_Procedure_Language_Standards_Research.md) | External research for procedure language standards |
@@ -42,18 +52,18 @@ This document provides a table of contents for the navigation documentation. Ret
 
 ## Developer Instructions Documents
 
-| Section | Description |
+| Document | Description |
 | --- | --- |
-| [OPS-001 Creating a Document](OPS-001_Creating_a_Document.md) | Incomplete procedure skeleton for creating a document |
+| [OPS-001 Creating a Document](OPS-001_Creating_a_Document.md) | Procedure for creating a document of any type |
 | [OPS-002 Editing a Document](OPS-002_Editing_a_Document.md) | Incomplete procedure skeleton for editing a document |
 | [OPS-003 Retiring a Document](OPS-003_Retiring_a_Document.md) | Incomplete procedure skeleton for retiring a document |
 
 <a id="section-user-documentation">
 </a>
 
-## User Documentation
+## User Instructions Documents
 
-| Section | Description |
+| Document | Description |
 | --- | --- |
 
 <a id="section-navigation-documents">
@@ -61,7 +71,7 @@ This document provides a table of contents for the navigation documentation. Ret
 
 ## Navigation Documents
 
-| Section | Description |
+| Document | Description |
 | --- | --- |
 | [NAV-002 Glossary](NAV-002_Glossary.md) | Glossary of Terms |
 | [NAV-003 Acronyms](NAV-003_Acronyms.md) | Glossary of Acronyms |
@@ -71,13 +81,16 @@ This document provides a table of contents for the navigation documentation. Ret
 
 ## Retired Documents
 
-| Section | Description |
+| Document | Description |
 | --- | --- |
 
 <a id="section-companion-documents">
 </a>
 
 ## Companion Documents
+
 | Document | Description |
 | --- | --- |
 | [DES-001](DES-001_Documentation_Design.md) | Documentation Design |
+| [DES-006](DES-006_Navigation_Document_Design.md#section-table-of-contents-layout) | Defines the layout of this table of contents |
+| [OPS-001](OPS-001_Creating_a_Document.md) | Adds entries for new documents |
