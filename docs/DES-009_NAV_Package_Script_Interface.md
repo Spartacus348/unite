@@ -6,6 +6,10 @@ This document will define the interface for searching and extracting entries fro
 
 Unimplemented.
 
+### NAV Package Script Inventory
+
+No NAV packages currently have a search script. The `TMP-NAV-2` template's `search.sh` is empty and is not a package implementation. As packages gain scripts, list them here and record their implementation status so changes to this design can be tracked across packages. How script updates are propagated remains to be determined.
+
 ### Design Analysis
 
 The requirements and initial filtering, ordering, and error-handling semantics are defined; the detailed interface design has not yet been developed or implemented. Command syntax and the full JSON filter structure remain to be specified.
