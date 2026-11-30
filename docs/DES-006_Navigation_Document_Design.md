@@ -16,7 +16,9 @@ Partially implemented:
 
 ### Design Analysis
 
-The point at which tables become too long for human navigation depends on judgment and has no fixed row limit. The package layout, search interface, and key have not yet been evaluated through use. Maintaining the key and data together requires review to prevent missing or stale routes.
+The point at which tables become too long for human navigation depends on judgment and has no fixed row limit. Authors may make inconsistent format choices, leaving readers with unwieldy tables or unnecessary package complexity. The package layout, search interface, and key have not yet been evaluated through use with collections of different sizes.
+
+Maintaining the key and data together requires review: missing or stale routes can make entries inaccessible or point to invalid identifiers. The key is called dichotomous but permits more than two choices at a stage; this terminology may lead authors to assume different structures and needs clarification.
 
 ## Purpose
 

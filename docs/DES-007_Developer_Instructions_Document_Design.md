@@ -13,7 +13,9 @@ Partially implemented:
 
 ### Design Analysis
 
-The adequacy of the layout and the threshold for documenting a risk require review through actual procedures. The template alone cannot establish that a procedure is accurate, usable, or safe.
+The adequacy of the layout and the threshold for documenting a risk require review through actual procedures. The template alone cannot establish that a procedure is accurate, usable, or safe. The expected knowledge of a qualified operator is not defined, so authors may leave out information operators need.
+
+The two-step boundary for placing remediation in a separate document may fragment recovery and make it harder to find where to resume. Representative recovery tasks with intended operators could evaluate the boundary and the clarity of cross-document navigation.
 
 ## Purpose
 

@@ -13,7 +13,9 @@ Partially implemented:
 
 ### Design Analysis
 
-The layout and level of detail need review with intended users performing real tasks. The need for illustrations and the threshold for documenting a risk require judgment; a template alone cannot establish that instructions are usable, accurate, or safe.
+The layout and level of detail need review with intended users performing real tasks. The need for illustrations and the threshold for documenting a risk require judgment; a template alone cannot establish that instructions are usable, accurate, or safe. Review should include tasks without illustrations and failed checks requiring recovery.
+
+The two-step boundary for separate remediation may fragment recovery and make it harder for users to find where to resume. DES-010 was written for developer procedures and is explicitly applied here to user instructions; whether its language and notice rules need further adaptation for users requires evaluation.
 
 ## Purpose
 

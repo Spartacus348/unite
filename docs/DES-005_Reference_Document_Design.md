@@ -13,7 +13,9 @@ Partially implemented:
 
 ### Design Analysis
 
-The appropriate level of detail and the boundary between related reference topics require judgment. External facts can change, so the accuracy and applicability of a reference depend on its sources and the versions or conditions they describe. The layout and guidance need further evaluation across reference topics.
+The appropriate level of detail and the boundary between related reference topics require judgment. Too little detail or excessive splitting can make facts difficult to find and interpret. The layout needs evaluation across reference topics, including whether readers can find facts and trace them to their sources.
+
+External facts can change, and missing source or version context can prevent readers from determining whether a fact still applies. The design does not specify what triggers a reference review when external information changes, so stale facts may remain in use.
 
 ## Purpose
 

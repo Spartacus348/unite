@@ -2,6 +2,21 @@
 
 This document defines language and comment-writing standards for the project. Apply these requirements to documentation and source comments. Preserve the exact spelling and behavior of code, application programming interface (API) identifiers, commands, literal input, and direct quotations where stated. Each requirement has source footnotes that identify its references and distinguish source guidance from project choices.
 
+## Design Status
+
+Partially implemented:
+
+| Design Portion | Implementing Files or Status |
+| --- | --- |
+| Selected markup checks | [check_docs.py](../scripts/check_docs.py) checks local links, heading fragments, footnotes, and trailing whitespace in Markdown. |
+| Remaining language standards | Application across project documentation and source comments has not been comprehensively assessed. |
+
+### Design Analysis
+
+The assumed Rust knowledge may be inappropriate for some audiences; DES-008 explicitly overrides it for user instructions, but other audiences may also need different assumptions. A review of representative documentation and comments could evaluate whether readers receive enough context.
+
+Many rules require editorial judgment, and automated markup checks cannot establish clarity or accessibility. The practical review burden and consistency of applying the standards across different kinds of content need evaluation.
+
 ## Purpose
 
 These standards make project documentation clear, concise, precise, and consistent for its intended readers. They apply to Markdown, generated API documentation, examples, and comments that ship with the software.

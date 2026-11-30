@@ -18,7 +18,9 @@ Existing documents have not been comprehensively assessed for compliance, and do
 
 ### Design Analysis
 
-The boundary between a focused document and too many short documents depends on judgment. Navigation and search depend on useful titles, terminology, and maintained links; this design does not establish a measurable threshold for ease of discovery. The expertise assumed by developer instructions may deter unqualified action, but it is not an access control or a guarantee against harm. The retirement process has not been exercised on an identified retired document, so its practical effects on existing links are uncertain.
+The boundary between a focused document and too many short documents depends on judgment. Excessive splitting can force readers through many links, while insufficient splitting can make information hard to find. Navigation and search depend on useful titles, terminology, and maintained links; this design does not establish a measurable threshold for ease of discovery. Representative lookup tasks could help evaluate that balance.
+
+The expertise assumed by developer instructions may deter unqualified action, but it is not an access control or a guarantee against harm. The retirement process has not been exercised on an identified retired document, so its practical effects on existing links are uncertain. The design-first process also provides no explicit path for urgent fixes, which may delay a correction or leave the design temporarily out of sync if bypassed.
 
 ## Purpose
 

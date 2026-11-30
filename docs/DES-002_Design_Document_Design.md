@@ -14,7 +14,7 @@ DES documents implement this standard to varying degrees and are not listed indi
 
 ### Design Analysis:
 
-Because the Alternatives section has not been implemented yet, its standards are loose and unevaluated. In addition, the design relies on subjective judgement that could be made more strict, especially when it comes to grouping concepts or splitting them.
+The optional Alternatives Considered section has loose, unevaluated guidance, so authors may omit trade-offs that readers need to assess a decision. The boundary between grouping and splitting concepts also relies on judgment; inconsistent choices can make designs harder to find or understand. Reviewing representative designs could reveal where more specific guidance is needed.
 
 ## Purpose
 
@@ -52,7 +52,7 @@ The Design Status section must identify the implementation status as one of the 
 - Implemented: the design is implemented, and the implementing files are listed or linked.
 - Partially implemented: only part of the design is implemented, and a table identifies the relevant design sections or portions and their implementing files, with unimplemented portions marked.
 
-The section must also analyze the design's known uncertainties and gaps, or state that none are known. Implementation status is distinct from this analysis: an unimplemented design is not necessarily incomplete, and an implemented design can still have uncertainties. Document edit history can help readers assess possible staleness against repository changes, but does not by itself establish that the design is current.
+The section must also analyze the design's known problems, uncertainties, and gaps, or state that none are known. This analysis records limitations, unresolved decisions, and areas needing evaluation so a future revision can address them. It explains their consequences and may suggest future directions where useful; it does not merely summarize the design or its implementation. Implementation status is distinct from this analysis: an unimplemented design is not necessarily incomplete, and an implemented design can still have uncertainties. Document edit history can help readers assess possible staleness against repository changes, but does not by itself establish that the design is current.
 
 #### Purpose Section
 

@@ -2,6 +2,19 @@
 
 A compact language and comment-writing guide for AI-assisted drafting and review.
 
+## Design Status
+
+Partially implemented:
+
+| Design Portion | Implementing Files or Status |
+| --- | --- |
+| Selected markup checks | [check_docs.py](../scripts/check_docs.py) checks local links, heading fragments, footnotes, and trailing whitespace in Markdown. |
+| AI-assisted drafting and review | Use of the guide and application of its remaining rules have not been comprehensively assessed. |
+
+### Design Analysis
+
+The condensed guide omits details from DES-003, so using it alone can miss qualifications needed for a particular case. It also duplicates rules that can become stale when DES-003 changes; no synchronization process is specified. Comparing representative drafting and review tasks against the full standard could reveal consequential omissions and inform a maintenance approach.
+
 ## Purpose
 
 Use this guide when writing or reviewing project documentation, examples, generated API documentation, and source comments. It condenses [DES-003 Language Standards](DES-003_Language_Standards.md), which remains authoritative and provides the full explanations and source citations. Follow DES-003 when this summary omits a detail.
