@@ -97,7 +97,7 @@ State whether behavior is required, recommended, or optional without implying a 
 
 ### L6. Structure Text for Scanning and Navigation
 
-Use descriptive, front-loaded headings that state a topic or action, not questions. Use title case for headings except Rustdoc headings, which follow the external Rust documentation convention in [L14](#section-l14-use-a-consistent-title-case-reference). Maintain a logical heading hierarchy. [^13] [^14]
+Use descriptive, front-loaded headings that state a topic or action, not questions. Use title case for headings as described in [L14](#section-l14-use-a-consistent-title-case-reference). Maintain a logical heading hierarchy. [^13] [^14]
 
 Use lists for parallel items or steps and tables for genuinely comparable data. Use descriptive link text, place links near the information they support, and keep any “See also” section short and curated. [^15]
 
@@ -122,6 +122,9 @@ Use code spans for API identifiers and literal input. Format replaceable values 
 Use examples to clarify a real task, edge case, or unfamiliar behavior. Start with a simple useful case, state non-obvious requirements, and make expected results visible. Test code examples and check them against the documented API. [^20]
 
 <a id="section-l9-write-source-comments-for-information-the-code-cannot-express">
+</a>
+
+<a id="section-l16-document-rust-api-failure-and-safety-behavior">
 </a>
 
 ### L9. Write Source Comments for Information the Code Cannot Express
@@ -165,9 +168,9 @@ Review relevant documentation when software changes. Update inaccurate guidance,
 
 ### L14. Use a Consistent Title-Case Reference
 
-For non-Rustdoc headings and titles, use American Psychological Association (APA) Style, 7th edition, title case. Capitalize the first word and the first word of a subtitle. Capitalize the first word after a colon, em dash, or end punctuation. Capitalize major words and words of 4 or more letters. Capitalize both parts of a hyphenated major word, such as “Self-Report.” Lowercase articles, short conjunctions, and prepositions of 3 letters or fewer unless APA's positional and compound-word rules require capitals. Preserve proper names and exact API spelling. Consult APA guidance for edge cases rather than improvising exceptions. [^28]
+For headings and titles, use American Psychological Association (APA) Style, 7th edition, title case. Capitalize the first word and the first word of a subtitle. Capitalize the first word after a colon, em dash, or end punctuation. Capitalize major words and words of 4 or more letters. Capitalize both parts of a hyphenated major word, such as “Self-Report.” Lowercase articles, short conjunctions, and prepositions of 3 letters or fewer unless APA's positional and compound-word rules require capitals. Preserve proper names and exact API spelling. Consult APA guidance for edge cases rather than improvising exceptions. [^28]
 
-Rustdoc headings follow the external Rust documentation conventions, not this local title-case rule. Use the prescribed section names and capitalization exactly, such as `# Errors`, `# Panics`, `# Safety`, and `# Examples`. In headings, spelling out numbers below 10 is acceptable but not required. [^29]
+In headings, spelling out numbers below 10 is acceptable but not required. [^29]
 
 <a id="section-l15-capitalize-and-punctuate-list-items-by-their-form">
 </a>
@@ -175,13 +178,6 @@ Rustdoc headings follow the external Rust documentation conventions, not this lo
 ### L15. Capitalize and Punctuate List Items by Their Form
 
 Begin complete-sentence list items with a capital letter and end each with a period. Begin single-word items and sentence fragments with a lowercase letter unless a proper name or exact identifier requires different capitalization. Do not add terminal punctuation to fragments or single-word items. Keep items parallel in grammatical form. [^30]
-
-<a id="section-l16-document-rust-api-failure-and-safety-behavior">
-</a>
-
-### L16. Document Rust API Failure and Safety Behavior
-
-For public Rust APIs, document errors, panics, and safety requirements when applicable. Use rustdoc headings `# Errors`, `# Panics`, and `# Safety` as applicable. A `# Safety` section for an unsafe function explains the invariants its caller must uphold. Document relevant panic conditions without cataloging every conceivable panic from caller-supplied logic. [^31]
 
 <a id="section-l17-avoid-dense-noun-strings-and-unnecessary-padding">
 </a>
@@ -256,7 +252,7 @@ Many rules require editorial judgment, and automated markup checks cannot establ
 [^11]: [Red Hat, procedure-module guidance](https://github.com/redhat-documentation/modular-docs/blob/8c77a75295affc4748f1f6701c070c662fab57a2/modular-docs-manual/content/topics/creating_procedure_modules.adoc) and [procedure template](https://github.com/redhat-documentation/modular-docs/blob/8c77a75295affc4748f1f6701c070c662fab57a2/modular-docs-manual/files/TEMPLATE_PROCEDURE_doing-one-procedure.adoc); [GOV.UK, clear titles](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/writing-guidelines/clear-titles.md). Red Hat uses gerund procedure titles; procedural structure and imperative steps are scoped to task instructions.
 [^12]: [GOV.UK, “Make requirements clear”](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/writing-guidelines/clear-language.md#make-requirements-clear); the warning not to overstate software guarantees is an application of accurate technical writing.
 [^13]: Descriptive headings and hierarchy: [GOV.UK, “Clear structure”](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/writing-guidelines/clear-structure.md); [Google, headings](https://github.com/google/styleguide/blob/8bdadbb0732b387aaa26f553dd9033484d1a2071/docguide/style.md#headings).
-[^14]: Avoid question-form headings: the user selected GOV.UK’s convention in [clear structure](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/writing-guidelines/clear-structure.md#break-up-the-text-with-headings); the exception for Rustdoc headings follows the external Rust references cited in [^29] and [^31].
+[^14]: Avoid question-form headings: the user selected GOV.UK’s convention in [clear structure](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/writing-guidelines/clear-structure.md#break-up-the-text-with-headings).
 [^15]: Lists, tables, links, and related material: [GOV.UK, “Clear structure”](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/writing-guidelines/clear-structure.md) and [“Add links”](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/writing-guidelines/add-links.md); [Microsoft, scannable content](https://github.com/MicrosoftDocs/microsoft-style-guide/blob/c6945c32294e845a84b192a094fb1b7c2c452a6a/styleguide/scannable-content/index.md); [Google, “Links”](https://github.com/google/styleguide/blob/8bdadbb0732b387aaa26f553dd9033484d1a2071/docguide/style.md#links). A short, curated “See also” section is the user’s selected compromise between source approaches.
 [^16]: [Microsoft, “Writing for all abilities”](https://github.com/MicrosoftDocs/microsoft-style-guide/blob/c6945c32294e845a84b192a094fb1b7c2c452a6a/styleguide/accessibility/writing-all-abilities.md); [GOV.UK, accessibility](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/plan-manage-content/understand-accessibility.md).
 [^17]: Image accessibility: [Digital.gov, accessibility](https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/about/style-guide.md#accessibility); [Red Hat, concept template](https://github.com/redhat-documentation/modular-docs/blob/8c77a75295affc4748f1f6701c070c662fab57a2/modular-docs-manual/files/TEMPLATE_CONCEPT_concept-explanation.adoc).
@@ -271,9 +267,8 @@ Many rules require editorial judgment, and automated markup checks cannot establ
 [^26]: [Google, “Documentation is the story of your code”](https://github.com/google/styleguide/blob/8bdadbb0732b387aaa26f553dd9033484d1a2071/docguide/best_practices.md#documentation-is-the-story-of-your-code); [Microsoft, “Code examples”](https://github.com/MicrosoftDocs/microsoft-style-guide/blob/c6945c32294e845a84b192a094fb1b7c2c452a6a/styleguide/developer-content/code-examples.md).
 [^27]: [Google, “Update docs with code”](https://github.com/google/styleguide/blob/8bdadbb0732b387aaa26f553dd9033484d1a2071/docguide/best_practices.md#update-docs-with-code) and [“Delete dead documentation”](https://github.com/google/styleguide/blob/8bdadbb0732b387aaa26f553dd9033484d1a2071/docguide/best_practices.md#delete-dead-documentation); [GOV.UK, “Understand content design”](https://github.com/alphagov/govuk-content-publishing-guidance/blob/dee0a28327d57b3de8eaa756d9736dc8a7126a87/app/writing-to-gov-uk-standards/plan-manage-content/understand-content-design.md).
 [^28]: [APA Style, “Title case”](https://apastyle.apa.org/style-grammar-guidelines/capitalization/title-case). Choosing APA 7 over sentence case or Chicago 18 is the user’s project convention, not source consensus.
-[^29]: [Rust API Guidelines, C-FAILURE](https://rust-lang.github.io/api-guidelines/documentation.html#c-failure); [The Rustdoc Book, “How to write documentation”](https://doc.rust-lang.org/rustdoc/how-to-write-documentation.html). Rustdoc section names and heading examples take precedence over APA title case. Spelling out heading numbers below 10 is a user-selected permission, not an external requirement.
+[^29]: Spelling out heading numbers below 10 is a user-selected permission, not an external requirement.
 [^30]: [GOV.UK, “Bullet points and steps”](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide#bullet-points-and-steps); [Digital.gov, “Bulleted and numbered lists”](https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/about/style-guide.md#bulleted-and-numbered-lists); [Red Hat, procedure-module guidance](https://github.com/redhat-documentation/modular-docs/blob/8c77a75295affc4748f1f6701c070c662fab57a2/modular-docs-manual/content/topics/creating_procedure_modules.adoc). Capitalization and punctuation are project choices among differing source conventions.
-[^31]: [Rust API Guidelines, C-FAILURE](https://rust-lang.github.io/api-guidelines/documentation.html#c-failure) explicitly covers error, panic, and safety sections; [The Rustdoc Book, “How to write documentation”](https://doc.rust-lang.org/rustdoc/how-to-write-documentation.html) demonstrates `# Panics` and `# Examples`. The guidance says not to document every conceivable caller-provided panic.
 [^32]: [Digital.gov, “Avoid noun strings”](https://digital.gov/guides/plain-language/writing/style#avoid-noun-strings) and [“Check your prepositions”](https://digital.gov/guides/plain-language/writing/style#check-your-prepositions); [Microsoft, “Use simple words”](https://github.com/MicrosoftDocs/microsoft-style-guide/blob/c6945c32294e845a84b192a094fb1b7c2c452a6a/styleguide/word-choice/use-simple-words-concise-sentences.md); [GOV.UK, “Plain English”](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide#plain-english).
 [^33]: [Digital.gov, “Use positive language,” “Avoid double negatives,” “Avoid exceptions to exceptions,” and “Avoid slashes”](https://digital.gov/guides/plain-language/writing/style); [Digital.gov, “Symbols”](https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/about/style-guide.md#symbols).
 [^34]: [GOV.UK, “Addressing the user”](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide#addressing-the-user), [“Gender”](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide#gender), and terminology guidance for [“Allow list”](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/a-to-z-style-guide#allow-list).

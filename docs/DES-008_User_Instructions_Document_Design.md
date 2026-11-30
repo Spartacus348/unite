@@ -14,7 +14,7 @@ Partially implemented:
 
 | Design Portion | Implementing Files or Status |
 | --- | --- |
-| USR section layout | [TMP-USR](templates/TMP-USR.md) provides a partial skeleton, but does not yet include all required sections or use the section names in this design. |
+| USR section layout | [TMP-USR](templates/TMP-USR.md) provides the required sections and authoring prompts. |
 | Complete procedures and hazard handling | No USR documents exist to assess against this design. |
 
 <a id="section-purpose">
@@ -129,4 +129,4 @@ The 2-step boundary for separate remediation may fragment recovery and make it h
 | [DES-001 Documentation Design](DES-001_Documentation_Design.md) | Describes the role and intended audience of user instructions. |
 | [DES-007 Developer Instructions Document Design](DES-007_Developer_Instructions_Document_Design.md) | Defines the related OPS layout and hazard handling. |
 | [DES-010 Procedure Language Standards](DES-010_Procedure_Language_Standards.md) | Defines procedure and notice language standards applied by this design. |
-| [TMP-USR](templates/TMP-USR.md) | Provides the current partial USR skeleton. |
+| [TMP-USR](templates/TMP-USR.md) | Provides the USR document skeleton. |
