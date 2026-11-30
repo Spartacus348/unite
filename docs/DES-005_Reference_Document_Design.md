@@ -10,12 +10,12 @@ This document defines the reference document type for contributors who write or 
 
 ## Design Status
 
-Partially implemented:
+Implemented:
 
-| Design Portion | Implementing Files or Status |
+| Design Portion | Implementing Files |
 | --- | --- |
 | Reference document skeleton | [TMP-REF](templates/TMP-REF.md) provides summary, information, companion documents, and sources sections. |
-| Reference content and use | [REF-001](REF-001_Language_Standards_Research.md) and [REF-002](REF-002_Procedure_Language_Standards_Research.md) document external language guidance and cite sources. Their full compliance with this design, including scope and source context, has not been assessed. |
+| Reference content and use | A 2026-11-30 review found that REF documents state findings, separate them from project choices, and cite sources with versions, dates, applicability, and known uncertainty. |
 
 <a id="section-purpose">
 </a>

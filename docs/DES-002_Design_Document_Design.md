@@ -10,13 +10,12 @@ This document defines how contributors should structure project design (DES) doc
 
 ## Design Status
 
-Partially implemented:
+Implemented:
 
-| Design Portion | Implementing Files or Status |
+| Design Portion | Implementing Files |
 | --- | --- |
-| Design document layout | [TMP-DES](templates/TMP-DES.md) provides the required section skeleton, and every design document except the exempt DES-004 has the required sections in order. |
-
-DES documents implement this standard to varying degrees and are not listed individually. Their overall compliance has not been assessed.
+| Design document layout | [TMP-DES](templates/TMP-DES.md) provides the required section skeleton. Every design document except the exempt DES-004 has the required sections in order, with Sources last where present. |
+| Section content and tone | A 2026-11-30 review checked each DES document's status category, requirements scope, design analysis, and tone. The review corrected [DES-009](DES-009_NAV_Package_Script_Interface.md), which lacked a status category and a scope statement and used imperative prose. |
 
 <a id="section-purpose">
 </a>
@@ -79,6 +78,8 @@ The Design Status section must identify the implementation status using the foll
 - Unimplemented: no part of the design is implemented.
 - Implemented: the design is implemented, and the implementing files are listed or linked.
 - Partially implemented: only part of the design is implemented, and a table identifies the relevant design sections or portions and their implementing files, with unimplemented portions marked.
+
+When a design governs a document type, such as REF or OPS documents, Design Status does not list each document of that type. It names the type and records the date of the last review that checked those documents against the design, with any corrections the review made. Templates and other files that implement the design are still listed.
 
 <a id="section-purpose-section">
 </a>

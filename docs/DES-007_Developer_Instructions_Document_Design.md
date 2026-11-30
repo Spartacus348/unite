@@ -10,12 +10,12 @@ This document defines developer instructions for contributors who write or revie
 
 ## Design Status
 
-Partially implemented:
+Implemented:
 
-| Design Portion | Implementing Files or Status |
+| Design Portion | Implementing Files |
 | --- | --- |
 | OPS section layout | [TMP-OPS](templates/TMP-OPS.md) provides the section skeleton and resource and notice index tables. |
-| Complete procedures and hazard handling | [OPS-001](OPS-001_Creating_a_Document.md), [OPS-002](OPS-002_Editing_a_Document.md), and [OPS-003](OPS-003_Retiring_a_Document.md) are complete procedures with assessed hazards. The explicit normal path before recovery is present in OPS-001 and TMP-OPS. |
+| Complete procedures and hazard handling | A 2026-11-30 review found that each OPS document is a complete procedure with assessed hazards, and that procedures with recovery steps end the normal path explicitly before them, as TMP-OPS does. |
 
 <a id="section-purpose">
 </a>
@@ -105,7 +105,7 @@ A qualified operator can use Git, Markdown, and a shell, and can edit repository
 
 Drafting OPS-002 exposed a need to distinguish normal completion from a following recovery section; the design now requires an explicit normal path and failure destination. The adequacy of the layout and the threshold for documenting a risk still require review with operators.
 
-A review of the OPS-002 draft found repeated escalation guidance and explanations of Git usage. Without a defined operator baseline, authors explained anything an operator might not know. Without notice carryover or a default failure response, they repeated the same guidance in each step. The [qualified operator](#section-qualified-operator) baseline, notice carryover, and default failure response address these causes. The baseline has been checked with operators, and OPS-001 and OPS-002 were trimmed to it.
+A review of the OPS-002 draft found repeated escalation guidance and explanations of Git usage. Without a defined operator baseline, authors explained anything an operator might not know. Without notice carryover or a default failure response, they repeated the same guidance in each step. The [qualified operator](#section-qualified-operator) baseline, notice carryover, and default failure response address these causes. The baseline has been checked with operators. OPS-001 and OPS-002 were trimmed to it, and OPS-003 was written to it.
 
 The 2-step boundary for placing remediation in a separate document may fragment recovery and make it harder to find where to resume. It does not specify how to count nested steps or how a separate procedure returns to its caller. Representative recovery tasks with intended operators could evaluate the boundary and the clarity of cross-document navigation.
 

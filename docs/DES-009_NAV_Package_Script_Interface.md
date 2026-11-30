@@ -10,14 +10,14 @@ This document defines the interface for searching and extracting entries from na
 
 ## Design Status
 
-The interface is implemented in the TMP-NAV-2 template; no NAV packages have yet adopted it.
+Implemented: the [TMP-NAV-2 template's `search.sh`](templates/TMP-NAV-2/search.sh) implements the interface, and its behavior matches the [usage examples](#section-usage-examples). No NAV package has yet adopted it.
 
 <a id="section-nav-package-script-inventory">
 </a>
 
 ### NAV Package Script Inventory
 
-No NAV packages currently have a search script. The [TMP-NAV-2 template](templates/TMP-NAV-2/doc.md) implements this interface as a starting point for packages. As packages gain scripts, list them here and record their implementation status so changes to this design can be tracked across packages. How script updates are propagated remains to be determined.
+No NAV packages currently have a search script. The [TMP-NAV-2 template](templates/TMP-NAV-2/doc.md) implements this interface as a starting point for packages. As packages gain scripts, this inventory lists them with their implementation status so changes to this design can be tracked across packages. How script updates are propagated remains to be determined.
 
 <a id="section-purpose">
 </a>
@@ -30,6 +30,8 @@ The package script helps people and other programs find and retrieve complete en
 </a>
 
 ## Requirements
+
+This design applies to the search script included in each NAV package and to the people and programs that call it. It does not define the package layout, entry fields, or topic-specific schemas, which [DES-006](DES-006_Navigation_Document_Design.md#section-package-format) and each package define.
 
 1. Users must be able to retrieve the package's entry schema.
 2. Users must be able to search by term and retrieve an entry by exact `id`.
@@ -57,7 +59,7 @@ Searchable fields must be declared directly under `properties` with a scalar `ty
 
 ### Command Interface
 
-Invoke `bash /path/to/package/search.sh [options]` from any working directory. With no options, all valid entries are returned. The script requires Bash, Python 3, and the Python `jsonschema` package with draft 2020-12 support. `--help` describes the options. Data and schema paths are resolved relative to the script; filter file paths are relative to the caller's working directory.
+The script is invoked as `bash /path/to/package/search.sh [options]` from any working directory. With no options, all valid entries are returned. The script requires Bash, Python 3, and the Python `jsonschema` package with draft 2020-12 support. `--help` describes the options. Data and schema paths are resolved relative to the script; filter file paths are relative to the caller's working directory.
 
 | Option | Behavior |
 | --- | --- |
@@ -111,7 +113,7 @@ Searches validate entries against the schema by default; an explicit argument di
 
 By default, matching entries without errors are returned even when other entries have errors, and the script exits nonzero. A no-results-on-error option suppresses all entry results if any such errors occur. Short-circuiting may leave results incomplete. Without errors, no matches return `[]` and exit successfully; a single match is returned as a one-element array. Schema retrieval returns the schema itself, not an array.
 
-Exit status `0` means success, `1` means at least 1 entry error, and `2` means an invocation, schema, dependency, or file error. Diagnostics go to standard error. Check the script's status before consuming results when partial results are unacceptable; a pipeline alone may not expose that status.
+Exit status `0` means success, `1` means at least 1 entry error, and `2` means an invocation, schema, dependency, or file error. Diagnostics go to standard error. Callers that cannot accept partial results check the script's status before consuming results; a pipeline alone may not expose that status.
 
 <a id="section-usage-examples">
 </a>
@@ -163,9 +165,9 @@ To reuse a filter, save the following as `security.json` in the caller's working
 bash search.sh --filter-file security.json --filter '{"score":{"gte":5}}' --combine or
 ```
 
-This returns `NAV-1`, `NAV-2`, and `NAV-3`: either the saved category filter or the argument's score filter matches. Use `--combine and` to require both, which returns only `NAV-1`. Repeated filters from the same source are ANDed before the 2 source groups are combined.
+This returns `NAV-1`, `NAV-2`, and `NAV-3`: either the saved category filter or the argument's score filter matches. With `--combine and`, both filters must match, and only `NAV-1` is returned. Repeated filters from the same source are ANDed before the 2 source groups are combined.
 
-For downstream processing, suppress partial results and check the status before using the output. For example, with `jq` installed:
+For downstream processing, the following example suppresses partial results and checks the status before using the output. It requires `jq`:
 
 ```bash
 if results=$(bash search.sh --term security --no-results-on-error); then
@@ -191,7 +193,6 @@ Alternatives considered:
 | JSON5 | Allows comments and less punctuation than JSON, but requires a nonstandard JSON parser. |
 | Query language | Expressions such as `(A OR B) AND C` can be compact and familiar, but require a parser and defined matching rules; full SQL would be considerably more ambitious. |
 
-
 <a id="section-design-analysis">
 </a>
 
@@ -204,7 +205,6 @@ When validation is disabled, [treating `null` as absent](#section-filter-format)
 [Partial results](#section-entry-validation-and-errors) can be consumed before a caller notices the nonzero exit status, particularly in a pipeline. The opt-in suppression of results mitigates this risk but does not protect callers that omit it; the default error policy may need reconsideration.
 
 No NAV packages have adopted the interface, so its usability and performance on real package data remain untested. How changes to the interface and template scripts propagate to existing packages is also unresolved.
-
 
 <a id="section-companion-documents">
 </a>

@@ -10,12 +10,12 @@ This document defines language standards for contributors who write or review de
 
 ## Design Status
 
-Partially implemented:
+Implemented:
 
-| Design Portion | Implementing Files or Status |
+| Design Portion | Implementing Files |
 | --- | --- |
-| Actions and sequencing | [OPS-001](OPS-001_Creating_a_Document.md), [OPS-002](OPS-002_Editing_a_Document.md), and [OPS-003](OPS-003_Retiring_a_Document.md) apply these rules in complete procedures. OPS-001 and TMP-OPS explicitly end the normal path before recovery. |
-| Complete procedures, checks, and notices | OPS-001, OPS-002, and OPS-003 contain checks and cautions; OPS-001 also contains recovery steps. |
+| Actions and sequencing | A 2026-12-01 review found that OPS documents apply these rules, and that procedures with recovery steps end the normal path explicitly before them, as [TMP-OPS](templates/TMP-OPS.md) does. |
+| Complete procedures, checks, and notices | The same review found that OPS documents contain observable checks and cautions, with recovery steps where their hazards need them. |
 
 <a id="section-purpose">
 </a>
