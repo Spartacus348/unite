@@ -10,7 +10,7 @@ This procedure guides contributors who know a document's subject through changin
 
 ## Entry Conditions
 
-An existing document needs a change, or another procedure directs the operator to edit a document. This procedure does not rename, move, or retire documents.
+An existing document needs a change, or another procedure directs the operator to edit a document. This procedure does not rename, move, or retire documents; [OPS-003](OPS-003_Retiring_a_Document.md) retires them.
 
 <a id="section-exit-conditions">
 </a>

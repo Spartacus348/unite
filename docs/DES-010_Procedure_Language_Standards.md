@@ -14,8 +14,8 @@ Partially implemented:
 
 | Design Portion | Implementing Files or Status |
 | --- | --- |
-| Actions and sequencing | [OPS-001](OPS-001_Creating_a_Document.md) and [OPS-002](OPS-002_Editing_a_Document.md) apply these rules in complete procedures. OPS-001 and TMP-OPS explicitly end the normal path before recovery. |
-| Complete procedures, checks, and notices | OPS-001 and OPS-002 contain checks and cautions; OPS-001 also contains recovery steps. [OPS-003](OPS-003_Retiring_a_Document.md) is an incomplete skeleton. |
+| Actions and sequencing | [OPS-001](OPS-001_Creating_a_Document.md), [OPS-002](OPS-002_Editing_a_Document.md), and [OPS-003](OPS-003_Retiring_a_Document.md) apply these rules in complete procedures. OPS-001 and TMP-OPS explicitly end the normal path before recovery. |
+| Complete procedures, checks, and notices | OPS-001, OPS-002, and OPS-003 contain checks and cautions; OPS-001 also contains recovery steps. |
 
 <a id="section-purpose">
 </a>

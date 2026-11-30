@@ -15,7 +15,7 @@ Partially implemented:
 | Design Portion | Implementing Files or Status |
 | --- | --- |
 | OPS section layout | [TMP-OPS](templates/TMP-OPS.md) provides the section skeleton and resource and notice index tables. |
-| Complete procedures and hazard handling | [OPS-001](OPS-001_Creating_a_Document.md) and [OPS-002](OPS-002_Editing_a_Document.md) are complete procedures with assessed hazards; [OPS-003](OPS-003_Retiring_a_Document.md) is an incomplete skeleton. The explicit normal path before recovery is present in OPS-001 and TMP-OPS. |
+| Complete procedures and hazard handling | [OPS-001](OPS-001_Creating_a_Document.md), [OPS-002](OPS-002_Editing_a_Document.md), and [OPS-003](OPS-003_Retiring_a_Document.md) are complete procedures with assessed hazards. The explicit normal path before recovery is present in OPS-001 and TMP-OPS. |
 
 <a id="section-purpose">
 </a>

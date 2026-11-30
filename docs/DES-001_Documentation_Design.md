@@ -19,7 +19,7 @@ Partially implemented:
 | Navigation | [NAV-001](NAV-001_Table_Of_Contents.md) indexes documents by type. |
 | Common elements and file names | Present in documents such as [DES-002](DES-002_Design_Document_Design.md); consistency across the repository has not been fully assessed. |
 | Heading link targets | Markdown documents and templates use explicit targets where implemented; consistency across the library has not been fully assessed. DES-004 is exempt. |
-| Retiring documents | [NAV-001](NAV-001_Table_Of_Contents.md#section-retired-documents) lists no retired documents; compliance with the process has not been assessed. |
+| Retiring documents | [OPS-003](OPS-003_Retiring_a_Document.md) implements the process. [NAV-001](NAV-001_Table_Of_Contents.md#section-retired-documents) lists no retired documents, so the process has not been exercised. |
 
 Existing documents have not been comprehensively assessed for compliance, and documentation-first practice has not been assessed across the codebase.
 
@@ -140,7 +140,11 @@ File names should be short but descriptive. Informative Markdown documents use `
 
 ### Retiring Documents
 
-If a document is no longer relevant, it should be retired. Retired documents should be moved to a separate directory and should be clearly marked as retired. Retired documents should not be deleted, as they may still be referenced by other documents. Obsolete documents gain a header under the title explaining when and why the document was marked as obsolete.
+If a document is no longer relevant, it should be retired. Retired documents are moved to `docs/retired/` and are not deleted, as they may still be referenced by other documents. A retired document keeps its identifier, file name, and anchor IDs, and its identifier is not reused. Its content is no longer maintained.
+
+A retired document is marked by a notice immediately below its opening description: `**Retired:** YYYY-MM-DD. REASON`, followed by a link to the document that supersedes it, if any. Links within the retired document are updated to resolve from its new location.
+
+Links to a retired document from current documents are updated to its new path when they refer to it as a historical record. A current document that relies on the retired document for current information instead links to the superseding document or drops the reference. NAV-001 moves the document's entry to its Retired Documents table.
 
 <a id="section-design-analysis">
 </a>
@@ -149,7 +153,7 @@ If a document is no longer relevant, it should be retired. Retired documents sho
 
 The boundary between a focused document and too many short documents depends on judgment. Excessive splitting can force readers through many links, while insufficient splitting can make information hard to find. Navigation and search depend on useful titles, terminology, and maintained links; this design does not establish a measurable threshold for ease of discovery. Representative lookup tasks could help evaluate that balance.
 
-The expertise assumed by developer instructions may deter unqualified action, but it is not an access control or a guarantee against harm. The retirement process has not been exercised on an identified retired document, so its practical effects on existing links are uncertain. The design-first process also provides no explicit path for urgent fixes, which may delay a correction or leave the design temporarily out of sync if bypassed.
+The expertise assumed by developer instructions may deter unqualified action, but it is not an access control or a guarantee against harm. The retirement process has not been exercised on an identified retired document. Moving a document breaks links to it from outside the repository, and links from current documents must be found by search. The design-first process also provides no explicit path for urgent fixes, which may delay a correction or leave the design temporarily out of sync if bypassed.
 
 The documentation design and procedures were not written for parallel development. Sequential numbering and the single table of contents assume 1 change at a time, so contributors working on separate branches can reserve the same identifier or make conflicting index edits. These collisions appear only when the changes are combined, and no reservation or conflict-resolution process is defined.
 

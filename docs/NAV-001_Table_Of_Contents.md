@@ -56,7 +56,7 @@ A table with no entries keeps its heading and header row. Templates are not list
 | --- | --- |
 | [OPS-001 Creating a Document](OPS-001_Creating_a_Document.md) | Procedure for creating a document of any type |
 | [OPS-002 Editing a Document](OPS-002_Editing_a_Document.md) | Procedure for editing an existing document |
-| [OPS-003 Retiring a Document](OPS-003_Retiring_a_Document.md) | Incomplete procedure skeleton for retiring a document |
+| [OPS-003 Retiring a Document](OPS-003_Retiring_a_Document.md) | Procedure for retiring a document |
 
 <a id="section-user-documentation">
 </a>
@@ -94,3 +94,4 @@ A table with no entries keeps its heading and header row. Templates are not list
 | [DES-001](DES-001_Documentation_Design.md) | Documentation Design |
 | [DES-006](DES-006_Navigation_Document_Design.md#section-table-of-contents-layout) | Defines the layout of this table of contents |
 | [OPS-001](OPS-001_Creating_a_Document.md) | Adds entries for new documents |
+| [OPS-003](OPS-003_Retiring_a_Document.md) | Moves entries for retired documents |
