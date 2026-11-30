@@ -12,7 +12,7 @@ Partially implemented:
 | Package format | [TMP-NAV-2](templates/TMP-NAV-2/doc.md) provides a package skeleton; no NAV package has yet implemented the format. |
 | Package entry point | The template links to the package files and includes Purpose, Search Usage, Key, and Companion Documents sections; the topic and search usage remain to be supplied. |
 | Package data and schema | The template's `entries.jsonl` is empty, and its `schema.json` defines the common entry identifier; topic-specific fields remain to be supplied. |
-| Search and extraction | Unimplemented: the template's `search.sh` is empty. |
+| Search and extraction | The template's `search.sh` implements the interface in DES-009; no NAV package has yet adopted it. |
 
 ### Design Analysis
 
@@ -55,7 +55,7 @@ A package groups the following files in a directory named `NAV-###_Descriptive_N
 | `schema.json` | JSON Schema defining one entry object and its fields. |
 | `search.sh` | Bash script for searching entries and extracting an entry by identifier. |
 
-The [TMP-NAV-2](templates/TMP-NAV-2/doc.md) package is a starting skeleton for this format; its schema can be extended for a topic, and its search script remains to be developed.
+The [TMP-NAV-2](templates/TMP-NAV-2/doc.md) package is a starting template for this format; its schema can be extended for a topic.
 
 The Markdown entry point uses the common title, opening description, Purpose, and Companion Documents elements. It links to the other package files and any applicable Sources section follows Companion Documents. Indexes and companion links point to this entry point rather than only to the package directory.
 

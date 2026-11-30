@@ -4,8 +4,10 @@
   "properties": {
     "id": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": "^(?:\\S(?:[\\s\\S]*\\S)?)$"
     }
   },
-  "required": ["id"]
+  "required": ["id"],
+  "additionalProperties": false
 }

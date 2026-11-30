@@ -1,22 +1,24 @@
 # DES-009 NAV Package Script Interface
 
-This document will define the interface for searching and extracting entries from navigation packages.
+This document defines the interface for searching and extracting entries from navigation packages.
 
 ## Design Status
 
-Unimplemented.
+The interface is implemented in the TMP-NAV-2 template; no NAV packages have yet adopted it.
 
 ### NAV Package Script Inventory
 
-No NAV packages currently have a search script. The `TMP-NAV-2` template's `search.sh` is empty and is not a package implementation. As packages gain scripts, list them here and record their implementation status so changes to this design can be tracked across packages. How script updates are propagated remains to be determined.
+No NAV packages currently have a search script. The [TMP-NAV-2 template](templates/TMP-NAV-2/doc.md) implements this interface as a starting point for packages. As packages gain scripts, list them here and record their implementation status so changes to this design can be tracked across packages. How script updates are propagated remains to be determined.
 
 ### Design Analysis
 
-The requirements and initial filtering, ordering, and error-handling semantics are defined; the detailed interface design has not yet been developed or implemented. Command syntax and the full JSON filter structure remain to be specified.
+Search is restricted to directly declared scalar fields and scalar arrays, even when validation accepts more expressive schemas. This limits packages that use schema references, composition, or nested data; a future revision may need a way to resolve and query those structures.
 
-An absent field and a `null` value are distinct in the underlying entry: one was not supplied, while the other was explicitly set to `null`. This distinction could matter for future existence or data-quality checks. Entry `null` values are invalid, but when validation is disabled they are treated as absent for filtering and ordering without changing the returned entry.
+When validation is disabled, treating `null` as absent prevents searches from distinguishing an explicitly null value from a missing field. This limits existence and data-quality checks on unvalidated entries.
 
-Returning partial results is useful when some entries are invalid, but a downstream tool can consume them before the nonzero exit status is known. Callers must check the search command's status, or use the option that suppresses results on errors when partial results are unacceptable. A pipeline alone may not expose the search command's status.
+Partial results can be consumed before a caller notices the nonzero exit status, particularly in a pipeline. The opt-in suppression of results mitigates this risk but does not protect callers that omit it; the default error policy may need reconsideration.
+
+No NAV packages have adopted the interface, so its usability and performance on real package data remain untested. How changes to the interface and template scripts propagate to existing packages is also unresolved.
 
 ## Purpose
 
@@ -37,27 +39,117 @@ The package script helps people and other programs find and retrieve complete en
 
 Package data remains in `entries.jsonl`, with one complete entry object per line. Entry results are returned as a top-level JSON array rather than JSON Lines; tools that require JSON Lines can convert the array with `jq -c '.[]'`. Schema retrieval returns the schema itself.
 
-### Filtering and Ordering
+Searchable fields must be declared directly under `properties` with a scalar `type`, or `type: array` and a scalar `items.type`. Schema compositions and references can be used for validation but not to determine searchable field types. Nested objects and nested arrays are not searchable or sortable. Field names `and` and `or` are reserved for filter groups.
 
-The interface borrows the concepts of filtering and ordering from SQL without requiring a database or implementing SQL. Filters supplied as arguments and in saved files use the same JSON structure. Filters support nested AND and OR groups, equality, text containment, numeric comparisons (`<`, `>`, `<=`, and `>=`), and empty and non-empty tests. When both file and argument filters are supplied, the user must explicitly choose AND or OR to combine them; omission is an error.
+### Command Interface
+
+Invoke `bash /path/to/package/search.sh [options]` from any working directory. With no options, all valid entries are returned. The script requires Bash, Python 3, and the Python `jsonschema` package with draft 2020-12 support. `--help` describes the options. Data and schema paths are resolved relative to the script; filter file paths are relative to the caller's working directory.
+
+| Option | Behavior |
+| --- | --- |
+| `--schema` | Return the schema instead of searching; cannot be combined with search options. |
+| `--term TEXT` | Search all directly declared string fields and string-array fields using case-insensitive substring matching, including substrings within array elements. |
+| `--id ID` | Match the complete identifier case-sensitively. |
+| `--filter JSON` | Add a JSON filter; repeatable. |
+| `--filter-file PATH` | Add a filter from a JSON file; repeatable. |
+| `--combine and\|or` | Combine the argument-filter group and file-filter group; required when both groups are supplied and invalid otherwise. |
+| `--order FIELD[:asc\|desc]` | Sort by a field, defaulting to ascending; repeat for additional tie-breakers. |
+| `--no-validate` | Disable entry schema, trimming, null, and identifier-uniqueness validation. |
+| `--fail-fast` | Stop at the first entry error. |
+| `--no-results-on-error` | Emit no result array when an entry error occurs. |
+
+Repeated filters within each source group are combined with AND. The term, identifier, and combined filter result are combined with AND. All conditions are evaluated even if another condition has already failed, so encountered type errors are reported.
+
+### Filter Format
+
+Filters supplied as arguments and in saved files use the same JSON structure. Each filter is a nonempty JSON object. Its field conditions are combined with AND. A field condition is either a scalar equality value or an object containing exactly one operator: `eq`, `contains`, `lt`, `lte`, `gt`, `gte`, `empty`, or `nonempty`. The last two require the literal value `true`. A group is `{"and": [FILTER, ...]}` or `{"or": [FILTER, ...]}` with a nonempty array; groups and field conditions may be mixed in one object and nested. Saved JSON filters cannot contain comments.
 
 Equality supports both a scalar shorthand such as `{"category": "security"}` and an explicit form such as `{"category": {"eq": "security"}}`. Text equality and containment are case-insensitive by default; lookup by exact `id` remains exact. On a string field, containment tests for a substring. On an array, equality and text containment match a whole element, not a substring: `security` matches `Security` but not `cybersecurity`. A numeric comparison on an array matches if any element satisfies it. Comparisons involving nested arrays and objects remain unspecified.
 
 Filters are type-strict: equality requires a value matching the field type or array element type; numeric comparisons require a numeric field or numeric array elements and a JSON number as the filter value; text containment requires a text field or text array elements and a text filter value. Incompatible types and `null` filter values are errors; values are not automatically converted. Referencing a field not defined by the schema is an error.
 
-An absent optional field does not match ordinary conditions. Empty and non-empty tests are exceptions: empty matches an absent field, `""`, or `[]`; non-empty is its opposite. Thus `0`, `false`, and whitespace-only strings are non-empty. Entry `null` values are invalid, but with validation disabled they are treated as absent, including for empty tests.
+An absent optional field does not match ordinary conditions. Empty and non-empty tests are exceptions: empty matches an absent field, `""`, or `[]`; non-empty is its opposite. Thus `0`, `false`, and whitespace-only strings are non-empty. Entry `null` values are invalid, but with validation disabled they are treated as absent, including for empty tests; null array elements are ignored when evaluating a field, without changing the returned entry.
+
+Numbers written with a fraction or exponent that overflow Python's floating-point range are rejected.
+
+### Ordering
 
 Users can order results by multiple fields, with each successive field breaking ties and its direction chosen independently. Text ordering is case-insensitive, with uppercase before lowercase when values differ only by case in ascending order; descending order reverses that tie-breaker. Missing values sort last in either direction, as do `null` values encountered with validation disabled. Sorting by an array-valued field is an error. When all specified sort fields tie, entries retain their original file order.
+
+Text matching and ordering use Unicode case folding. When folded strings tie in ordering, case is compared character by character (uppercase, lowercase, then uncased); original text breaks any remaining tie.
 
 ### Entry Validation and Errors
 
 The package schema must disallow `null` entry values. By default, entry strings, including string elements in arrays, must have no leading or trailing whitespace; packages may relax this in their schemas and document exceptions in `doc.md`. Validation rejects untrimmed values rather than silently changing them. Empty strings are allowed unless the package schema imposes further restrictions.
 
+The script additionally enforces the no-null and trimming rules recursively when validation is enabled. To permit whitespace for a particular string, its directly applicable property or array-item schema sets the extension `"x-allow-untrimmed": true`; packages must also remove any conflicting schema constraints and document the exception. The template schema rejects undeclared fields; packages extend its `properties` to add fields and must constrain their schemas to reject nulls. Duplicate identifiers are entry errors when validation is enabled; the first valid occurrence is retained.
+
 Searches validate entries against the schema by default; an explicit argument disables validation. By default, validation reports all invalid entries, excludes them from results, and continues. With validation disabled, encountered values of the wrong type are errors rather than silently skipped. Malformed JSON lines follow the same error policy. An option short-circuits processing at the first entry error. Each entry error reports its `entries.jsonl` line number and a description on standard error.
 
 By default, matching entries without errors are returned even when other entries have errors, and the script exits nonzero. A no-results-on-error option suppresses all entry results if any such errors occur. Short-circuiting may leave results incomplete. Without errors, no matches return `[]` and exit successfully; a single match is returned as a one-element array. Schema retrieval returns the schema itself, not an array.
 
-### Saved Filter Format
+Exit status `0` means success, `1` means one or more entry errors, and `2` means an invocation, schema, dependency, or file error. Diagnostics go to standard error. Check the script's status before consuming results when partial results are unacceptable; a pipeline alone may not expose that status.
+
+### Usage Examples
+
+The following examples assume the current directory is a package containing `search.sh`. The template itself declares only `id` and has no entries. For the other fields below, assume a package schema declares `title` and `category` as strings, `score` as a number, and `tags` as an array of strings, and its `entries.jsonl` contains:
+
+```jsonl
+{"id":"NAV-1","title":"Security Guide","category":"security","score":8,"tags":["urgent","review"]}
+{"id":"NAV-2","title":"Network Guide","category":"network","score":5,"tags":["security"]}
+{"id":"NAV-3","title":"Security Checklist","category":"security","score":3,"tags":[]}
+```
+
+Retrieve the schema, all entries, or one exact identifier:
+
+```bash
+bash search.sh --schema
+bash search.sh
+bash search.sh --id NAV-1
+```
+
+The last command returns a JSON array containing the complete `NAV-1` entry; `--id nav-1` returns `[]`. For a case-insensitive substring search across text fields and text-array elements, `bash search.sh --term security` matches all three entries.
+
+Combine a field condition with a nested group:
+
+```bash
+bash search.sh \
+  --filter '{"category":"security","or":[{"score":{"gte":5}},{"tags":{"contains":"urgent"}}]}'
+```
+
+This returns only `NAV-1`: its category is `security` and at least one condition in the `or` group matches. `--filter '{"tags":{"empty":true}}'` instead matches `NAV-3`. For array fields, `contains` matches a whole element: `"security"` matches `NAV-2`'s tags, but `"secur"` does not.
+
+Sort the security entries by descending score, using ascending ID to break score ties:
+
+```bash
+bash search.sh --filter '{"category":"security"}' --order score:desc --order id:asc
+```
+
+The result contains `NAV-1` followed by `NAV-3`.
+
+To reuse a filter, save the following as `security.json` in the caller's working directory:
+
+```json
+{"category":"security"}
+```
+
+```bash
+bash search.sh --filter-file security.json --filter '{"score":{"gte":5}}' --combine or
+```
+
+This returns `NAV-1`, `NAV-2`, and `NAV-3`: either the saved category filter or the argument's score filter matches. Use `--combine and` to require both, which returns only `NAV-1`. Repeated filters from the same source are ANDed before the two source groups are combined.
+
+For downstream processing, suppress partial results and check the status before using the output. For example, with `jq` installed:
+
+```bash
+if results=$(bash search.sh --term security --no-results-on-error); then
+  printf '%s\n' "$results" | jq -c '.[]'
+else
+  printf '%s\n' 'Search failed; no results consumed' >&2
+fi
+```
+
+### Saved Filter Format Rationale
 
 Saved filters use JSON, which naturally represents nested AND and OR groups and is widely supported. JSON does not support comments.
 
