@@ -55,8 +55,6 @@ FAA requires specific steps to avoid a hazard in warnings and cautions (§§15.4
 
 FAA states that warnings and cautions precede the information to which they apply; a note may immediately precede or follow depending on its content ([HFDS §§15.4.8.2–15.4.8.4, p. 15-43](https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/Ch15_User_documentation.pdf#page=47)). KSC instead places the title and statement of a warning, caution, or note immediately after the subject paragraph and keeps them on the same page ([KSC §3.20.a–b, p. 45](https://standards.nasa.gov/sites/default/files/standards/KSC/F/0/ksc-df-107_rev_f_07082017.pdf#page=55)). This is a genuine difference in document conventions, not a shared rule.
 
-The FAA states: “Warnings shall precede the information to which they apply.” KSC specifies placement “immediately after the paragraph to which they pertain—the subject paragraph.” These excerpts illustrate the conflict; the linked sections provide the full context and formatting rules.
-
 [DES-010 P4](DES-010_Procedure_Language_Standards.md#section-p4-write-notices-for-the-hazard) chooses the before-action convention so operators can encounter a hazard before acting; its notice-link landing rule in [P5](DES-010_Procedure_Language_Standards.md#section-p5-support-navigation-and-accessibility) is also a project choice. DES-010 extends cautions to software-related data, security, and service impacts; the cited FAA and KSC definitions do not explicitly classify those impacts. The source-specific page layout and typography are not adopted merely by citing these guides.
 
 <a id="section-accessibility-and-readability">

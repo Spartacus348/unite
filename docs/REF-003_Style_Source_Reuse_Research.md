@@ -3,54 +3,71 @@
 
 # REF-003 Style Source Reuse Research
 
-This reference summarizes the provenance and identified reuse terms of style sources for maintainers considering a starter release.
+This reference summarizes how the project may use external style sources without distributing them, for maintainers preparing the starter for release.
 
 <a id="section-summary">
 </a>
 
 ## Summary
 
-A 2026-11-30 review found license and attribution information for several source snapshots in `ref/`, but did not clear every file or embedded asset for redistribution. Citations support traceability; they do not themselves grant permission to reproduce source material. This is a preliminary source review, not a legal opinion or a complete derivative-work assessment.
+The project uses external style guides as research. Its documents link to the sources, cite them, and state their findings in project wording. The starter does not distribute copies of the sources; [DES-011](DES-011_Documentation_Starter_Design.md) records that decision and the [CC0 1.0](../LICENSE) dedication for project-authored material.
 
-The repository does not currently declare a license for its own material. Third-party terms do not grant rights to the project's original work. Conversely, a project license would not by itself clear third-party copies, quotations, or adaptations.
+The identified licenses attach their conditions to sharing copies or adaptations of the licensed material. Reading a source, linking to it, and expressing its ideas independently do not share that material. Attribution notices, license text, and ShareAlike terms therefore do not apply to project text unless that text copies or adapts protected expression.
 
-<a id="section-source-snapshots">
+A 2026-11-30 check found no graphics and no quotations in project-authored files. This is a preliminary review, not a legal opinion or a textual similarity analysis.
+
+<a id="section-use-without-distribution">
 </a>
 
-## Source Snapshots
+## Use Without Distribution
 
-The [source inventory](../ref/README.md) records upstream locations and pinned versions. Its notices and the individual source files should be checked alongside the applicable license before distribution.
+U.S. copyright law does not protect ideas, procedures, processes, systems, methods of operation, concepts, or principles, regardless of how a work expresses them ([17 U.S.C. §102(b)](https://www.copyright.gov/title17/92chap1.html#102)). Style rules such as numbering every list item or placing a warning before the action it concerns are ideas of this kind. Their wording, and possibly their selection and arrangement, can be protected.
 
-| Source | Identified terms and review limits |
+The Creative Commons 4.0 licenses state that they do not apply where an exception or limitation to copyright covers a use, and that their ShareAlike condition applies to adapted material that the licensee shares ([CC BY-SA 4.0, §§2(a)(2) and 3(b)](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en)). The [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en) and [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/legalcode) attribution conditions likewise concern distribution of the work or adaptations. Project documents that cite a source and restate its guidance in independent wording are therefore outside these conditions. Close paraphrase that follows a source's structure and phrasing could still be an adaptation.
+
+Citations are not a license requirement for independent expression. The project keeps them so readers can trace findings, check currency, and distinguish external guidance from project choices, as [DES-005](DES-005_Reference_Document_Design.md#section-sources-and-context) requires.
+
+<a id="section-project-text-check">
+</a>
+
+## Project Text Check
+
+On 2026-11-30, the review scanned project-authored Markdown files, excluding the local source copies and build output, for images, embedded graphics, diagrams, block quotations, and quoted wording.
+
+| Finding | Result |
 | --- | --- |
-| [Google documentation guide](https://github.com/google/styleguide/tree/8bdadbb0732b387aaa26f553dd9033484d1a2071/docguide) | The guide is identified as CC BY 3.0 and code samples as Apache 2.0. Local credit and CC license text are present; check the Apache license text and applicable notices for copied code samples. |
-| [Red Hat modular documentation](https://github.com/redhat-documentation/modular-docs/tree/8c77a75295affc4748f1f6701c070c662fab57a2) | The snapshot is identified as CC BY-SA 4.0. Credit, license information, and change notices apply; distributed adaptations may have ShareAlike obligations. Check embedded images and third-party material separately. |
-| [arc42 template](https://github.com/arc42/arc42-template/releases/tag/2026.11.27.2) | The snapshot is identified as CC BY-SA 4.0 and credits its authors. Check the logo and the diagram described as based on ISO 25010:2023 for separate rights. |
-| [Microsoft style guide](https://github.com/MicrosoftDocs/microsoft-style-guide/tree/c6945c32294e845a84b192a094fb1b7c2c452a6a) | The documentation is identified as CC BY 4.0 and code samples as MIT. Local license files and a copyright notice are present; retain applicable notices and attribution. |
-| [GOV.UK publishing guidance](https://github.com/alphagov/govuk-content-publishing-guidance/tree/dee0a28327d57b3de8eaa756d9736dc8a7126a87) | The local inventory identifies Crown copyright under the Open Government Licence 3.0 and MIT terms for code. The [license](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) excludes logos and crests except where integral to a document or dataset; the captured page's crown and any other third-party rights require assessment. |
-| [Digital.gov guidance](https://github.com/GSA/digitalgov.gov/tree/4979583206d90ff1707b097454a9b169ca9e95e4) | The repository notice dedicates non-dependency content to CC0 1.0, while the [site policy](https://digital.gov/policies) notes restrictions on some graphics. The captured page includes inline graphics and an image credit; the review did not clear all page components. |
+| Images, embedded graphics, and diagrams | None found. |
+| Block quotations | None found. |
+| Quoted source wording | Two sentences in [REF-001](REF-001_Language_Standards_Research.md#section-examples-comments-and-maintenance) and two passages in [REF-002](REF-002_Procedure_Language_Standards_Research.md#section-placement-conflict) were found. They have been replaced with paraphrase or removed; the surrounding text already stated the findings. |
+| Remaining quotation marks | These enclose single terms under discussion, such as allow list and See also; quoted titles of cited sections; and values in JSON examples. None reproduces source wording. |
 
-ShareAlike obligations for an adaptation should not be assumed to apply automatically to unrelated works merely because they are in the same repository. The review did not determine whether any project-authored text is an adaptation.
+The check did not compare project wording with each source to detect close paraphrase. In particular, it did not compare document templates with the [arc42 template](https://github.com/arc42/arc42-template) or [Red Hat modular documentation](https://github.com/redhat-documentation/modular-docs), both CC BY-SA 4.0. Common section names and general layouts are unlikely to be protected expression, but that conclusion was not established for these templates.
 
-<a id="section-government-pdfs-and-online-sources">
+<a id="section-source-terms">
 </a>
 
-## Government PDFs and Online Sources
+## Source Terms
 
-The [instruction-style research](../ref/instructions-style/instruction-style.md) identifies downloaded FAA and NASA documents. The review found no explicit blanket downstream license in the text scanned for the 3 FAA PDFs or 2 NASA PDFs. The NASA KSC guide says it is approved for public release with unlimited distribution; that statement alone does not establish rights for every incorporated item. FAA's human-factors standard cites earlier sources and names a contractor editor in the full standard.
+The table records the terms identified for each source and their effect on citation and independent restatement. Pinned versions identify the content reviewed.
 
-[U.S. government copyright guidance](https://www.usa.gov/government-copyright) distinguishes federal employee works from potentially protected contractor and third-party material. [NASA's reuse notice](https://sti.nasa.gov/disclaimers) also cautions that public release does not necessarily transfer rights. Authorship, incorporated material, marks, and applicable international rights remain to be checked before distributing the PDFs.
+| Source | Identified terms | Effect on use without distribution |
+| --- | --- | --- |
+| [Google documentation guide](https://github.com/google/styleguide/tree/8bdadbb0732b387aaa26f553dd9033484d1a2071/docguide) | Guide CC BY 3.0; code samples Apache 2.0. | Citation and independent restatement impose no license conditions. |
+| [Red Hat modular documentation](https://github.com/redhat-documentation/modular-docs/tree/8c77a75295affc4748f1f6701c070c662fab57a2) | CC BY-SA 4.0. | ShareAlike applies only to shared adapted material. |
+| [arc42 template](https://github.com/arc42/arc42-template/releases/tag/2026.11.27.2) | CC BY-SA 4.0. | ShareAlike applies only to shared adapted material. |
+| [Microsoft style guide](https://github.com/MicrosoftDocs/microsoft-style-guide/tree/c6945c32294e845a84b192a094fb1b7c2c452a6a) | Documentation CC BY 4.0; code samples MIT. | Citation and independent restatement impose no license conditions. |
+| [GOV.UK publishing guidance](https://github.com/alphagov/govuk-content-publishing-guidance/tree/dee0a28327d57b3de8eaa756d9736dc8a7126a87) | Crown copyright under the [Open Government Licence 3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/); code MIT. | The license conditions concern use of the information itself; citation and independent restatement do not reuse it. |
+| [Digital.gov guidance](https://github.com/GSA/digitalgov.gov/tree/4979583206d90ff1707b097454a9b169ca9e95e4) | Repository content CC0 1.0; the [site policy](https://digital.gov/policies) restricts some graphics. | No conditions apply; the project uses no Digital.gov graphics. |
+| FAA [Order 1000.36A](https://www.faa.gov/documentLibrary/media/Order/FAA_Order1000.36A.pdf), [Writing User-Friendly Documents](https://www.faa.gov/sites/faa.gov/files/about/initiatives/plain_language/articles/writing_user_friendly_doc.pdf), and [HFDS chapter 15](https://hf.tc.faa.gov/hfds/download-hfds/hfds_pdfs/Ch15_User_documentation.pdf) | No explicit license found. Federal employee works generally lack U.S. copyright, but contractor and incorporated material may be protected ([USA.gov](https://www.usa.gov/government-copyright)). | Citation and independent restatement do not depend on the copyright status. |
+| NASA [KSC-DF-107 Revision F](https://standards.nasa.gov/sites/default/files/standards/KSC/F/0/ksc-df-107_rev_f_07082017.pdf) and [NAII 1450.3](https://nodis3.gsfc.nasa.gov/OPD_Docs/NAII_1450_3_.pdf) | KSC-DF-107 is approved for public release with unlimited distribution; [NASA's reuse notice](https://sti.nasa.gov/disclaimers) says public release does not necessarily transfer rights. | Citation and independent restatement do not depend on the copyright status. |
+| Other cited pages, including the [Rust RFC template](https://github.com/rust-lang/rfcs/blob/master/0000-template.md), [AWS ADR guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html), APA, and the Australian Style Manual | Page-specific terms were not assessed; [AWS IP terms](https://aws.amazon.com/legal/aws-ip-license-terms) restrict copying AWS content. | Linking and independent restatement do not copy the pages. |
 
-Other sources, including the Rust RFC template, AWS architectural decision record guidance, APA, and Rust API guidance, are cited online rather than mirrored as those pages. Their page-specific redistribution rights were not assessed. A link does not establish permission to add a copy.
-
-<a id="section-citations-and-project-text">
+<a id="section-local-copies">
 </a>
 
-## Citations and Project Text
+## Local Copies
 
-[REF-001](REF-001_Language_Standards_Research.md), [REF-002](REF-002_Procedure_Language_Standards_Research.md), [DES-003](DES-003_Language_Standards.md), and [DES-010](DES-010_Procedure_Language_Standards.md) identify sources and distinguish research from project choices. REF-001 and REF-002 also contain short attributed quotations. The review did not determine whether each quotation or paraphrase may be redistributed under a particular license or exception, or whether any wording constitutes an adaptation.
-
-Removing the `ref/` snapshots from a release would reduce the copied material but would not itself resolve rights in quotations or adaptations elsewhere. The source citations also retain useful context when external guidance and project choices differ.
+This repository keeps copies of several sources in `ref/` for research. They are not part of the starter, and project documents no longer link to them. An earlier review found that rights to redistribute the FAA and NASA PDFs, and some images and embedded assets in rendered pages, had not been established. Publishing this repository with those copies would require resolving those questions, or removing the copies first.
 
 <a id="section-companion-documents">
 </a>
@@ -59,7 +76,7 @@ Removing the `ref/` snapshots from a release would reduce the copied material bu
 
 | Document | Description |
 | --- | --- |
-| [DES-011 Documentation Starter Design](DES-011_Documentation_Starter_Design.md) | Describes the proposed starter and its unresolved reuse decisions. |
+| [DES-011 Documentation Starter Design](DES-011_Documentation_Starter_Design.md) | Describes the starter, its license, and its distribution scope. |
 | [REF-001 Language Standards Research](REF-001_Language_Standards_Research.md) | Records findings and citations for prose and source-comment guidance. |
 | [REF-002 Procedure Language Standards Research](REF-002_Procedure_Language_Standards_Research.md) | Records findings and citations for procedure guidance. |
 
@@ -68,4 +85,4 @@ Removing the `ref/` snapshots from a release would reduce the copied material bu
 
 ## Sources
 
-The links in the source table identify the reviewed upstream snapshots. The [local inventory](../ref/README.md) and its source-specific notices identify local copies and their recorded terms. The government copyright and NASA reuse links above provide context for the unresolved PDF rights.
+The source table links to each reviewed upstream version. The statute, Creative Commons legal code, Open Government Licence, and government copyright notices linked above support the conclusions about use without distribution.

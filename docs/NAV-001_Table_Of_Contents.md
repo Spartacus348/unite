@@ -48,7 +48,7 @@ A table with no entries keeps its heading and header row. Templates are not list
 | --- | --- |
 | [REF-001 Language Standards Research](REF-001_Language_Standards_Research.md) | External research for general language standards |
 | [REF-002 Procedure Language Standards Research](REF-002_Procedure_Language_Standards_Research.md) | External research for procedure language standards |
-| [REF-003 Style Source Reuse Research](REF-003_Style_Source_Reuse_Research.md) | Preliminary review of style source reuse terms |
+| [REF-003 Style Source Reuse Research](REF-003_Style_Source_Reuse_Research.md) | Review of using style sources without distributing them |
 
 <a id="section-developer-instructions-documents">
 </a>
