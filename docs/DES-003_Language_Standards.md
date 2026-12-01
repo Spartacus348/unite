@@ -3,7 +3,7 @@
 
 # DES-003 Language Standards
 
-This document defines language and comment-writing standards for the project. It is for contributors who write or review documentation and source comments. Source footnotes distinguish external guidance from project choices.
+This document defines language and comment-writing standards for contributors who write or review documentation and source comments.
 
 <a id="section-design-status">
 </a>

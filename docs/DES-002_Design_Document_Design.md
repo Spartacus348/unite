@@ -3,7 +3,7 @@
 
 # DES-002 Design Document Design
 
-This document defines how contributors should structure project design (DES) documents. It is for contributors who write or review these documents.
+This document defines the structure of project design (DES) documents for contributors who write or review them.
 
 <a id="section-design-status">
 </a>
@@ -15,7 +15,7 @@ Implemented:
 | Design Portion | Implementing Files |
 | --- | --- |
 | Design document layout | [TMP-DES](templates/TMP-DES.md) provides the required section skeleton. Every design document except the exempt DES-004 has the required sections in order, with Sources last where present. |
-| Section content and tone | A 2026-11-30 review checked each DES document's status category, requirements scope, design analysis, and tone. The review corrected [DES-009](DES-009_NAV_Package_Script_Interface.md), which lacked a status category and a scope statement and used imperative prose. |
+| Section content and tone | A 2026-11-30 review checked each DES document and the [project overview example](../examples/PROJECT_OVERVIEW.md) for layout, status category, requirements scope, design analysis, and tone. It corrected [DES-009](DES-009_NAV_Package_Script_Interface.md), which had a subsection in Design Status, no context statement, requirements that prescribed its solution, and imperative prose. It moved the example's extra Opening section and corrected [DES-007](DES-007_Developer_Instructions_Document_Design.md) and [DES-010](DES-010_Procedure_Language_Standards.md), whose Design Analysis recorded resolved issues rather than current gaps. |
 
 <a id="section-purpose">
 </a>

@@ -17,11 +17,11 @@ Partially implemented:
 | Document types | [TMP-DES](templates/TMP-DES.md), [TMP-REF](templates/TMP-REF.md), [TMP-NAV](templates/TMP-NAV-1.md), [TMP-OPS](templates/TMP-OPS.md), and [TMP-USR](templates/TMP-USR.md) provide document skeletons. |
 | Dedicated document-type designs | [DES-002](DES-002_Design_Document_Design.md), [DES-005](DES-005_Reference_Document_Design.md), [DES-006](DES-006_Navigation_Document_Design.md), [DES-007](DES-007_Developer_Instructions_Document_Design.md), and [DES-008](DES-008_User_Instructions_Document_Design.md) cover DES, REF, NAV, OPS, and USR. |
 | Navigation | [NAV-001](NAV-001_Table_Of_Contents.md) indexes documents by type. |
-| Common elements and file names | Present in documents such as [DES-002](DES-002_Design_Document_Design.md); consistency across the repository has not been fully assessed. |
-| Heading link targets | Markdown documents and templates use explicit targets where implemented; consistency across the library has not been fully assessed. DES-004 is exempt. |
+| Common elements and file names | A 2026-11-30 review checked the documents in `docs/` and the [project overview example](../examples/PROJECT_OVERVIEW.md) against this design. File names follow the patterns and are numbered without gaps, and Companion Documents and Sources sections are in order. The review corrected the [NAV-001](NAV-001_Table_Of_Contents.md) title and the multi-sentence or fragmentary opening descriptions of [DES-002](DES-002_Design_Document_Design.md), [DES-003](DES-003_Language_Standards.md), [NAV-002](NAV-002_Glossary.md), and [NAV-003](NAV-003_Acronyms.md). Templates leave the title and description for authors to supply. |
+| Heading link targets | The same review found explicit, unique `section-` targets before every heading except in the exempt DES-004. It added the missing targets to the project overview example. |
 | Retiring documents | [OPS-003](OPS-003_Retiring_a_Document.md) implements the process. [NAV-001](NAV-001_Table_Of_Contents.md#section-retired-documents) lists no retired documents, so the process has not been exercised. |
 
-Existing documents have not been comprehensively assessed for compliance, and documentation-first practice has not been assessed across the codebase.
+The same review checked each document type against its dedicated design. Its findings on repeated check steps, the final OPS-004 step, the scope of REF-003, and the DES-009 requirements have been addressed. Documentation-first practice cannot yet be assessed: `src/` contains only a placeholder program.
 
 <a id="section-purpose">
 </a>

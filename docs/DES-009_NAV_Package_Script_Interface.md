@@ -12,13 +12,6 @@ This document defines the interface for searching and extracting entries from na
 
 Implemented: the [TMP-NAV-2 template's `search.sh`](templates/TMP-NAV-2/search.sh) implements the interface, and its behavior matches the [usage examples](#section-usage-examples). No NAV package has yet adopted it.
 
-<a id="section-nav-package-script-inventory">
-</a>
-
-### NAV Package Script Inventory
-
-No NAV packages currently have a search script. The [TMP-NAV-2 template](templates/TMP-NAV-2/doc.md) implements this interface as a starting point for packages. As packages gain scripts, this inventory lists them with their implementation status so changes to this design can be tracked across packages. How script updates are propagated remains to be determined.
-
 <a id="section-purpose">
 </a>
 
@@ -31,14 +24,14 @@ The package script helps people and other programs find and retrieve complete en
 
 ## Requirements
 
-This design applies to the search script included in each NAV package and to the people and programs that call it. It does not define the package layout, entry fields, or topic-specific schemas, which [DES-006](DES-006_Navigation_Document_Design.md#section-package-format) and each package define.
+This design applies to the search script included in each NAV package and to the people and programs that call it. It does not define the package layout, entry fields, or topic-specific schemas, which [DES-006](DES-006_Navigation_Document_Design.md#section-package-format) and each package define. The known callers are human users and LLM agents working from a shell; no other program is yet known to call the script.
 
 1. Users must be able to retrieve the package's entry schema.
 2. Users must be able to search by term and retrieve an entry by exact `id`.
-3. Users must be able to search entries by field and combine filters using AND and OR, including nested groups.
-4. Users must be able to supply filters through arguments or saved JSON files. When both are supplied, users must explicitly specify whether to combine them with AND or OR; omitting this choice must produce an error.
+3. Users must be able to search entries by field and combine several field conditions.
+4. Users must be able to save filters and reuse them in later searches, together with conditions supplied directly.
 5. Users must be able to order matching entries.
-6. Entry results must be pipeable to other tools as a top-level JSON array of complete entries, including their identifiers.
+6. Results must contain complete entries, including their identifiers, in a form other tools can read.
 
 <a id="section-design">
 </a>
@@ -204,7 +197,7 @@ When validation is disabled, [treating `null` as absent](#section-filter-format)
 
 [Partial results](#section-entry-validation-and-errors) can be consumed before a caller notices the nonzero exit status, particularly in a pipeline. The opt-in suppression of results mitigates this risk but does not protect callers that omit it; the default error policy may need reconsideration.
 
-No NAV packages have adopted the interface, so its usability and performance on real package data remain untested. How changes to the interface and template scripts propagate to existing packages is also unresolved.
+No NAV packages have adopted the interface, so its usability and performance on real package data remain untested. Each package carries its own copy of the template script, so a change to this design does not reach existing packages. Tracking it would need a record of each package's script and its implementation status; where that record is kept and how script updates are propagated remain to be determined.
 
 <a id="section-companion-documents">
 </a>

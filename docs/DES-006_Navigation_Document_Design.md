@@ -14,8 +14,8 @@ Partially implemented:
 
 | Design Portion | Implementing Files or Status |
 | --- | --- |
-| Table format | [TMP-NAV](templates/TMP-NAV-1.md) provides a table skeleton, and [NAV-001](NAV-001_Table_Of_Contents.md) uses tables for navigation. Existing NAV documents have not been comprehensively assessed against this design. |
-| Table of contents layout | [NAV-001](NAV-001_Table_Of_Contents.md) has a table for each informative document type followed by a Retired Documents table. |
+| Table format | [TMP-NAV](templates/TMP-NAV-1.md) provides a table skeleton, and [NAV-001](NAV-001_Table_Of_Contents.md) uses tables for navigation. A 2026-11-30 review checked the NAV documents against this design and corrected the opening descriptions of [NAV-002](NAV-002_Glossary.md) and [NAV-003](NAV-003_Acronyms.md). |
+| Table of contents layout | [NAV-001](NAV-001_Table_Of_Contents.md) has a table for each informative document type followed by a Retired Documents table. The same review added NAV-001's own entry and replaced descriptions that repeated document titles. |
 | Package format | [TMP-NAV-2](templates/TMP-NAV-2/doc.md) provides a package skeleton; no NAV package has yet implemented the format. |
 | Package entry point | The template links to the package files and includes Purpose, Search Usage, Key, and Companion Documents sections; the topic and search usage remain to be supplied. |
 | Package data and schema | The template's `entries.jsonl` is empty, and its `schema.json` defines the common entry identifier; topic-specific fields remain to be supplied. |

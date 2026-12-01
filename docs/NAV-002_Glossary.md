@@ -2,7 +2,8 @@
 </a>
 
 # NAV-002 Glossary
-Glossary of Terms
+
+This document defines technical terms common to the project documentation, for contributors and readers.
 
 <a id="section-purpose">
 </a>

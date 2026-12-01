@@ -2,7 +2,8 @@
 </a>
 
 # NAV-003 Acronyms
-Glossary of Acronyms
+
+This document expands acronyms common to the project documentation, for contributors and readers.
 
 <a id="section-purpose">
 </a>

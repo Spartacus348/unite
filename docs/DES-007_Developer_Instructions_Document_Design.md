@@ -15,7 +15,7 @@ Implemented:
 | Design Portion | Implementing Files |
 | --- | --- |
 | OPS section layout | [TMP-OPS](templates/TMP-OPS.md) provides the section skeleton and resource and notice index tables. |
-| Complete procedures and hazard handling | A 2026-11-30 review found that each OPS document is a complete procedure with assessed hazards, and that procedures with recovery steps end the normal path explicitly before them, as TMP-OPS does. |
+| Complete procedures and hazard handling | A 2026-11-30 review checked OPS-001 through OPS-005. Each is a complete procedure with assessed hazards, and OPS-001 ends its normal path explicitly before its recovery steps, as TMP-OPS does. The review corrected resource tables that listed the wrong steps or omitted resources; OPS-004, which lacked check commands and an exit condition check; OPS-002, which did not name the file holding a NAV package key; OPS-004, which did not say where results are recorded; and cautions in OPS-001 and OPS-002 that did not state whether recovery is possible or how to respond. |
 
 <a id="section-purpose">
 </a>
@@ -103,11 +103,11 @@ A qualified operator can use Git, Markdown, and a shell, and can edit repository
 
 ## Design Analysis
 
-Drafting OPS-002 exposed a need to distinguish normal completion from a following recovery section; the design now requires an explicit normal path and failure destination. The adequacy of the layout and the threshold for documenting a risk still require review with operators.
+The adequacy of the layout and the threshold for documenting a risk have not been reviewed with operators. Authors judge which failure modes are consequential and credible, so procedures can differ in how many hazards they record.
 
-A review of the OPS-002 draft found repeated escalation guidance and explanations of Git usage. Without a defined operator baseline, authors explained anything an operator might not know. Without notice carryover or a default failure response, they repeated the same guidance in each step. The [qualified operator](#section-qualified-operator) baseline, notice carryover, and default failure response address these causes. The baseline has been checked with operators. OPS-001 and OPS-002 were trimmed to it, and OPS-003 was written to it.
+The 2-step boundary for placing remediation in a separate document may fragment recovery and make it harder to find where to resume. It does not specify how to count nested steps. Procedures also call one another, as OPS-001 through OPS-004 call [OPS-005](OPS-005_Running_Repository_Checks.md); they return to the calling step by convention, but this design does not define how a called procedure returns or which procedure's notices apply during the call. Representative recovery tasks with intended operators could evaluate the boundary and the clarity of cross-document navigation.
 
-The 2-step boundary for placing remediation in a separate document may fragment recovery and make it harder to find where to resume. It does not specify how to count nested steps or how a separate procedure returns to its caller. Representative recovery tasks with intended operators could evaluate the boundary and the clarity of cross-document navigation.
+The [qualified operator](#section-qualified-operator) baseline, notice carryover, and the default failure response were added because early drafts repeated escalation guidance and explained Git usage. Whether the baseline suits contributors to an adopting project has not been evaluated.
 
 <a id="section-companion-documents">
 </a>

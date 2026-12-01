@@ -14,8 +14,8 @@ Implemented:
 
 | Design Portion | Implementing Files |
 | --- | --- |
-| Actions and sequencing | A 2026-12-01 review found that OPS documents apply these rules, and that procedures with recovery steps end the normal path explicitly before them, as [TMP-OPS](templates/TMP-OPS.md) does. |
-| Complete procedures, checks, and notices | The same review found that OPS documents contain observable checks and cautions, with recovery steps where their hazards need them. |
+| Actions and sequencing | A 2026-11-30 review checked OPS-001 through OPS-005 against these rules. OPS-001 ends its normal path explicitly before its recovery steps, as [TMP-OPS](templates/TMP-OPS.md) does. The review corrected a condition in OPS-001 that followed the list it governed, and overlapping cases in OPS-003 whose replacement design action was not named. It also corrected an OPS-003 caution that required a check after a step that could already edit. Steps that combine closely related actions remain, as P1 permits. |
+| Complete procedures, checks, and notices | The same review found observable checks and cautions, with recovery steps where their hazards need them. It corrected OPS-004, whose verification named no command or expected result, by calling OPS-005. It also corrected an OPS-001 caution that said to stop when its recovery stops only in one case. |
 
 <a id="section-purpose">
 </a>
@@ -91,8 +91,11 @@ Use clear, descriptive link text and headings. Link notice-index entries to uniq
 
 ## Design Analysis
 
-OPS-001 and the OPS template exposed an ambiguous transition from normal completion to recovery; the sequencing rule now requires an explicit normal path. A review of OPS-002 found the obvious failure response repeated in each check; the default response in P3 removes that repetition. Judgment about risk and appropriate detail can still lead to inconsistent notices, actions, or checks. Review of representative procedures with qualified operators is needed to evaluate their usability and safety. [DES-008](DES-008_User_Instructions_Document_Design.md#section-design) explicitly applies these standards to user instructions, but their suitability for that audience also needs evaluation.
+Judgment about risk and appropriate detail can lead to inconsistent notices, actions, or checks. P1 asks for a single action per step only where practical and gives no test for when to split a step, so authors can divide similar steps differently. The project keeps closely related actions in one step, but has not recorded that choice as a rule.
 
+Review of representative procedures with qualified operators is needed to evaluate their usability and safety. [DES-008](DES-008_User_Instructions_Document_Design.md#section-design) explicitly applies these standards to user instructions, but their suitability for that audience also needs evaluation.
+
+The explicit end of the normal path and the default failure response in P3 were added because early drafts left the transition to recovery unclear and repeated the obvious failure response in each check.
 
 <a id="section-companion-documents">
 </a>

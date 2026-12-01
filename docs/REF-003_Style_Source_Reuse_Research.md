@@ -14,7 +14,7 @@ The project uses external style guides as research. Its documents link to the so
 
 The identified licenses attach their conditions to sharing copies or adaptations of the licensed material. Reading a source, linking to it, and expressing its ideas independently do not share that material. Attribution notices, license text, and ShareAlike terms therefore do not apply to project text unless that text copies or adapts protected expression.
 
-A 2026-11-30 check found no graphics and no quotations in project-authored files. This is a preliminary review, not a legal opinion or a textual similarity analysis.
+This is a preliminary review, not a legal opinion. DES-011 records the check of project text for graphics and quotations, and the handling of the local source copies.
 
 <a id="section-use-without-distribution">
 </a>
@@ -26,22 +26,6 @@ U.S. copyright law does not protect ideas, procedures, processes, systems, metho
 The Creative Commons 4.0 licenses state that they do not apply where an exception or limitation to copyright covers a use, and that their ShareAlike condition applies to adapted material that the licensee shares ([CC BY-SA 4.0, §§2(a)(2) and 3(b)](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en)). The [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en) and [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/legalcode) attribution conditions likewise concern distribution of the work or adaptations. Project documents that cite a source and restate its guidance in independent wording are therefore outside these conditions. Close paraphrase that follows a source's structure and phrasing could still be an adaptation.
 
 Citations are not a license requirement for independent expression. The project keeps them so readers can trace findings, check currency, and distinguish external guidance from project choices, as [DES-005](DES-005_Reference_Document_Design.md#section-sources-and-context) requires.
-
-<a id="section-project-text-check">
-</a>
-
-## Project Text Check
-
-On 2026-11-30, the review scanned project-authored Markdown files, excluding the local source copies and build output, for images, embedded graphics, diagrams, block quotations, and quoted wording.
-
-| Finding | Result |
-| --- | --- |
-| Images, embedded graphics, and diagrams | None found. |
-| Block quotations | None found. |
-| Quoted source wording | Two sentences in [REF-001](REF-001_Language_Standards_Research.md#section-examples-comments-and-maintenance) and two passages in [REF-002](REF-002_Procedure_Language_Standards_Research.md#section-placement-conflict) were found. They have been replaced with paraphrase or removed; the surrounding text already stated the findings. |
-| Remaining quotation marks | These enclose single terms under discussion, such as allow list and See also; quoted titles of cited sections; and values in JSON examples. None reproduces source wording. |
-
-The check did not compare project wording with each source to detect close paraphrase. In particular, it did not compare document templates with the [arc42 template](https://github.com/arc42/arc42-template) or [Red Hat modular documentation](https://github.com/redhat-documentation/modular-docs), both CC BY-SA 4.0. Common section names and general layouts are unlikely to be protected expression, but that conclusion was not established for these templates.
 
 <a id="section-source-terms">
 </a>
@@ -62,12 +46,7 @@ The table records the terms identified for each source and their effect on citat
 | NASA [KSC-DF-107 Revision F](https://standards.nasa.gov/sites/default/files/standards/KSC/F/0/ksc-df-107_rev_f_07082017.pdf) and [NAII 1450.3](https://nodis3.gsfc.nasa.gov/OPD_Docs/NAII_1450_3_.pdf) | KSC-DF-107 is approved for public release with unlimited distribution; [NASA's reuse notice](https://sti.nasa.gov/disclaimers) says public release does not necessarily transfer rights. | Citation and independent restatement do not depend on the copyright status. |
 | Other cited pages, including the [Rust RFC template](https://github.com/rust-lang/rfcs/blob/master/0000-template.md), [AWS ADR guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/architectural-decision-records/adr-process.html), APA, and the Australian Style Manual | Page-specific terms were not assessed; [AWS IP terms](https://aws.amazon.com/legal/aws-ip-license-terms) restrict copying AWS content. | Linking and independent restatement do not copy the pages. |
 
-<a id="section-local-copies">
-</a>
-
-## Local Copies
-
-This repository keeps copies of several sources in `ref/` for research. They are not part of the starter, and project documents no longer link to them. An earlier review found that rights to redistribute the FAA and NASA PDFs, and some images and embedded assets in rendered pages, had not been established. Publishing this repository with those copies would require resolving those questions, or removing the copies first.
+No explicit license was found that permits redistributing the FAA and NASA PDFs as a whole. Captured web pages can also embed images and other assets whose rights differ from the page text, such as the GOV.UK crown and the Digital.gov graphics that its site policy restricts. These terms matter only when copies are distributed.
 
 <a id="section-companion-documents">
 </a>
@@ -76,7 +55,7 @@ This repository keeps copies of several sources in `ref/` for research. They are
 
 | Document | Description |
 | --- | --- |
-| [DES-011 Documentation Starter Design](DES-011_Documentation_Starter_Design.md) | Describes the starter, its license, and its distribution scope. |
+| [DES-011 Documentation Starter Design](DES-011_Documentation_Starter_Design.md) | Describes the starter, its license, its distribution scope, and the check of project text. |
 | [REF-001 Language Standards Research](REF-001_Language_Standards_Research.md) | Records findings and citations for prose and source-comment guidance. |
 | [REF-002 Procedure Language Standards Research](REF-002_Procedure_Language_Standards_Research.md) | Records findings and citations for procedure guidance. |
 
